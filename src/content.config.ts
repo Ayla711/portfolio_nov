@@ -2,12 +2,6 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-const homeSchema = z.object({
-  challenge: z.string().min(1),
-  contributions: z.array(z.string().min(1)).min(2).max(3),
-  outcome: z.string().min(1),
-});
-
 // Detail pages rebuilt from a project's PDF (see docs/PORTFOLIO_WEBSITE_PLAN.md §7.1).
 const pdfPageSchema = z.object({
   tagline: z.string().min(1).optional(),
@@ -56,9 +50,6 @@ const projects = defineCollection({
           .enum(["design", "research", "coursework", "video", "pdf"])
           .default("design"),
         featuredOrder: z.number().int().nonnegative().optional(),
-        // Legacy V1 fields remain readable but no longer control card layout.
-        presentation: z.enum(["hero", "standard", "compact"]).optional(),
-        home: homeSchema.optional(),
         cover: image(),
         coverAlt: z.string().min(1),
         // Optional detail-page hero image; the home card always uses `cover`.
@@ -70,15 +61,7 @@ const projects = defineCollection({
             title: z.string().min(1),
           })
           .optional(),
-        homeSecondary: z
-          .object({
-            image: image(),
-            alt: z.string().min(1),
-          })
-          .optional(),
         pdfPage: pdfPageSchema.optional(),
-        previewPoster: image().optional(),
-        previewVideo: z.string().min(1).optional(),
       })
       .superRefine((project, context) => {
         const isFeatured = project.featuredOrder !== undefined;
@@ -113,22 +96,6 @@ const projects = defineCollection({
             code: "custom",
             path: ["featuredOrder"],
             message: "Only published projects may appear on the homepage.",
-          });
-        }
-
-        if (project.previewVideo && !project.previewPoster) {
-          context.addIssue({
-            code: "custom",
-            path: ["previewPoster"],
-            message: "A preview video requires a preview poster.",
-          });
-        }
-
-        if (project.previewVideo?.startsWith("/")) {
-          context.addIssue({
-            code: "custom",
-            path: ["previewVideo"],
-            message: "Public media paths must not start with a slash.",
           });
         }
       }),

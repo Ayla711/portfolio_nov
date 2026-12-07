@@ -117,7 +117,7 @@ portfolio/
 │   ├── components/project/ # 首页摘要、详情与媒体组件
 │   ├── content/projects/   # 每个项目一个 MDX
 │   ├── content.config.ts   # Collection 与 Schema
-│   ├── data/               # site.ts、profile.ts、experience.ts
+│   ├── data/               # site.ts、profile.ts
 │   ├── layouts/            # BaseLayout、ProjectLayout
 │   ├── pages/              # 首页、404、project/[id].astro
 │   ├── services/           # 本地开发图片服务
@@ -309,9 +309,9 @@ PhageX 的 YouTube 视频 ID `rArbDeBju0M` 保持不变，使用现有隐私增�
 
 ### 8.1 本次课程作业原文与素材边界
 
-- `src/assets/projects/following-to-discovery/`：`cover.svg`、`explore-2015.jpg`、`explore-comparison.jpg`；两张截图来自第一份 PDF 的原图。
+- `src/assets/projects/following-to-discovery/`：`cover.webp`、`explore-2015.jpg`、`explore-comparison.jpg`；两张截图来自第一份 PDF 的原图。
 - `src/assets/projects/evolution-of-commemoration/`：保留 `cover.svg`、`cooccurrence.jpg`（原图 6）、`crosstab.jpg`（原图 8）；补充 figure-1 至 figure-5、figure-7、figure-9、figure-10、figure-11-1 至 figure-11-7、figure-12、figure-13 对应素材，按原作业顺序展示全部 19 张图。
-- 两份 `cover.svg` 均为原图的 16:9 展示组合，不生成虚构研究结果。保留源图可读性，排除 PDF 页眉和学生学号。
+- 两份封面（`cover.webp`、`cover.svg`）均为原图的 16:9 展示组合，不生成虚构研究结果。保留源图可读性，排除 PDF 页眉和学生学号。
 - 首页卡片和现有 Overview 均不变；后续完整恢复原文。第一篇约 2,050 词、11 条参考文献、2 张图；第二篇对应原 13 页、19 张图、2 条参考文献。保留原始标题层级、段落、图片顺序与引用，不用改写叙事替代原文。
 - 原 PDF 不复制进公开站点、不提供下载链接。只清理 PDF 提取造成的空格与段落断行，并移除页眉、学号；不做编辑性改写、纠正或删减原论点。
 - 按用户最新要求恢复原文的统计数字及 Formulaicity Index / H2 等结论，替代此前不重新发布 FI 数值的处理规则。页面明确是既往课程作业原文；忠实呈现不等于独立验证数值有效性或因果推论，不新增已发表、原创用户测试或新验证声明。
@@ -456,3 +456,12 @@ Others 研究改写版当时的浏览器专项结果：
 2026-11-02，后续内容扩展：Others 接入 From Following to Discovery 与 The Evolution of Commemoration，原五个 Selected Projects 不变。新增 homeSection / caseStudyType、研究详情语义和按分区返回机制，提取必要原图而不公开源 PDF；Others 不再是待补栏目。MDX、ImageComparison 与最后样式修复后的最终 CI 以及本地浏览器专项检查通过，未部署。
 
 2026-11-02，课程作业原文恢复：用户明确两项内容是既往作业，要求保留 Overview 并在后续呈现原 PDF 内容。新增 coursework 类型与 CourseworkContent 原文单栏，两项 MDX 切换类型，保留首页卡片、路由及元信息；恢复原文论点、统计、全部原图和参考文献，仅整理提取空格 / 段落并去掉学号页眉。research 模式仍可用，原有验证结果保留为历史；本轮状态集中记录于第 11.2 节，未部署。
+
+## 2026-12-07 清理
+
+- 删除未使用的组件 `ProjectPreview`、`ImageComparison`、`ProcessGallery`、`SystemDiagram`、`VideoFigure`，以及 `src/data/experience.ts`、`profile.ts` 中不再显示的 `role` / `approach` / `capabilities`。`InsightQuote`、`ReflectionBlock` 因 `templates/project.mdx` 仍使用而保留。
+- 删除旧字段 `presentation`、`home`、`homeSecondary`、`previewPoster`、`previewVideo`（schema、frontmatter、校验与测试），以及只被这些字段引用的图片和未用的 `profile/ayla.jpg`。上文提到这些字段或组件“暂留”的段落属于历史记录。
+- 删除 Phase A–E.1 验收文档与无效的根目录 `CNAME`；README 精简为使用说明。
+- 新增 `public/images/og.jpg` 分享图（`og:image`）、`public/robots.txt`，viewport 加 `initial-scale=1`；From Following to Discovery 封面由 476 KB 的 SVG 改为 64 KB 的 webp。
+- 名字统一为 `Yuanqian (Ayla) Liu`；Where Is My Body? 卡片简介缩短为一句，完整原句移到视频详情页标题下方。
+- 修复手机宽度下详情页信息表格第二行的缩进与分隔线。

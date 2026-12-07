@@ -628,4 +628,4 @@ PhageX 已有的 YouTube 头部视频（`rArbDeBju0M`）、播放器行为及局
 | 2026-11-05，详情页 PDF 改版  | PhageX 已验收（视觉布局和内容），共用做法记录于 7.2；其余四个项目按 7.1 逐个进行                                                 | 五个设计项目详情页按 PDF 内容与视觉风格重建，覆盖五章节模板版；PhageX 头部视频不变；规则见第 7.1 节                                                                                                                                                                                 |
 | 2026-11-06，全站检查         | 干净 Linux 副本中 `npm run ci` 全部通过；浏览器检查 7 个页面 × 4 个宽度（1440/1024/768/390）无横向溢出、坏图、死锚点、控制台错误 | 修复：PDF 页章节 `<section id>` 与同名标题自动 id 重复（新增 `src/plugins/rehype-section-heading-ids.mjs`，标题改为 `<id>-title`）；`--color-muted` 改为 #5f6b7f 以过 AA；About Me 手机端学位行换行；项目页底部有上一个和下一个时 “Back to …” 占满整行；清理 astro check 的两条提示 |
 
-详细阶段证据仍保留在现有 `PHASE_A_VERIFICATION.md` 至 `PHASE_E_1_VERIFICATION.md` 中。它们证明的是当时版本，不覆盖本轮新方案。
+早期 Phase A–E.1 验收记录已于 2026-12-07 从仓库删除，可在 git 历史中查阅。

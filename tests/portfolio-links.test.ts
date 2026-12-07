@@ -75,9 +75,9 @@ test("identity uses a portrait and exact name instead of the oversized career he
       .replace(/<[^>]+>/g, "")
       .replace(/\s+/g, " ")
       .trim(),
-    "Yuanqian(Ayla) Liu",
+    "Yuanqian (Ayla) Liu",
   );
-  assert.match(rail, /<img\b[^>]*alt="Yuanqian\(Ayla\) Liu(?: [^"]+)?"/);
+  assert.match(rail, /<img\b[^>]*alt="Yuanqian \(Ayla\) Liu(?: [^"]+)?"/);
   assert.match(rail, /<img\b[^>]*src="[^"]*\/headshot\.[^"]+"/);
   assert.doesNotMatch(rail, /\/ayla\./);
   assert.doesNotMatch(rail, /UX Designer|&amp; Design Engineer/);

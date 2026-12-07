@@ -3,17 +3,13 @@ import { getCollection, render, type CollectionEntry } from "astro:content";
 import CaseSection from "../../components/project/CaseSection.astro";
 import ChapterRail from "../../components/project/ChapterRail.astro";
 import CourseworkContent from "../../components/project/CourseworkContent.astro";
-import ImageComparison from "../../components/project/ImageComparison.astro";
 import InsightQuote from "../../components/project/InsightQuote.astro";
 import MediaFigure from "../../components/project/MediaFigure.astro";
-import ProcessGallery from "../../components/project/ProcessGallery.astro";
 import ProjectHero from "../../components/project/ProjectHero.astro";
 import ProjectImage from "../../components/project/ProjectImage.astro";
 import ProjectNavigation from "../../components/project/ProjectNavigation.astro";
 import ReflectionBlock from "../../components/project/ReflectionBlock.astro";
 import RoleBreakdown from "../../components/project/RoleBreakdown.astro";
-import SystemDiagram from "../../components/project/SystemDiagram.astro";
-import VideoFigure from "../../components/project/VideoFigure.astro";
 import VideoProject from "../../components/project/VideoProject.astro";
 import ProjectLayout from "../../layouts/ProjectLayout.astro";
 import { profileData } from "../../data/profile";
@@ -64,7 +60,9 @@ const rail = isPdf ? (project.data.pdfPage?.rail ?? []) : [];
 >
   {
     isVideo ? (
-      <VideoProject project={project} />
+      <VideoProject project={project}>
+        <Content />
+      </VideoProject>
     ) : (
       <>
         <div class:list={["pdf-page", { "has-rail": rail.length > 0 }]}>
@@ -85,15 +83,11 @@ const rail = isPdf ? (project.data.pdfPage?.rail ?? []) : [];
                 components={{
                   CaseSection,
                   CourseworkContent,
-                  ImageComparison,
                   InsightQuote,
                   MediaFigure,
-                  ProcessGallery,
                   ProjectImage,
                   ReflectionBlock,
                   RoleBreakdown,
-                  SystemDiagram,
-                  VideoFigure,
                 }}
               />
             </article>

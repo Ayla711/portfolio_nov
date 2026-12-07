@@ -21,6 +21,13 @@ const isOther = data.homeSection === "others";
     </a>
   </nav>
   <h1 id="video-title">{data.title}</h1>
+  {
+    Astro.slots.has("default") && (
+      <div class="video-description">
+        <slot />
+      </div>
+    )
+  }
   <video-preview
     class="video-frame"
     data-src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0`}
@@ -93,6 +100,14 @@ const isOther = data.homeSection === "others";
     font-size: clamp(1.5rem, 3vw, 2.25rem);
     line-height: 1.2;
     overflow-wrap: anywhere;
+  }
+
+  .video-description {
+    max-width: var(--reading-width);
+    color: var(--color-muted);
+    font-size: var(--text-body);
+    line-height: 1.65;
+    text-wrap: pretty;
   }
 
   .video-frame {

@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import { extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
@@ -12,8 +12,6 @@ type ProjectData = {
   heroVideo?: { provider: string; id: string; title: string };
   pdfPage?: { rail?: { id?: string; label?: string }[] };
   featuredOrder?: number;
-  presentation?: "hero" | "standard" | "compact";
-  previewVideo?: string;
 };
 
 export type ProjectRecord = {
@@ -30,10 +28,7 @@ const requiredDetailSections = [
   "reflection",
 ] as const;
 
-export function validateProjectRecords(
-  projects: ProjectRecord[],
-  publicDirectory: string,
-): string[] {
+export function validateProjectRecords(projects: ProjectRecord[]): string[] {
   const errors: string[] = [];
   const seenIds = new Set<string>();
   const seenOrders = new Map<number, string>();
@@ -139,24 +134,6 @@ export function validateProjectRecords(
         );
       }
     }
-
-    if (data.previewVideo) {
-      if (data.previewVideo.startsWith("/")) {
-        errors.push(
-          `${project.id}: previewVideo must be relative to public without a leading slash.`,
-        );
-      } else {
-        const mediaPath = resolve(publicDirectory, data.previewVideo);
-        if (
-          !mediaPath.startsWith(`${publicDirectory}/`) ||
-          !existsSync(mediaPath)
-        ) {
-          errors.push(
-            `${project.id}: previewVideo does not exist at public/${data.previewVideo}.`,
-          );
-        }
-      }
-    }
   }
 
   return errors;
@@ -176,7 +153,6 @@ function listMdxFiles(directory: string): string[] {
 function main() {
   const repositoryRoot = resolve(import.meta.dirname, "..");
   const projectsDirectory = join(repositoryRoot, "src/content/projects");
-  const publicDirectory = join(repositoryRoot, "public");
   const projects: ProjectRecord[] = listMdxFiles(projectsDirectory).map(
     (file) => {
       const parsed = matter(readFileSync(file, "utf8"));
@@ -189,7 +165,7 @@ function main() {
       };
     },
   );
-  const errors = validateProjectRecords(projects, publicDirectory);
+  const errors = validateProjectRecords(projects);
 
   if (errors.length > 0) {
     console.error("Content validation failed:\n");

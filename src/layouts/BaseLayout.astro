@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { absoluteUrl, withBase } from "../utils/url";
 import { getPersonalMarkPath } from "../utils/personal-mark";
 import SiteNavigation from "../components/layout/SiteNavigation.astro";
+import { siteData } from "../data/site";
 import "../styles/global.css";
 
 interface Props {
@@ -14,13 +15,16 @@ interface Props {
 const { title, description, canonicalPath = "" } = Astro.props;
 const canonical = absoluteUrl(canonicalPath, Astro.site);
 const personalMarkPath = getPersonalMarkPath(resolve("public"));
+const socialImage = siteData.socialImagePath
+  ? absoluteUrl(siteData.socialImagePath, Astro.site)
+  : undefined;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f3f5f4" />
     {
@@ -41,6 +45,20 @@ const personalMarkPath = getPersonalMarkPath(resolve("public"));
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    {
+      socialImage && (
+        <>
+          <meta property="og:image" content={socialImage} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta
+            property="og:image:alt"
+            content={`Portrait of ${siteData.title.split(" — ")[0]}`}
+          />
+          <meta name="twitter:card" content="summary_large_image" />
+        </>
+      )
+    }
     <title>{title}</title>
   </head>
   <body>

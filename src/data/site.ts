@@ -24,5 +24,6 @@ export const siteData = {
     { from: 18, text: "Probably learning a new skill, just because" },
     { from: 21, text: "Probably collecting fun facts for no reason" },
   ],
-  socialImagePath: "",
+  // Link-preview image (1200×630) shown when the site is shared.
+  socialImagePath: "images/og.jpg",
 } as const;
