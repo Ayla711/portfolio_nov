@@ -237,6 +237,7 @@ test("LingGou EduBot is last in Others and absent from the four selected project
   assert.deepEqual(
     [...others.matchAll(/data-project-id="([^"]+)"/g)].map((match) => match[1]),
     [
+      "tutela",
       "following-to-discovery",
       "evolution-of-commemoration",
       "where-is-my-body",
@@ -246,9 +247,10 @@ test("LingGou EduBot is last in Others and absent from the four selected project
   assert.equal([...selected.matchAll(/data-project-card\b/g)].length, 4);
   assert.doesNotMatch(
     selected,
-    /following-to-discovery|evolution-of-commemoration|where-is-my-body|linggou-edubot/,
+    /tutela|following-to-discovery|evolution-of-commemoration|where-is-my-body|linggou-edubot/,
   );
   for (const id of [
+    "tutela",
     "following-to-discovery",
     "evolution-of-commemoration",
     "where-is-my-body",
@@ -357,4 +359,22 @@ test("each existing case retains its route and the shared homepage navigation", 
     assert.ok(html.includes('href="' + base + '#projects"'));
     assert.match(html, /id="main-content"/);
   }
+});
+
+test("The Reader's Atlas leads Selected Projects and opens its live site", () => {
+  const selected = home.match(
+    /<section\b[^>]*id="projects"[^>]*>[\s\S]*?<\/section>/,
+  )?.[0];
+  assert.ok(selected);
+  assert.equal(
+    selected.match(/data-project-id="([^"]+)"/)?.[1],
+    "readers-atlas",
+  );
+  const card = selected.match(
+    /<a\b[^>]*href="https:\/\/ayla711\.github\.io\/readers-atlas\/"[^>]*>[\s\S]*?<\/a>/,
+  )?.[0];
+  assert.ok(card, "The Reader's Atlas must link to its live site");
+  assert.match(card, /target="_blank"/);
+  assert.match(card, /Visit site/);
+  assert.doesNotMatch(card, /View PDF/);
 });

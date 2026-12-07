@@ -63,7 +63,11 @@ const visibleCapabilities = data.capabilities.slice(0, 2);
       {
         hasLink && (
           <span class="case-link">
-            {external ? "View PDF" : "View project"}{" "}
+            {external
+              ? external.includes("drive.google.com")
+                ? "View PDF"
+                : "Visit site"
+              : "View project"}{" "}
             <span aria-hidden="true">↗</span>
           </span>
         )

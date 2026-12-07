@@ -48,7 +48,7 @@ The left rail shows the circular portrait, name, signature, and Resume / LinkedI
 - `video` — a minimal page with a click-to-play YouTube player (`heroVideo`); any MDX body text is shown under the title (Where Is My Body?).
 - `design` / `research` (default `design`) — five `CaseSection`s with ids overview, insight, decisions, prototype, reflection. `templates/project.mdx` is a starting point.
 
-For a card that opens a link instead of a page (The Reading Pensieve and LingGou EduBot open PDFs on Google Drive), set `detailPage: false` and `externalUrl`.
+For a card that opens a link instead of a page, set `detailPage: false` and `externalUrl`. The Reader's Atlas opens its live site (https://ayla711.github.io/readers-atlas/, built from the separate `readers-atlas` repository, so its updates need no change here) and its card reads "Visit site"; The Reading Pensieve and LingGou EduBot open PDFs on Google Drive and read "View PDF".
 
 ## Add or edit a project
 
