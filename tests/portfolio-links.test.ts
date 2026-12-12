@@ -223,7 +223,7 @@ test("the project grid retains every featured project with a single image and va
   });
 });
 
-test("LingGou EduBot is last in Others and absent from the four selected projects", async () => {
+test("Others lists its five projects in the chosen order, none of them among the four selected projects", async () => {
   const others = home.match(
     /<section\b[^>]*id="others"[^>]*>[\s\S]*?<\/section>/,
   )?.[0];
@@ -232,19 +232,20 @@ test("LingGou EduBot is last in Others and absent from the four selected project
   )?.[0];
   assert.ok(others);
   assert.ok(selected);
-  // Others is one row that scrolls sideways, with a row of dots under it
+  // Others is one row that scrolls sideways, with a row of dots on its heading
   assert.match(others, /class="project-rail"[^>]*tabindex="0"/);
   assert.match(others, /data-rail-dots/);
   assert.doesNotMatch(others, /data-rail-step/);
   assert.doesNotMatch(others, /Draft section|Content to be added/);
   assert.deepEqual(
     [...others.matchAll(/data-project-id="([^"]+)"/g)].map((match) => match[1]),
+    // newest first, except that Tutela comes before the Dec 2025 essay
     [
+      "evolution-of-commemoration",
       "tutela",
       "following-to-discovery",
-      "evolution-of-commemoration",
-      "where-is-my-body",
       "linggou-edubot",
+      "where-is-my-body",
     ],
   );
   assert.equal([...selected.matchAll(/data-project-card\b/g)].length, 4);

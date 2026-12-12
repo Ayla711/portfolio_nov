@@ -35,7 +35,7 @@ Some tests read `dist`, so run the full `npm run ci` on a fresh checkout.
 
 The left rail shows the circular portrait, name, signature, and Resume / LinkedIn / Email. The main column has About Me, **Selected Projects**, **Others**, and a footer (a status line that follows the Ann Arbor clock, Say hello, live time).
 
-- Section: `homeSection: projects` (default) or `others`. Selected Projects is a two-column grid; Others is one row that scrolls sideways (swipe, trackpad or the dots on the heading line), with soft blurred edges.
+- Section: `homeSection: projects` (default) or `others`. Selected Projects is a two-column grid; Others is one row that scrolls sideways (swipe, trackpad or the dots on the heading line), with soft blurred edges; its cards are compact (summary cut to two lines) and run roughly newest first (Tutela is moved up to second).
 - Order: `featuredOrder`, unique across both sections; lower comes first. Remove it to keep a project off the homepage.
 - Card text: `title`, `year`, `summary`, `role`, and the first two `capabilities`. Image: `cover` (cropped 16:9) with `coverAlt`.
 

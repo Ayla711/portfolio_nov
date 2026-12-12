@@ -308,6 +308,40 @@ const otherProjects = featuredProjects.filter(
     scroll-snap-align: start;
   }
 
+  /* Cards in the row are kept compact: a smaller title, the summary cut to two
+     lines (the full text is on each project's page) and tighter spacing. Every
+     card is as tall as the tallest, so this sets the height of the whole row. */
+  .project-rail :global(.project-card-body) {
+    gap: 0.55rem;
+    padding: 1rem 1.1rem 0.5rem;
+  }
+
+  .project-rail :global(.project-card-heading h3) {
+    font-size: 1.15rem;
+  }
+
+  .project-rail :global(.project-card-heading h3),
+  .project-rail :global(.project-summary) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .project-rail :global(.project-summary) {
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .project-rail :global(.capability-tags) {
+    margin-top: 0.2rem;
+  }
+
+  .project-rail :global(.case-link) {
+    min-height: 2.25rem;
+  }
+
   .project-rail:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
