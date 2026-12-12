@@ -58,10 +58,36 @@ const otherProjects = featuredProjects.filter(
       >
         <header class="section-heading">
           <h2 id="others-title">Others</h2>
-          <p>My playground: writing, film, data, robots and more to come.</p>
+          {
+            otherProjects.length > 0 && (
+              <div
+                class="rail-position"
+                role="group"
+                aria-label="Other projects, position"
+                data-rail-position
+                hidden
+              >
+                <span class="rail-dots" data-rail-dots />
+              </div>
+            )
+          }
         </header>
-        <div class="project-grid">
-          {otherProjects.map((project) => <ProjectSummary project={project} />)}
+        <div class="rail-frame" data-rail-frame>
+          <div
+            id="others-rail"
+            class="project-rail"
+            role="region"
+            aria-label="Other projects, scroll sideways"
+            tabindex="0"
+          >
+            {
+              otherProjects.map((project) => (
+                <ProjectSummary project={project} />
+              ))
+            }
+          </div>
+          <span class="rail-fade rail-fade--start" aria-hidden="true"></span>
+          <span class="rail-fade rail-fade--end" aria-hidden="true"></span>
         </div>
         {
           otherProjects.length === 0 && (
@@ -126,6 +152,72 @@ const otherProjects = featuredProjects.filter(
     tick();
     window.setInterval(tick, 1000);
   }
+
+  // Others: a sideways-scrolling row with soft blurred edges, and a row of dots
+  // on the heading line, one per stop (click one to go there). The row snaps card by card; the "stops" are the scroll positions
+  // it can rest at (each card's start, up to the end of the row). The footer is
+  // hidden when everything already fits.
+  const rail = document.querySelector<HTMLElement>("#others-rail");
+  const position = document.querySelector<HTMLElement>("[data-rail-position]");
+  if (rail && position) {
+    const dots = position.querySelector<HTMLElement>("[data-rail-dots]")!;
+    const frame = rail.closest<HTMLElement>("[data-rail-frame]")!;
+    let stops: number[] = [];
+
+    const measure = () => {
+      const inset = parseFloat(getComputedStyle(rail).scrollPaddingLeft) || 0;
+      const max = rail.scrollWidth - rail.clientWidth;
+      const starts = [
+        ...rail.querySelectorAll<HTMLElement>("[data-project-card]"),
+      ].map((card) => card.offsetLeft - inset);
+      stops = starts.filter((x) => x < max - 24);
+      if (max > 1) stops.push(max);
+      if (dots.childElementCount !== stops.length) {
+        dots.replaceChildren(
+          ...stops.map((_, index) => {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "rail-dot";
+            dot.setAttribute("aria-controls", "others-rail");
+            dot.setAttribute(
+              "aria-label",
+              `Position ${index + 1} of ${stops.length}`,
+            );
+            dot.addEventListener("click", () =>
+              rail.scrollTo({ left: stops[index] }),
+            );
+            return dot;
+          }),
+        );
+      }
+      position.hidden = max <= 1;
+    };
+
+    const update = () => {
+      const max = rail.scrollWidth - rail.clientWidth;
+      const here = rail.scrollLeft;
+      let active = 0;
+      stops.forEach((x, index) => {
+        if (Math.abs(x - here) < Math.abs(stops[active] - here)) active = index;
+      });
+      [...dots.children].forEach((dot, index) => {
+        dot.classList.toggle("is-active", index === active);
+        if (index === active) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      });
+      // the fade on a side shows only while there are cards beyond it
+      frame.classList.toggle("at-start", here <= 1);
+      frame.classList.toggle("at-end", here >= max - 1);
+    };
+
+    rail.addEventListener("scroll", update, { passive: true });
+    new ResizeObserver(() => {
+      measure();
+      update();
+    }).observe(rail);
+    measure();
+    update();
+  }
 </script>
 
 <style>
@@ -136,11 +228,13 @@ const otherProjects = featuredProjects.filter(
     gap: 3rem;
     width: min(100%, var(--home-max));
     margin-inline: auto;
-    padding: 3rem var(--page-gutter) 1.5rem;
+    padding: 3rem var(--page-gutter) 2.5rem;
   }
 
   .content-stream {
     display: grid;
+    /* a single column as wide as the space, not as its widest child (the Others row) */
+    grid-template-columns: minmax(0, 1fr);
     gap: 3.5rem;
     min-width: 0;
   }
@@ -168,6 +262,7 @@ const otherProjects = featuredProjects.filter(
   }
 
   .section-heading p {
+    margin-left: auto;
     color: var(--color-muted);
     font-size: 0.875rem;
   }
@@ -183,6 +278,155 @@ const otherProjects = featuredProjects.filter(
     border-top: var(--line);
   }
 
+  /* Others: one row that scrolls sideways. Cards are a little narrower than in
+     the grid so the next one peeks in from the right. */
+  .project-rail {
+    /* positioned, so each card's offsetLeft is measured from the row (see the script) */
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(15rem, 40%, 22rem);
+    gap: 1.5rem;
+    /* room for the card hover shadow and focus ring inside the scroller */
+    margin: -0.5rem -0.5rem 0;
+    padding: 0.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    /* without this the cards scrolled out of view still widen the page */
+    contain: paint;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.5rem;
+    /* no scrollbar: the footer below shows where you are */
+    scrollbar-width: none;
+  }
+
+  .project-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .project-rail > :global(*) {
+    scroll-snap-align: start;
+  }
+
+  .project-rail:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 0.6rem;
+  }
+
+  /* The row's edges: the cards blur and fade into the page on whichever side
+     has more to scroll to, so the cards in the middle stand out. */
+  .rail-frame {
+    position: relative;
+    --fade: clamp(3rem, 16%, 10rem);
+  }
+
+  .rail-fade {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    /* 3px wider and 3px further out than the row, so the card cut off at the
+       row's edge cannot show through as a hairline seam */
+    width: calc(var(--fade) + 3px);
+    pointer-events: none;
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    transition: opacity 220ms ease;
+  }
+
+  .rail-fade--start {
+    left: calc(-0.5rem - 3px);
+    background: linear-gradient(
+      to right,
+      var(--color-background) 8%,
+      transparent
+    );
+    -webkit-mask-image: linear-gradient(to right, #000 25%, transparent);
+    mask-image: linear-gradient(to right, #000 25%, transparent);
+  }
+
+  .rail-fade--end {
+    right: calc(-0.5rem - 3px);
+    background: linear-gradient(
+      to left,
+      var(--color-background) 8%,
+      transparent
+    );
+    -webkit-mask-image: linear-gradient(to left, #000 25%, transparent);
+    mask-image: linear-gradient(to left, #000 25%, transparent);
+  }
+
+  .rail-frame.at-start .rail-fade--start,
+  .rail-frame.at-end .rail-fade--end {
+    opacity: 0;
+  }
+
+  /* the dots sit at the right end of the Others heading line */
+  .rail-position {
+    display: flex;
+    align-self: center;
+    margin-left: auto;
+    /* the dots' hit areas reach past the drawn dot: line the last dot up with the column edge */
+    margin-right: -0.15rem;
+  }
+
+  .rail-position[hidden] {
+    display: none;
+  }
+
+  .rail-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.1rem;
+  }
+
+  /* dots; the current one stretches into a short pill */
+  /* each dot is a button with a 24px hit area; the mark is drawn by ::before */
+  .rail-position :global(.rail-dot) {
+    display: grid;
+    place-items: center;
+    min-width: 0.9rem;
+    height: 1.5rem;
+    padding: 0 0.15rem;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .rail-position :global(.rail-dot)::before {
+    content: "";
+    display: block;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: var(--color-line-strong);
+    transition:
+      width var(--duration-fast) ease,
+      background-color var(--duration-fast) ease;
+  }
+
+  .rail-position :global(.rail-dot:hover)::before {
+    background: var(--color-subtle);
+  }
+
+  .rail-position :global(.rail-dot.is-active)::before {
+    width: 1.4rem;
+    background: var(--color-accent);
+  }
+
+  .rail-position :global(.rail-dot:focus-visible) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+    border-radius: 999px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .project-rail {
+      scroll-behavior: smooth;
+    }
+  }
+
   .empty-state {
     font-size: 0.95rem;
   }
@@ -193,10 +437,13 @@ const otherProjects = featuredProjects.filter(
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: 1.5rem;
-    padding-top: 1.25rem;
+    /* the stream's gap is for sections; the footer closes the page a step closer */
+    margin-top: -1rem;
+    padding-top: 1.5rem;
     border-top: var(--line);
     color: var(--color-muted);
-    font-size: 0.95rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
   }
 
   .site-footer-cta {
@@ -204,13 +451,19 @@ const otherProjects = featuredProjects.filter(
     align-items: center;
     gap: 0.3rem;
     min-height: 44px;
-    color: var(--color-muted);
-    font-size: 0.9rem;
+    margin-block: -0.6rem;
+    color: var(--color-text-strong);
+    font-weight: 500;
+    text-decoration-color: var(--color-line-strong);
+    transition:
+      color var(--duration-fast) ease,
+      text-decoration-color var(--duration-fast) ease;
   }
 
   .site-footer-cta:hover,
   .site-footer-cta:focus-visible {
     color: var(--color-accent);
+    text-decoration-color: currentColor;
   }
 
   .site-footer-clock {
@@ -251,6 +504,17 @@ const otherProjects = featuredProjects.filter(
     .project-grid {
       grid-template-columns: minmax(0, 1fr);
       gap: 1.5rem;
+    }
+
+    /* phone: swipe; one card and a slice of the next */
+    .project-rail {
+      grid-auto-columns: 82%;
+      gap: 1rem;
+    }
+
+    /* one card fills the width, so only a thin blur at the edges */
+    .rail-frame {
+      --fade: 1.5rem;
     }
 
     .section-heading p {

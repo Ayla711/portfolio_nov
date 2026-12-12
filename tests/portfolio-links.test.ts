@@ -232,7 +232,10 @@ test("LingGou EduBot is last in Others and absent from the four selected project
   )?.[0];
   assert.ok(others);
   assert.ok(selected);
-  assert.match(others, /class="project-grid"/);
+  // Others is one row that scrolls sideways, with a row of dots under it
+  assert.match(others, /class="project-rail"[^>]*tabindex="0"/);
+  assert.match(others, /data-rail-dots/);
+  assert.doesNotMatch(others, /data-rail-step/);
   assert.doesNotMatch(others, /Draft section|Content to be added/);
   assert.deepEqual(
     [...others.matchAll(/data-project-id="([^"]+)"/g)].map((match) => match[1]),
