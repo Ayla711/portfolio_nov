@@ -221,49 +221,30 @@ const otherProjects = featuredProjects.filter(
 </script>
 
 <style>
-  @font-face {
-    font-family: "Newsreader";
-    src: url("../assets/fonts/newsreader-latin-standard-normal.woff2")
-      format("woff2");
-    font-weight: 200 800;
-    font-display: swap;
-  }
-
-  @font-face {
-    font-family: "DM Sans";
-    src: url("../assets/fonts/dm-sans-latin-standard-normal.woff2")
-      format("woff2");
-    font-weight: 100 1000;
-    font-display: swap;
-  }
-
   :global(html.home) {
     --home-max: 87rem;
     --identity-width: clamp(9rem, 20vw, 14rem);
-    --font-display: "Newsreader", Georgia, serif;
-    --font-sans: "DM Sans", "Helvetica Neue", Arial, sans-serif;
-    --color-background: #fbfaf8;
-    --color-background-deep: #eee8e6;
-    --color-surface: var(--color-background);
-    --color-text-strong: #2c242f;
-    --color-text: #514954;
-    --color-muted: #685e6a;
-    --color-subtle: #695e69;
-    --color-line: #e0d9d7;
-    --color-line-strong: #b7a5b1;
-    --color-accent: #76435c;
     background: var(--color-background);
   }
 
   :global(html.home body) {
     background:
-      radial-gradient(ellipse 63% 30rem at 93% 0, #efdcd5, transparent 90%),
-      radial-gradient(ellipse 78% 28rem at 30% 0, #e7e7ee, transparent 95%),
+      radial-gradient(
+        ellipse 43% 22rem at 76% 0,
+        var(--color-signal-mist),
+        transparent 95%
+      ),
+      radial-gradient(
+        ellipse 46% 30rem at 97% 0,
+        var(--color-haze),
+        transparent 92%
+      ),
+      radial-gradient(
+        ellipse 60% 27rem at 50% 0,
+        var(--color-silver),
+        transparent 98%
+      ),
       var(--color-background);
-  }
-
-  :global(html.home ::selection) {
-    background: #ead8dc;
   }
 
   :global(html.compact-profile) {
@@ -305,10 +286,10 @@ const otherProjects = featuredProjects.filter(
   }
 
   h2 {
-    font-size: clamp(1.65rem, 4.6cqi, 2.375rem);
-    font-weight: 460;
+    font-size: clamp(1.43rem, 4cqi, 2.125rem);
+    font-weight: 555;
     line-height: 1.12;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.046em;
   }
 
   .project-grid {
@@ -572,7 +553,7 @@ const otherProjects = featuredProjects.filter(
     }
 
     h2 {
-      font-size: 1.5rem;
+      font-size: 1.3rem;
     }
 
     .rail-dots {

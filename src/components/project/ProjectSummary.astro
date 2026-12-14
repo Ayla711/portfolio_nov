@@ -94,7 +94,7 @@ const action = external
 
   .project-card-media {
     overflow: hidden;
-    border-radius: 0.55rem;
+    border-radius: 0.5rem;
     background: var(--color-background-deep);
   }
 
@@ -108,7 +108,9 @@ const action = external
 
   .project-card-body {
     display: grid;
-    gap: 0.625rem;
+    gap: var(--space-2);
+    flex: 1;
+    grid-template-rows: auto 1fr auto;
     padding-top: clamp(1rem, 4.4cqi, 1.5rem);
   }
 
@@ -120,23 +122,26 @@ const action = external
   }
 
   h3 {
-    font-family: var(--font-sans);
+    font-family: var(--font-display);
     font-size: clamp(1.25rem, 5.2cqi, 1.625rem);
     font-weight: 600;
     line-height: 1.25;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.04em;
     overflow-wrap: anywhere;
     transition: color var(--duration-fast) ease;
   }
 
   .project-summary {
     max-width: 48ch;
+    letter-spacing: -0.012em;
+    overflow-wrap: anywhere;
     font-size: 1rem;
     line-height: 1.55;
     text-wrap: pretty;
   }
 
   .project-meta {
+    overflow-wrap: anywhere;
     color: var(--color-muted);
     font-size: 0.84375rem;
     line-height: 1.5;

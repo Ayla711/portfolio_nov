@@ -1,44 +1,28 @@
 :root {
   color-scheme: light;
 
-  --color-background: #f3f5f4;
-  --color-background-deep: #e9edf0;
-  --color-surface: #fbfcfb;
-  --color-surface-soft: rgba(251, 252, 251, 0.72);
-  --color-text: #19263a;
-  --color-text-strong: #0c1728;
-  --color-muted: #5f6b7f; /* 4.8:1 on the page tint (AA) */
-  --color-subtle: #8a95a6;
-  --color-line: rgba(38, 61, 88, 0.18);
-  --color-line-strong: rgba(38, 61, 88, 0.34);
-  --color-accent: #5f58e8;
-  --color-signal-blue: #56a6ed;
-  --color-signal-violet: #8b72ed;
-  --color-signal-mist: #c7dff0;
-  --color-identity-mint: #dff7f2;
-  --color-identity-blue: #8eb8f2;
-  --color-identity-lilac: #aaa5e8;
-  --color-identity-peach: #efbba4;
-  --gradient-signal: linear-gradient(
-    112deg,
-    var(--color-signal-blue),
-    var(--color-signal-violet)
-  );
+  /* Shared interface colors stay independent of project artwork. */
+  --color-background: #fafbfd;
+  --color-background-deep: #e8edf5;
+  --color-surface: #fff;
+  --color-surface-soft: #f1f4fa;
+  --color-text-strong: #161e31;
+  --color-text: #475369;
+  --color-muted: #505e74;
+  --color-subtle: #546179;
+  --color-line: #dbe1ed;
+  --color-line-strong: #a2afca;
+  --color-accent: #40578d;
+  --color-signal-mist: #d2e9ef;
+  --color-haze: #c5ceec;
+  --color-silver: #e8ebf6;
+  --color-selection: #ccdff6;
 
-  --font-display:
-    "Avenir Next", Avenir, "Helvetica Neue", ui-sans-serif, system-ui,
-    sans-serif;
-  --font-sans:
-    Inter, "Helvetica Neue", ui-sans-serif, system-ui, -apple-system,
-    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Geist", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-display: "Space Grotesk", var(--font-sans);
   --font-mono:
     "SFMono-Regular", "SF Mono", "Roboto Mono", Consolas, ui-monospace,
     monospace;
-  /* Used sparingly, for the sign-off at the end of a case study. */
-  --font-serif:
-    "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
-    serif;
-
   --text-xs: 0.72rem;
   --text-sm: 0.84rem;
   --text-body: clamp(1rem, 0.96rem + 0.15vw, 1.08rem);

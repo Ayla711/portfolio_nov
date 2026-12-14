@@ -2,6 +2,21 @@
 @import "./typography.css";
 @import "./utilities.css";
 
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("../assets/fonts/space-grotesk-latin-wght-normal.woff2")
+    format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist";
+  src: url("../assets/fonts/geist-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 *,
 *::before,
 *::after {
@@ -19,18 +34,7 @@ body {
   min-height: 100svh;
   margin: 0;
   overflow-x: hidden;
-  background:
-    radial-gradient(
-      circle at 4% 10%,
-      rgba(86, 166, 237, 0.12),
-      transparent 26rem
-    ),
-    radial-gradient(
-      circle at 86% 4%,
-      rgba(139, 114, 237, 0.1),
-      transparent 30rem
-    ),
-    var(--color-background);
+  background: var(--color-background);
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: 100%;
@@ -59,7 +63,7 @@ select {
 }
 
 ::selection {
-  background: rgba(95, 88, 232, 0.2);
+  background: var(--color-selection);
   color: var(--color-text-strong);
 }
 
