@@ -9,18 +9,7 @@ const { about } = profileData;
   <span id="about" class="anchor-alias" aria-hidden="true"></span>
   <h2 id="about-title" class="visually-hidden">About Me</h2>
   <p class="introduction">
-    {about.greeting}{" "}<span
-      >{about.preferredName}.<svg
-        aria-hidden="true"
-        viewBox="0 0 38 36"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="3"
-        stroke-linecap="round"
-      >
-        <path d="M4 15 Q5 8 8 3 M15 21 Q22 12 29 10 M21 31 Q27 30 35 31"></path>
-      </svg></span
-    >
+    {about.greeting}{" "}<span>{about.preferredName}.</span>
   </p>
   <p class="statement">{profileData.statement}</p>
   <p class="about-program">
@@ -42,22 +31,13 @@ const { about } = profileData;
   .introduction {
     font-family: var(--font-display);
     font-size: clamp(2.75rem, 4.5vw, 4.25rem);
-    padding-right: 0.7em;
     font-weight: 600;
     letter-spacing: -0.045em;
     line-height: 1.1;
     color: var(--color-text-strong);
   }
 
-  .introduction svg {
-    position: absolute;
-    width: 0.47em;
-    top: 0;
-    left: calc(100% + 0.13em);
-  }
-
   .introduction span {
-    position: relative;
     display: inline-block;
     margin-left: 0.06em;
     color: var(--color-accent);
@@ -113,7 +93,15 @@ const { about } = profileData;
     text-decoration: underline;
   }
 
-  @media (max-width: 38rem) {
+  @container (max-width: 32rem) {
+    .introduction {
+      font-size: clamp(1.875rem, 14cqi, 2.75rem);
+    }
+
+    .statement {
+      font-size: 1rem;
+    }
+
     .about-panel {
       gap: 0.75rem;
     }
@@ -128,7 +116,7 @@ const { about } = profileData;
     }
   }
 
-  @media (max-width: 23rem) {
+  @container (max-width: 19rem) {
     .about-program span::after {
       display: none;
     }

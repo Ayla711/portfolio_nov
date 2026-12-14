@@ -12,7 +12,7 @@ const initials = profileData.name
   .join("");
 ---
 
-<aside class="identity-rail" aria-label="Portfolio introduction">
+<aside id="profile" class="identity-rail" aria-label="Portfolio introduction">
   <div class:list={["portrait", { "portrait--monogram": !about.portrait }]}>
     {
       about.portrait ? (
@@ -20,7 +20,7 @@ const initials = profileData.name
           src={about.portrait}
           alt={about.portraitAlt}
           widths={[160, 180, 240, 360]}
-          sizes="(max-width: 736px) 80px, (max-width: 960px) 96px, 180px"
+          sizes="(max-width: 960px) 20vw, 180px"
           loading="eager"
           style={{ objectPosition: about.portraitPosition }}
         />
@@ -36,10 +36,11 @@ const initials = profileData.name
     <h1>
       <a
         class="wordmark"
+        data-short-name={about.preferredName}
         href={withBase()}
         aria-label={`${profileData.name}, home`}
       >
-        {profileData.name}
+        <span>{profileData.name}</span>
       </a>
     </h1>
   </div>
@@ -55,7 +56,12 @@ const initials = profileData.name
   <nav class="profile-links" aria-label="Resume and contact">
     {
       siteData.resumeUrl && (
-        <a href={siteData.resumeUrl} target="_blank" rel="noreferrer">
+        <a
+          title={siteData.resumeLabel}
+          href={siteData.resumeUrl}
+          target="_blank"
+          rel="noreferrer"
+        >
           <svg
             width="18"
             height="18"
@@ -73,11 +79,16 @@ const initials = profileData.name
               stroke-linejoin="round"
             />
           </svg>
-          {siteData.resumeLabel} <ArrowUpRight />
+          <span>{siteData.resumeLabel}</span> <ArrowUpRight />
         </a>
       )
     }
-    <a href={siteData.linkedInUrl} target="_blank" rel="noreferrer">
+    <a
+      title="LinkedIn"
+      href={siteData.linkedInUrl}
+      target="_blank"
+      rel="noreferrer"
+    >
       <svg
         width="18"
         height="18"
@@ -92,9 +103,10 @@ const initials = profileData.name
           d="M5.5 10h3v9h-3v-9Zm5 0h2.8v1.2c.6-.9 1.5-1.5 2.8-1.5 2.5 0 3.4 1.6 3.4 4V19h-3v-4.7c0-1.3-.4-2-1.5-2s-1.5.8-1.5 2V19h-3v-9Z"
           fill="var(--color-surface)"></path>
       </svg>
-      LinkedIn <ArrowUpRight />
+      <span>LinkedIn</span>
+      <ArrowUpRight />
     </a>
-    <a href={`mailto:${siteData.email}`}>
+    <a title="Email" href={`mailto:${siteData.email}`}>
       <svg
         width="18"
         height="18"
@@ -112,7 +124,8 @@ const initials = profileData.name
           stroke-linecap="round"
           stroke-linejoin="round"></path>
       </svg>
-      Email <ArrowUpRight />
+      <span>Email</span>
+      <ArrowUpRight />
     </a>
   </nav>
 </aside>
@@ -120,13 +133,14 @@ const initials = profileData.name
 <style>
   .identity-rail {
     position: sticky;
-    top: 6rem;
+    container-type: inline-size;
+    top: calc(var(--header-height) + 1rem);
     display: flex;
     align-self: start;
     align-items: center;
     min-width: 0;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: clamp(0.75rem, 2vw, 1.25rem);
   }
 
   .portrait {
@@ -228,41 +242,17 @@ const initials = profileData.name
     color: var(--color-accent);
   }
 
-  @media (max-height: 45rem) {
-    .identity-rail {
-      position: static;
-    }
-  }
-
-  @media (max-width: 60rem) {
-    .identity-rail {
-      position: static;
-      display: grid;
-      grid-template-columns: 6rem 1fr auto;
-      align-items: center;
-      gap: 0.5rem 1.5rem;
-    }
-
+  @container (max-width: 13rem) {
     .portrait {
-      grid-row: 1 / 3;
+      max-width: 80%;
     }
 
-    .brand-row {
-      justify-content: start;
+    h1 {
+      font-size: clamp(0.875rem, 13cqi, 1.3125rem);
     }
 
     .personal-signature {
-      width: 4.25rem;
-      grid-column: 2;
-      justify-self: start;
-    }
-
-    .profile-links {
-      grid-column: 3;
-      grid-row: 1 / 3;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0 1.25rem;
+      width: min(65%, 4.5rem);
     }
 
     .profile-links a {
@@ -275,30 +265,51 @@ const initials = profileData.name
     }
   }
 
-  @media (max-width: 46rem) {
-    .identity-rail {
-      grid-template-columns: 5rem minmax(0, 1fr);
-      gap: 0.375rem 1.125rem;
-    }
-
-    .personal-signature {
-      width: 3.75rem;
-    }
-
-    h1 {
-      font-size: clamp(1.125rem, 5.5vw, 1.5rem);
-      text-align: left;
-    }
-
+  @container (max-width: 7rem) {
     .profile-links {
-      grid-area: 3 / 1 / auto / -1;
-      width: 100%;
-      justify-content: space-between;
-      gap: 0 0.25rem;
+      justify-items: center;
+      gap: 0.625rem;
     }
 
     .profile-links a {
-      gap: 0.3rem;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.25rem;
+      min-width: 44px;
+      font-size: 0.8125rem;
+    }
+  }
+
+  @container (max-width: 4rem) {
+    .portrait {
+      max-width: 100%;
+    }
+
+    .wordmark span,
+    .personal-signature {
+      display: none;
+    }
+
+    .wordmark::before {
+      content: attr(data-short-name);
+    }
+
+    .profile-links {
+      gap: 0.25rem;
+    }
+
+    .profile-links a span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  @media (max-height: 38rem) {
+    .identity-rail {
+      position: static;
     }
   }
 </style>

@@ -222,6 +222,7 @@ const otherProjects = featuredProjects.filter(
 
 <style>
   :global(html.home) {
+    --identity-width: clamp(9rem, 21vw, 15rem);
     --font-display: "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif;
     --color-background: #fafbf9;
     --color-background-deep: #e9efed;
@@ -244,6 +245,10 @@ const otherProjects = featuredProjects.filter(
     background: #cce9e9;
   }
 
+  :global(html.compact-profile) {
+    --identity-width: 3rem;
+  }
+
   .site-shell {
     display: grid;
     grid-template-columns: var(--identity-width) minmax(0, 1fr);
@@ -255,6 +260,7 @@ const otherProjects = featuredProjects.filter(
   }
 
   .content-stream {
+    container-type: inline-size;
     display: grid;
     /* a single column as wide as the space, not as its widest child (the Others row) */
     grid-template-columns: minmax(0, 1fr);
@@ -508,7 +514,7 @@ const otherProjects = featuredProjects.filter(
     content: " / ";
   }
 
-  @media (max-width: 48rem) {
+  @container (max-width: 42rem) {
     .site-footer {
       grid-template-columns: minmax(0, 1fr);
       gap: 0.25rem;
@@ -523,17 +529,45 @@ const otherProjects = featuredProjects.filter(
 
   @media (max-width: 60rem) {
     .site-shell {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1.75rem;
+      gap: clamp(1.25rem, 3vw, 2rem);
       padding-top: 1.5rem;
+    }
+
+    .content-stream {
+      gap: 2.25rem;
     }
   }
 
-  @media (max-width: 38rem) {
-    .content-stream {
-      gap: 2.5rem;
+  @media (max-width: 42rem) {
+    :global(html.home:not(.compact-profile)) {
+      --identity-width: clamp(5rem, 22vw, 8.5rem);
     }
 
+    :global(html.home) {
+      --page-gutter: clamp(0.75rem, 3.6vw, 1.25rem);
+    }
+
+    .site-shell {
+      gap: clamp(0.875rem, 4vw, 1.5rem);
+      padding-top: 1rem;
+    }
+  }
+
+  @container (max-width: 14rem) {
+    .section-heading {
+      column-gap: 0.25rem;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+    }
+
+    .rail-dots {
+      gap: 0;
+    }
+  }
+
+  @container (max-width: 32rem) {
     .project-grid {
       grid-template-columns: minmax(0, 1fr);
       gap: 2.25rem;
@@ -541,7 +575,7 @@ const otherProjects = featuredProjects.filter(
 
     /* phone: swipe; one card and a slice of the next */
     .project-rail {
-      grid-auto-columns: 82%;
+      grid-auto-columns: max(82%, min(13rem, 90%));
       gap: 1rem;
     }
 

@@ -184,7 +184,10 @@ const visibleCapabilities = data.capabilities.slice(0, 2);
   .capability-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 0.6rem;
+    /* Clip the separator when the next capability wraps to a new line. */
+    column-gap: 1em;
+    row-gap: 0.25rem;
+    overflow: hidden;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -193,9 +196,16 @@ const visibleCapabilities = data.capabilities.slice(0, 2);
     line-height: 1.5;
   }
 
+  .capability-tags li {
+    position: relative;
+  }
+
   .capability-tags li + li::before {
     content: "·";
-    margin-right: 0.6rem;
+    position: absolute;
+    left: -1em;
+    width: 1em;
+    text-align: center;
   }
 
   .case-link {
