@@ -1,5 +1,6 @@
 ---
 import { profileData } from "../../data/profile";
+import ArrowUpRight from "./ArrowUpRight.astro";
 
 const { about } = profileData;
 ---
@@ -7,87 +8,132 @@ const { about } = profileData;
 <section id="about-me" class="about-panel" aria-labelledby="about-title">
   <span id="about" class="anchor-alias" aria-hidden="true"></span>
   <h2 id="about-title" class="visually-hidden">About Me</h2>
-  <div class="about-copy">
-    <p class="introduction">
-      <strong>{about.heading}</strong>{" "}
-      {profileData.statement}
-    </p>
-    <p class="about-program">
-      <span>{about.field}</span>
-      <span class="about-separator" aria-hidden="true">|</span>
-      <a href={about.program.url} target="_blank" rel="noopener"
-        >{about.program.label}</a
+  <p class="introduction">
+    {about.greeting}{" "}<span
+      >{about.preferredName}.<svg
+        aria-hidden="true"
+        viewBox="0 0 38 36"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-linecap="round"
       >
-    </p>
-  </div>
+        <path d="M4 15 Q5 8 8 3 M15 21 Q22 12 29 10 M21 31 Q27 30 35 31"></path>
+      </svg></span
+    >
+  </p>
+  <p class="statement">{profileData.statement}</p>
+  <p class="about-program">
+    <span>{about.field}</span>
+    <a href={about.program.url} target="_blank" rel="noopener">
+      {about.program.label}
+      <ArrowUpRight />
+    </a>
+  </p>
 </section>
 
 <style>
   .about-panel {
     position: relative;
-    isolation: isolate;
-    padding: 1.5rem 1.75rem 1.75rem;
-    border: 1px solid rgba(38, 61, 88, 0.09);
-    border-radius: 0.75rem;
-    background:
-      radial-gradient(
-        ellipse at 0% 0%,
-        rgba(223, 247, 242, 0.65),
-        transparent 65%
-      ),
-      radial-gradient(
-        ellipse at 100% 0%,
-        rgba(170, 165, 232, 0.12),
-        transparent 55%
-      ),
-      var(--color-surface-soft);
-  }
-
-  .about-copy {
     display: grid;
     gap: 1rem;
-    max-width: 48rem;
-  }
-
-  p {
-    font-size: var(--text-body);
-    line-height: 1.7;
-    text-wrap: pretty;
   }
 
   .introduction {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 4.5vw, 4.25rem);
+    padding-right: 0.7em;
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1.1;
     color: var(--color-text-strong);
   }
 
-  .about-program a {
-    color: inherit;
-    text-decoration: none;
-    transition: color var(--duration-fast) ease;
+  .introduction svg {
+    position: absolute;
+    width: 0.47em;
+    top: 0;
+    left: calc(100% + 0.13em);
   }
 
-  .about-program a:hover,
-  .about-program a:focus-visible {
+  .introduction span {
+    position: relative;
+    display: inline-block;
+    margin-left: 0.06em;
     color: var(--color-accent);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.12em;
+    letter-spacing: -0.05em;
+  }
+
+  .statement {
+    font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.375rem);
+    letter-spacing: -0.02em;
+    line-height: 1.5;
+    text-wrap: pretty;
+    max-width: 53ch;
   }
 
   .about-program {
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
-    column-gap: 0.4em;
+    gap: 0.25rem 0.9rem;
+    color: var(--color-muted);
+    font-size: 0.925rem;
+    font-weight: 500;
   }
 
-  /* On phones the programme goes on its own line instead of breaking after
-     the separator. */
+  .about-program span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .about-program span::after {
+    content: "";
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--color-subtle);
+  }
+
+  .about-program a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .about-program a:hover,
+  .about-program a:focus-visible {
+    text-decoration: underline;
+  }
+
   @media (max-width: 38rem) {
     .about-panel {
-      padding: 1.25rem;
+      gap: 0.75rem;
     }
 
-    .about-separator {
+    .about-program {
+      font-size: 0.8125rem;
+    }
+
+    .about-program,
+    .about-program span {
+      column-gap: 0.55rem;
+    }
+  }
+
+  @media (max-width: 23rem) {
+    .about-program span::after {
       display: none;
     }
 
-    .about-program a {
+    .about-program span {
       flex-basis: 100%;
     }
   }

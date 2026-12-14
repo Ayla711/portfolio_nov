@@ -10,9 +10,10 @@ interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
+  home?: boolean;
 }
 
-const { title, description, canonicalPath = "" } = Astro.props;
+const { title, description, canonicalPath = "", home = false } = Astro.props;
 const canonical = absoluteUrl(canonicalPath, Astro.site);
 const personalMarkPath = getPersonalMarkPath(resolve("public"));
 const socialImage = siteData.socialImagePath
@@ -21,12 +22,12 @@ const socialImage = siteData.socialImagePath
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class:list={{ home }}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f3f5f4" />
+    <meta name="theme-color" content={home ? "#fafbf9" : "#f3f5f4"} />
     {
       personalMarkPath && (
         <link
