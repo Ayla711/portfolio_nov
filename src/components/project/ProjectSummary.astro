@@ -19,7 +19,11 @@ const detailHref = data.detailPage
 const hasLink = Boolean(detailHref);
 const CardTag = hasLink ? "a" : "div";
 const titleId = `project-title-${project.id}`;
-const visibleCapabilities = data.capabilities.slice(0, 2);
+const action = external
+  ? external.includes("drive.google.com")
+    ? "View PDF"
+    : "Visit site"
+  : "View project";
 ---
 
 <article
@@ -35,6 +39,7 @@ const visibleCapabilities = data.capabilities.slice(0, 2);
     target={external ? "_blank" : undefined}
     rel={external ? "noopener" : undefined}
     aria-labelledby={hasLink ? titleId : undefined}
+    aria-describedby={hasLink ? `action-${project.id}` : undefined}
   >
     <div class="project-card-media">
       <Image
@@ -49,32 +54,19 @@ const visibleCapabilities = data.capabilities.slice(0, 2);
     <div class="project-card-body">
       <header class="project-card-heading">
         <h3 id={titleId}>{data.title}</h3>
-        <span class="project-year">{data.year}</span>
-      </header>
-
-      <p class="project-summary">{data.summary}</p>
-      <p class="project-role">
-        <span class="visually-hidden">Role: </span>{data.role}
-      </p>
-
-      <div class="project-meta">
-        <ul class="capability-tags" aria-label={`${data.title} capabilities`}>
-          {visibleCapabilities.map((capability) => <li>{capability}</li>)}
-        </ul>
-
         {
           hasLink && (
-            <span class="case-link">
-              {external
-                ? external.includes("drive.google.com")
-                  ? "View PDF"
-                  : "Visit site"
-                : "View project"}{" "}
-              <ArrowUpRight />
+            <span class="case-link" id={`action-${project.id}`}>
+              <span>{action}</span> <ArrowUpRight />
             </span>
           )
         }
-      </div>
+      </header>
+      <p class="project-summary">{data.summary}</p>
+      <p class="project-meta">
+        <span>{data.year}</span>
+        {data.homeSection === "projects" && <span>{data.role}</span>}
+      </p>
     </div>
   </CardTag>
 </article>
@@ -115,114 +107,95 @@ const visibleCapabilities = data.capabilities.slice(0, 2);
   }
 
   .project-card-body {
-    display: flex;
-    flex: 1;
-    min-width: 0;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.55rem;
-    padding-top: 1rem;
+    display: grid;
+    gap: 0.625rem;
+    padding-top: clamp(1rem, 4.4cqi, 1.5rem);
   }
 
   .project-card-heading {
     display: flex;
-    width: 100%;
     align-items: baseline;
     justify-content: space-between;
     gap: 0.75rem;
   }
 
   h3 {
-    min-width: 0;
-    font-size: clamp(1.25rem, 1.1rem + 0.25vw, 1.5rem);
+    font-family: var(--font-sans);
+    font-size: clamp(1.25rem, 5.2cqi, 1.625rem);
     font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.025em;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
     overflow-wrap: anywhere;
     transition: color var(--duration-fast) ease;
   }
 
-  .project-year {
-    flex-shrink: 0;
-    color: var(--color-muted);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-variant-numeric: tabular-nums;
-  }
-
   .project-summary {
+    max-width: 48ch;
     font-size: 1rem;
-    line-height: 1.5;
-    overflow-wrap: anywhere;
+    line-height: 1.55;
     text-wrap: pretty;
   }
 
-  .project-role {
-    margin-top: auto;
-    color: var(--color-muted);
-    font-size: 0.875rem;
-    line-height: 1.45;
-  }
-
   .project-meta {
-    display: flex;
-    width: 100%;
-    align-items: baseline;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    padding-top: 0.25rem;
-  }
-
-  /* Both cards in a row switch to a stacked caption at the same width. */
-  @container (max-width: 25rem) {
-    .project-meta {
-      flex-direction: column;
-    }
-  }
-
-  .capability-tags {
-    display: flex;
-    flex-wrap: wrap;
-    /* Clip the separator when the next capability wraps to a new line. */
-    column-gap: 1em;
-    row-gap: 0.25rem;
-    overflow: hidden;
-    margin: 0;
-    padding: 0;
-    list-style: none;
     color: var(--color-muted);
-    font-size: 0.8125rem;
+    font-size: 0.84375rem;
     line-height: 1.5;
   }
 
-  .capability-tags li {
-    position: relative;
-  }
-
-  .capability-tags li + li::before {
-    content: "·";
-    position: absolute;
-    left: -1em;
-    width: 1em;
-    text-align: center;
+  .project-meta span + span::before {
+    content: " / ";
+    white-space: pre;
+    margin-inline: 0.3rem;
+    color: var(--color-line-strong);
   }
 
   .case-link {
     display: inline-flex;
+    flex: none;
+    gap: 0.4rem;
     align-items: center;
-    gap: 0.35rem;
     color: var(--color-accent);
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: 500;
+  }
+
+  .case-link :global(svg) {
+    width: 1.1em;
+    height: 1.1em;
   }
 
   a.project-card-content:is(:hover, :focus-visible) h3 {
     color: var(--color-accent);
   }
 
-  a.project-card-content:is(:hover, :focus-visible) .case-link {
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
+  @container (max-width: 24rem) {
+    .case-link span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+      overflow: hidden;
+    }
+
+    .project-summary {
+      font-size: 0.9375rem;
+    }
+  }
+
+  @container (max-width: 20rem) {
+    .project-meta {
+      font-size: 0.8125rem;
+    }
+  }
+
+  @container (max-width: 16rem) {
+    .project-meta {
+      display: grid;
+      gap: 0.2rem;
+    }
+
+    .project-meta span + span::before {
+      content: none;
+    }
   }
 </style>

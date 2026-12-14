@@ -64,12 +64,12 @@ const sections = [
 
   // Detail pages share these links, but have no homepage sections to track.
   if (sections.every((section) => section !== null)) {
+    const header = document.querySelector<HTMLElement>(".site-header");
     let scheduled = false;
     function updateCurrentSection() {
       scheduled = false;
-      const offset =
-        (document.querySelector(".site-header")?.getBoundingClientRect()
-          .height ?? 64) + 48;
+      header?.toggleAttribute("data-scrolled", window.scrollY > 8);
+      const offset = (header?.getBoundingClientRect().height ?? 64) + 48;
       let current = 0;
       sections.forEach((section, index) => {
         if (section!.getBoundingClientRect().top <= offset) current = index;
@@ -121,8 +121,15 @@ const sections = [
   }
 
   :global(.home) .site-header {
-    background: color-mix(in srgb, var(--color-background) 95%, transparent);
+    background: transparent;
     border-bottom-color: transparent;
+    backdrop-filter: none;
+    transition: background-color var(--duration-fast) ease;
+  }
+
+  :global(.home) .site-header[data-scrolled] {
+    background: color-mix(in srgb, var(--color-background) 92%, transparent);
+    backdrop-filter: blur(12px);
   }
 
   .site-navigation {
@@ -175,6 +182,11 @@ const sections = [
   a:hover {
     color: var(--color-text-strong);
     border-bottom-color: var(--color-accent);
+  }
+
+  :global(.home) a {
+    font-weight: 500;
+    border-bottom-width: 1px;
   }
 
   :global(.home) a:hover,

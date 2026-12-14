@@ -3,8 +3,10 @@ import portrait from "../assets/projects/profile/headshot.png";
 
 export const profileData = {
   name: "Yuanqian (Ayla) Liu",
+  focus: "Design engineer",
   statement:
-    "I design and build apps, wearables, and interactive prototypes, then study how people use them.",
+    "working across front‑end development, product design, and UX research.",
+  availability: "Open to internships & full-time roles",
   about: {
     greeting: "Hi, I’m",
     preferredName: "Ayla",

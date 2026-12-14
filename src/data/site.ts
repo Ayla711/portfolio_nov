@@ -1,9 +1,9 @@
 import { profileData } from "./profile";
 
 export const siteData = {
-  title: `${profileData.name} — Portfolio`,
+  title: `${profileData.name} — Design Engineer & Product Designer`,
   description:
-    "Yuanqian (Ayla) Liu — designer, engineer and researcher building apps, wearables and interactive prototypes. HCI & Information Science MSI at the University of Michigan.",
+    "Yuanqian (Ayla) Liu — design engineer working across front-end development, product design, and UX research. HCI & Information Science MSI at the University of Michigan.",
   email: "aylaliu@umich.edu",
   linkedInUrl: "https://www.linkedin.com/in/yuanqian-ayla-liu-845715430/",
   // Replace this URL to update every Resume link across the site.

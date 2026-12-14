@@ -1,5 +1,6 @@
 ---
 import { profileData } from "../../data/profile";
+import { siteData } from "../../data/site";
 import ArrowUpRight from "./ArrowUpRight.astro";
 
 const { about } = profileData;
@@ -11,118 +12,92 @@ const { about } = profileData;
   <p class="introduction">
     {about.greeting}{" "}<span>{about.preferredName}.</span>
   </p>
-  <p class="statement">{profileData.statement}</p>
-  <p class="about-program">
-    <span>{about.field}</span>
-    <a href={about.program.url} target="_blank" rel="noopener">
-      {about.program.label}
-      <ArrowUpRight />
-    </a>
+  <p class="statement">
+    <strong>{profileData.focus}</strong>{" "}{profileData.statement}
   </p>
+  <a class="availability" href={`mailto:${siteData.email}`}>
+    {profileData.availability}
+    <ArrowUpRight />
+  </a>
 </section>
 
 <style>
   .about-panel {
     position: relative;
     display: grid;
-    gap: 1rem;
+    justify-items: start;
+    gap: clamp(1rem, 2.1cqi, 1.5rem);
   }
 
   .introduction {
     font-family: var(--font-display);
-    font-size: clamp(2.75rem, 4.5vw, 4.25rem);
-    font-weight: 600;
-    letter-spacing: -0.045em;
-    line-height: 1.1;
+    font-size: clamp(2.125rem, 9.75cqi, 5.25rem);
+    font-weight: 415;
+    letter-spacing: -0.042em;
+    line-height: 1.04;
+    padding-top: 0.1em;
     color: var(--color-text-strong);
   }
 
   .introduction span {
-    display: inline-block;
-    margin-left: 0.06em;
     color: var(--color-accent);
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 400;
-    font-size: 1.12em;
-    letter-spacing: -0.05em;
+    margin-left: 0.045em;
   }
 
   .statement {
-    font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.375rem);
-    letter-spacing: -0.02em;
+    font-size: clamp(1.0625rem, 2.45cqi, 1.5rem);
+    letter-spacing: -0.018em;
     line-height: 1.5;
     text-wrap: pretty;
-    max-width: 53ch;
+    max-width: 40ch;
   }
 
-  .about-program {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.25rem 0.9rem;
-    color: var(--color-muted);
-    font-size: 0.925rem;
-    font-weight: 500;
+  .statement strong {
+    font-weight: 570;
   }
 
-  .about-program span {
+  .availability {
     display: inline-flex;
-    align-items: center;
-    gap: 0.9rem;
-  }
-
-  .about-program span::after {
-    content: "";
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--color-subtle);
-  }
-
-  .about-program a {
-    display: inline-flex;
-    align-items: center;
+    align-items: baseline;
     gap: 0.3rem;
+    text-wrap: balance;
     color: var(--color-accent);
-    text-decoration: none;
+    font-size: clamp(0.875rem, 1.6cqi, 1rem);
+    font-weight: 520;
+    line-height: 1.5;
+    text-underline-offset: 0.32em;
+    text-decoration-color: var(--color-line-strong);
+    padding-block: 0.6rem;
+    margin-block: -0.6rem;
   }
 
-  .about-program a:hover,
-  .about-program a:focus-visible {
-    text-decoration: underline;
+  .availability :global(svg) {
+    flex-shrink: 0;
+    align-self: center;
   }
 
-  @container (max-width: 32rem) {
+  .availability:is(:hover, :focus-visible) {
+    text-decoration-color: currentColor;
+  }
+
+  @container (max-width: 15.5rem) {
+    .availability {
+      max-width: 11rem;
+    }
+  }
+
+  @container (max-width: 27rem) {
     .introduction {
-      font-size: clamp(1.875rem, 14cqi, 2.75rem);
+      font-size: clamp(2.125rem, 15.5cqi, 3rem);
+    }
+
+    .availability {
+      font-size: 0.8125rem;
     }
 
     .statement {
       font-size: 1rem;
-    }
-
-    .about-panel {
-      gap: 0.75rem;
-    }
-
-    .about-program {
-      font-size: 0.8125rem;
-    }
-
-    .about-program,
-    .about-program span {
-      column-gap: 0.55rem;
-    }
-  }
-
-  @container (max-width: 19rem) {
-    .about-program span::after {
-      display: none;
-    }
-
-    .about-program span {
-      flex-basis: 100%;
+      text-wrap: pretty;
     }
   }
 </style>

@@ -1,6 +1,5 @@
 ---
 import { Image } from "astro:assets";
-import ArrowUpRight from "./ArrowUpRight.astro";
 import signature from "../../assets/projects/profile/ayla-signature.png";
 import { profileData } from "../../data/profile";
 import { siteData } from "../../data/site";
@@ -45,6 +44,13 @@ const initials = profileData.name
     </h1>
   </div>
 
+  <p class="education">
+    <span>{about.field}</span>
+    <a href={about.program.url} target="_blank" rel="noopener"
+      >{about.program.label}</a
+    >
+  </p>
+
   <Image
     class="personal-signature"
     src={signature}
@@ -79,7 +85,7 @@ const initials = profileData.name
               stroke-linejoin="round"
             />
           </svg>
-          <span>{siteData.resumeLabel}</span> <ArrowUpRight />
+          <span>{siteData.resumeLabel}</span>{" "}
         </a>
       )
     }
@@ -104,7 +110,6 @@ const initials = profileData.name
           fill="var(--color-surface)"></path>
       </svg>
       <span>LinkedIn</span>
-      <ArrowUpRight />
     </a>
     <a title="Email" href={`mailto:${siteData.email}`}>
       <svg
@@ -125,7 +130,6 @@ const initials = profileData.name
           stroke-linejoin="round"></path>
       </svg>
       <span>Email</span>
-      <ArrowUpRight />
     </a>
   </nav>
 </aside>
@@ -145,7 +149,7 @@ const initials = profileData.name
 
   .portrait {
     width: 100%;
-    max-width: 11.25rem;
+    max-width: 9.75rem;
     aspect-ratio: 1;
     overflow: hidden;
     border-radius: 50%;
@@ -184,8 +188,9 @@ const initials = profileData.name
     min-width: 0;
     text-align: center;
     text-wrap: balance;
-    font-size: 1.5rem;
-    font-weight: 650;
+    font-family: var(--font-sans);
+    font-size: 1.375rem;
+    font-weight: 600;
     line-height: 1.25;
     letter-spacing: -0.035em;
   }
@@ -199,6 +204,27 @@ const initials = profileData.name
     color: var(--color-accent);
   }
 
+  .education {
+    margin-top: -0.5rem;
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  .education span {
+    display: block;
+  }
+
+  .education a {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .education a:hover {
+    text-decoration: underline;
+  }
+
   .profile-links {
     display: grid;
     width: max-content;
@@ -210,7 +236,9 @@ const initials = profileData.name
 
   .personal-signature {
     display: block;
-    width: 5.25rem;
+    width: 4.5rem;
+    filter: grayscale(1) sepia(0.45) hue-rotate(270deg) saturate(1.7)
+      brightness(0.85);
     max-width: 100%;
     height: auto;
     justify-self: center;
@@ -229,10 +257,6 @@ const initials = profileData.name
 
   .profile-links a:hover {
     color: var(--color-accent);
-  }
-
-  .profile-links :global(.arrow-up-right) {
-    color: var(--color-muted);
   }
 
   .profile-links a > svg:first-child {
@@ -260,12 +284,21 @@ const initials = profileData.name
       font-size: 0.875rem;
     }
 
-    .profile-links :global(.arrow-up-right) {
-      display: none;
+    .education {
+      font-size: 0.8125rem;
+      text-wrap: balance;
     }
   }
 
   @container (max-width: 7rem) {
+    .education span {
+      display: none;
+    }
+
+    .education {
+      font-size: 0.75rem;
+    }
+
     .profile-links {
       justify-items: center;
       gap: 0.625rem;
@@ -285,6 +318,7 @@ const initials = profileData.name
       max-width: 100%;
     }
 
+    .education,
     .wordmark span,
     .personal-signature {
       display: none;
