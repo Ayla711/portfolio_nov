@@ -18,9 +18,8 @@ const lines = Array.from({ length: 33 }, (_, i) => {
   <p class="introduction">
     {about.greeting}{" "}<span>{about.preferredName}.</span>
   </p>
-  <p class="statement">
-    <strong>{profileData.focus}</strong>{" "}{profileData.statement}
-  </p>
+  <p class="role">{profileData.focus}</p>
+  <p class="statement">{profileData.statement}</p>
   <a class="availability" href={`mailto:${siteData.email}`}>
     {profileData.availability}
     <ArrowUpRight />
@@ -43,7 +42,25 @@ const lines = Array.from({ length: 33 }, (_, i) => {
     position: relative;
     display: grid;
     justify-items: start;
-    gap: clamp(1rem, 2.1cqi, 1.5rem);
+    gap: clamp(0.875rem, 1.9cqi, 1.25rem);
+    padding-bottom: var(--section-padding);
+    scroll-margin-top: calc(var(--intro-offset) + 2px);
+    isolation: isolate;
+  }
+
+  .about-panel::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: calc(-1 * (var(--header-height) + var(--intro-offset) + 2px))
+      var(--band-right) 0 var(--band-left);
+    background:
+      radial-gradient(
+        ellipse 51% 95% at 82% 78%,
+        var(--color-signal-mist),
+        transparent
+      ),
+      linear-gradient(112deg, var(--color-silver) 5%, var(--color-haze));
   }
 
   .line-study {
@@ -54,13 +71,13 @@ const lines = Array.from({ length: 33 }, (_, i) => {
     .line-study {
       display: block;
       position: absolute;
-      top: 50%;
+      top: calc((100% - var(--section-padding)) / 2);
       right: calc(-1 * var(--page-gutter));
       transform: translateY(-50%);
       width: min(44%, 32rem);
       pointer-events: none;
       color: var(--color-accent);
-      opacity: 0.28;
+      opacity: 0.36;
       mask-image: radial-gradient(
         ellipse 54% 53% at 50% 50%,
         black 10%,
@@ -71,28 +88,34 @@ const lines = Array.from({ length: 33 }, (_, i) => {
 
   .introduction {
     font-family: var(--font-display);
-    font-size: clamp(2.125rem, 9cqi, 5.25rem);
-    font-weight: 535;
-    letter-spacing: -0.059em;
-    word-spacing: 0.03em;
-    line-height: 1.12;
+    font-size: clamp(1.125rem, 2.65cqi, 1.625rem);
+    font-weight: 420;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
     color: var(--color-text-strong);
   }
 
   .introduction span {
+    font-weight: 590;
     color: var(--color-accent);
   }
 
-  .statement {
-    font-size: clamp(1.0625rem, 2.3cqi, 1.375rem);
-    letter-spacing: -0.018em;
-    line-height: 1.5;
-    text-wrap: pretty;
-    max-width: 25.5em;
+  .role {
+    font-family: var(--font-display);
+    font-weight: 510;
+    font-size: clamp(2.25rem, 7.3cqi, 4.75rem);
+    line-height: 1.07;
+    letter-spacing: -0.045em;
+    margin-left: -0.045em;
+    color: var(--color-text-strong);
   }
 
-  .statement strong {
-    font-weight: 570;
+  .statement {
+    font-size: clamp(1.0625rem, 2cqi, 1.25rem);
+    letter-spacing: -0.015em;
+    line-height: 1.5;
+    text-wrap: balance;
+    max-width: min(27em, 56cqi);
   }
 
   .availability {
@@ -119,16 +142,22 @@ const lines = Array.from({ length: 33 }, (_, i) => {
     text-decoration-color: currentColor;
   }
 
+  @container (max-width: 48rem) {
+    .statement {
+      max-width: 27em;
+    }
+  }
+
   @container (max-width: 15.5rem) {
     .availability {
-      max-width: 11rem;
+      max-width: 9.25rem;
     }
   }
 
   @container (max-width: 27rem) {
-    .introduction {
-      font-size: clamp(2.125rem, 15cqi, 3rem);
-      letter-spacing: -0.05em;
+    .role {
+      font-size: clamp(1.75rem, 12.5cqi, 2.25rem);
+      text-wrap: balance;
     }
 
     .availability {
@@ -137,7 +166,6 @@ const lines = Array.from({ length: 33 }, (_, i) => {
 
     .statement {
       font-size: 1rem;
-      text-wrap: pretty;
     }
   }
 </style>

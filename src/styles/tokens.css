@@ -14,12 +14,12 @@
   --color-line-strong: #a2afca;
   --color-accent: #40578d;
   --color-signal-mist: #d2e9ef;
-  --color-haze: #c5ceec;
-  --color-silver: #e8ebf6;
+  --color-haze: #d2dcef;
+  --color-silver: #f2f5f9;
   --color-selection: #ccdff6;
 
   --font-sans: "Geist", "Helvetica Neue", Arial, system-ui, sans-serif;
-  --font-display: "Space Grotesk", var(--font-sans);
+  --font-display: "Figtree", var(--font-sans);
   --font-mono:
     "SFMono-Regular", "SF Mono", "Roboto Mono", Consolas, ui-monospace,
     monospace;

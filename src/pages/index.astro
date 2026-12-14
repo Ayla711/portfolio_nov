@@ -50,67 +50,69 @@ const otherProjects = featuredProjects.filter(
         }
       </section>
 
-      <section
-        id="others"
-        class="background-section"
-        aria-labelledby="others-title"
-        data-content-status={otherProjects.length ? "ready" : "pending"}
-      >
-        <header class="section-heading">
-          <h2 id="others-title">Others</h2>
+      <div class="secondary-content">
+        <section
+          id="others"
+          class="background-section"
+          aria-labelledby="others-title"
+          data-content-status={otherProjects.length ? "ready" : "pending"}
+        >
+          <header class="section-heading">
+            <h2 id="others-title">Others</h2>
+            {
+              otherProjects.length > 0 && (
+                <div
+                  class="rail-position"
+                  role="group"
+                  aria-label="Other projects, position"
+                  data-rail-position
+                  hidden
+                >
+                  <span class="rail-dots" data-rail-dots />
+                </div>
+              )
+            }
+          </header>
+          <div class="rail-frame" data-rail-frame>
+            <div
+              id="others-rail"
+              class="project-rail"
+              role="region"
+              aria-label="Other projects, scroll sideways"
+              tabindex="0"
+            >
+              {
+                otherProjects.map((project) => (
+                  <ProjectSummary project={project} />
+                ))
+              }
+            </div>
+            <span class="rail-fade rail-fade--start" aria-hidden="true"></span>
+            <span class="rail-fade rail-fade--end" aria-hidden="true"></span>
+          </div>
           {
-            otherProjects.length > 0 && (
-              <div
-                class="rail-position"
-                role="group"
-                aria-label="Other projects, position"
-                data-rail-position
-                hidden
-              >
-                <span class="rail-dots" data-rail-dots />
-              </div>
+            otherProjects.length === 0 && (
+              <p class="empty-state">More explorations are on their way.</p>
             )
           }
-        </header>
-        <div class="rail-frame" data-rail-frame>
-          <div
-            id="others-rail"
-            class="project-rail"
-            role="region"
-            aria-label="Other projects, scroll sideways"
-            tabindex="0"
-          >
-            {
-              otherProjects.map((project) => (
-                <ProjectSummary project={project} />
-              ))
-            }
-          </div>
-          <span class="rail-fade rail-fade--start" aria-hidden="true"></span>
-          <span class="rail-fade rail-fade--end" aria-hidden="true"></span>
-        </div>
-        {
-          otherProjects.length === 0 && (
-            <p class="empty-state">More explorations are on their way.</p>
-          )
-        }
-      </section>
+        </section>
 
-      <footer class="site-footer">
-        <span
-          class="site-footer-status"
-          data-footer-status={JSON.stringify(siteData.footerStatuses)}
-          >{siteData.footerStatuses[0].text}</span
-        >
-        <a class="site-footer-cta" href={`mailto:${siteData.email}`}
-          >Say hello <ArrowUpRight /></a
-        >
-        <span class="site-footer-clock">
-          <time data-local-clock data-time-zone={siteData.footerTimeZone}
-          ></time>
-          Ann Arbor, MI
-        </span>
-      </footer>
+        <footer class="site-footer">
+          <span
+            class="site-footer-status"
+            data-footer-status={JSON.stringify(siteData.footerStatuses)}
+            >{siteData.footerStatuses[0].text}</span
+          >
+          <a class="site-footer-cta" href={`mailto:${siteData.email}`}
+            >Say hello <ArrowUpRight /></a
+          >
+          <span class="site-footer-clock">
+            <time data-local-clock data-time-zone={siteData.footerTimeZone}
+            ></time>
+            Ann Arbor, MI
+          </span>
+        </footer>
+      </div>
     </div>
   </main>
 </BaseLayout>
@@ -224,27 +226,9 @@ const otherProjects = featuredProjects.filter(
   :global(html.home) {
     --home-max: 87rem;
     --identity-width: clamp(9rem, 20vw, 14rem);
+    --color-background: var(--color-surface);
+    scroll-padding-top: var(--header-height);
     background: var(--color-background);
-  }
-
-  :global(html.home body) {
-    background:
-      radial-gradient(
-        ellipse 43% 22rem at 76% 0,
-        var(--color-signal-mist),
-        transparent 95%
-      ),
-      radial-gradient(
-        ellipse 46% 30rem at 97% 0,
-        var(--color-haze),
-        transparent 92%
-      ),
-      radial-gradient(
-        ellipse 60% 27rem at 50% 0,
-        var(--color-silver),
-        transparent 98%
-      ),
-      var(--color-background);
   }
 
   :global(html.compact-profile) {
@@ -255,10 +239,18 @@ const otherProjects = featuredProjects.filter(
     display: grid;
     grid-template-columns: var(--identity-width) minmax(0, 1fr);
     align-items: start;
-    gap: clamp(2.5rem, 6.5vw, 6rem);
+    --column-gap: clamp(2.5rem, 6.5vw, 6rem);
+    --section-padding: clamp(2rem, 3.3vw, 3rem);
+    --intro-offset: clamp(2.25rem, 3.5vw, 3.5rem);
+    /* Extend tinted sections halfway into the column gap and out to the viewport edge. */
+    --band-left: calc(var(--column-gap) / -2);
+    --band-right: calc(
+      -1 * var(--page-gutter) - max(0px, (100vw - var(--home-max)) / 2)
+    );
+    gap: var(--column-gap);
     width: min(100%, var(--home-max));
     margin-inline: auto;
-    padding: clamp(2.25rem, 3.5vw, 3.5rem) var(--page-gutter) 3rem;
+    padding: var(--intro-offset) var(--page-gutter) 0;
   }
 
   .content-stream {
@@ -266,14 +258,37 @@ const otherProjects = featuredProjects.filter(
     display: grid;
     /* a single column as wide as the space, not as its widest child (the Others row) */
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(3.5rem, 5vw, 5rem);
     min-width: 0;
+  }
+
+  .projects-section {
+    padding-block: var(--section-padding) calc(1.5 * var(--section-padding));
+  }
+
+  .secondary-content {
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+    --color-background: var(--color-surface-soft);
+    padding-block: var(--section-padding) 2rem;
+  }
+
+  .secondary-content::before {
+    content: "";
+    position: absolute;
+    inset: 0 var(--band-right) 0 var(--band-left);
+    background: var(--color-background);
+    z-index: -1;
   }
 
   .projects-section,
   .background-section {
     position: relative;
     min-width: 0;
+  }
+
+  .background-section {
+    scroll-margin-top: var(--section-padding);
   }
 
   .section-heading {
@@ -287,20 +302,15 @@ const otherProjects = featuredProjects.filter(
 
   h2 {
     font-size: clamp(1.43rem, 4cqi, 2.125rem);
-    font-weight: 555;
+    font-weight: 585;
     line-height: 1.12;
-    letter-spacing: -0.046em;
+    letter-spacing: -0.035em;
   }
 
   .project-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(3rem, 5.5cqi, 4rem) clamp(1.5rem, 3.8cqi, 2.75rem);
-  }
-
-  .background-section {
-    padding-top: 1.75rem;
-    border-top: var(--line);
   }
 
   /* Others: one row that scrolls sideways. Cards are a little narrower than in
@@ -470,8 +480,7 @@ const otherProjects = featuredProjects.filter(
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: 1.5rem;
-    /* the stream's gap is for sections; the footer closes the page a step closer */
-    margin-top: -1rem;
+    margin-top: var(--section-padding);
     padding-top: 1.5rem;
     border-top: var(--line);
     color: var(--color-muted);
@@ -523,12 +532,9 @@ const otherProjects = featuredProjects.filter(
 
   @media (max-width: 60rem) {
     .site-shell {
-      gap: clamp(1.25rem, 3vw, 2rem);
-      padding-top: 1.5rem;
-    }
-
-    .content-stream {
-      gap: 2.75rem;
+      --column-gap: clamp(1.25rem, 3vw, 2rem);
+      --intro-offset: 1.5rem;
+      --band-left: calc(-1 * var(--page-gutter));
     }
   }
 
@@ -542,8 +548,9 @@ const otherProjects = featuredProjects.filter(
     }
 
     .site-shell {
-      gap: clamp(0.875rem, 4vw, 1.5rem);
-      padding-top: 1rem;
+      --column-gap: clamp(0.875rem, 4vw, 1.5rem);
+      --intro-offset: 1.25rem;
+      --section-padding: 1.75rem;
     }
   }
 
