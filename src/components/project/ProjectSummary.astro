@@ -6,9 +6,10 @@ import { withBase } from "../../utils/url";
 
 interface Props {
   project: CollectionEntry<"projects">;
+  filmFrame?: number;
 }
 
-const { project } = Astro.props;
+const { project, filmFrame } = Astro.props;
 const { data } = project;
 const external = !data.detailPage && data.externalUrl;
 const detailHref = data.detailPage
@@ -41,14 +42,25 @@ const action = external
     aria-labelledby={hasLink ? titleId : undefined}
     aria-describedby={hasLink ? `action-${project.id}` : undefined}
   >
-    <div class="project-card-media">
-      <Image
-        src={data.cover}
-        alt={data.coverAlt}
-        widths={[480, 800, 1200]}
-        sizes="(max-width: 38rem) calc(100vw - 40px), (max-width: 60rem) calc((100vw - 72px) / 2), (max-width: 90rem) calc((100vw - 392px) / 2), 480px"
-        loading="lazy"
-      />
+    <div class:list={["cover", { "film-frame": filmFrame !== undefined }]}>
+      <div class="project-card-media">
+        <Image
+          src={data.cover}
+          alt={data.coverAlt}
+          widths={[480, 800, 1200]}
+          sizes="(max-width: 38rem) calc(100vw - 40px), (max-width: 60rem) calc((100vw - 72px) / 2), (max-width: 90rem) calc((100vw - 392px) / 2), 480px"
+          loading="lazy"
+        />
+      </div>
+
+      {
+        filmFrame !== undefined && (
+          <div class="film-code">
+            <span aria-hidden="true">{String(filmFrame).padStart(2, "0")}</span>
+            <span>{data.year}</span>
+          </div>
+        )
+      }
     </div>
 
     <div class="project-card-body">
@@ -63,10 +75,14 @@ const action = external
         }
       </header>
       <p class="project-summary">{data.summary}</p>
-      <p class="project-meta">
-        <span>{data.year}</span>
-        {data.homeSection === "projects" && <span>{data.role}</span>}
-      </p>
+      {
+        filmFrame === undefined && (
+          <p class="project-meta">
+            <span>{data.year}</span>
+            {data.homeSection === "projects" && <span>{data.role}</span>}
+          </p>
+        )
+      }
     </div>
   </CardTag>
 </article>
@@ -104,6 +120,51 @@ const action = external
     height: auto;
     aspect-ratio: 16 / 9;
     object-fit: cover;
+  }
+
+  .film-frame {
+    --film-margin: clamp(0.5rem, 3cqi, 0.875rem);
+    background: #27262c;
+    color: #efbf89;
+  }
+
+  .film-frame::before,
+  .film-frame::after {
+    content: "";
+    display: block;
+    height: clamp(1.125rem, 7.5cqi, 1.625rem);
+    background: url("../../assets/film-hole.svg") repeat-x left center;
+    background-size: calc(100% / 12) 100%;
+  }
+
+  .film-frame .project-card-media {
+    margin-inline: var(--film-margin);
+    border-radius: 0.15rem;
+  }
+
+  .film-code {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.32rem var(--film-margin) 0;
+    font: 500 0.6875rem/1 var(--font-mono);
+    letter-spacing: 0.09em;
+  }
+
+  .film-code span:first-child::after {
+    content: "";
+    display: inline-block;
+    border-block: 0.28em solid transparent;
+    border-left: 0.48em solid;
+    margin-left: 0.45em;
+  }
+
+  .film-frame + .project-card-body {
+    padding-inline: clamp(0.5rem, 3cqi, 0.875rem);
+    grid-template-rows: auto 1fr;
+  }
+
+  a.project-card-content:has(.film-frame):focus-visible {
+    outline-offset: -2px;
   }
 
   .project-card-body {

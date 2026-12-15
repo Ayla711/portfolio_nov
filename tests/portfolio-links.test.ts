@@ -291,6 +291,30 @@ test("Others lists its five projects in the chosen order, none of them among the
   assert.ok(!built.includes("reading-pensieve"));
 });
 
+test("film frames and playback controls only appear in Others", () => {
+  const others = home.match(
+    /<section\b[^>]*id="others"[^>]*>[\s\S]*?<\/section>/,
+  )?.[0];
+  assert.ok(others);
+  const captions = [
+    ...others.matchAll(
+      /<div\b[^>]*class="film-code"[^>]*>\s*<span[^>]*>(\d+)<\/span>\s*<span[^>]*>(\d{4})<\/span>/g,
+    ),
+  ];
+  const projectsInRail = featured.filter(
+    (project) => project.homeSection === "others",
+  );
+  assert.equal(captions.length, projectsInRail.length);
+  assert.equal(
+    [...home.matchAll(/class="cover film-frame"/g)].length,
+    captions.length,
+  );
+  for (const [i, caption] of captions.entries())
+    assert.equal(caption[1], String(i + 1).padStart(2, "0"));
+  for (const direction of ["Previous", "Next"])
+    assert.ok(others.includes('aria-label="' + direction + ' frame"'));
+});
+
 test("the film shows its local cover and play control before loading YouTube", async () => {
   const html = await readFile(
     new URL("../dist/project/where-is-my-body/index.html", import.meta.url),
