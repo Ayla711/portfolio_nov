@@ -12,7 +12,11 @@ interface Props {
 const { previousProject, nextProject, homeSection = "projects" } = Astro.props;
 ---
 
-<section class="project-navigation" aria-labelledby="continue-title">
+<section
+  class="project-navigation"
+  data-grain="solid"
+  aria-labelledby="continue-title"
+>
   <div class="navigation-heading">
     <p class="eyebrow">End of case study</p>
     <h2 id="continue-title">Thanks for passing by ~</h2>

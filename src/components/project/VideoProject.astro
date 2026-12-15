@@ -14,7 +14,7 @@ if (!video) throw new Error(`Video project ${project.id} requires heroVideo.`);
 const isOther = data.homeSection === "others";
 ---
 
-<section class="video-project" aria-labelledby="video-title">
+<section class="video-project" data-grain="wash" aria-labelledby="video-title">
   <nav aria-label="Project navigation">
     <a href={withBase(isOther ? "#others" : "#projects")}>
       ← {isOther ? "Others" : "Selected projects"}

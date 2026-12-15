@@ -66,6 +66,7 @@ const chapters = isCoursework
 </nav>
 
 <header
+  data-grain="wash"
   class:list={[
     "project-hero",
     {
@@ -186,6 +187,10 @@ const chapters = isCoursework
     gap: var(--space-10);
     padding: clamp(4rem, 8vw, 8rem) var(--page-gutter) var(--section-space);
     border-bottom: var(--line);
+  }
+
+  .project-hero--pdf {
+    --wash-base: var(--color-surface);
   }
 
   .hero-heading {

@@ -67,3 +67,53 @@
   height: 0;
   pointer-events: none;
 }
+
+/* Restrict the monochrome grain to the surface behind the content. */
+:root {
+  --grain-texture: url("../assets/grain.svg");
+}
+
+[data-grain] {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-grain]::after,
+[data-grain="wash"]::before {
+  content: "";
+  position: absolute;
+  inset: var(--grain-inset, 0);
+  pointer-events: none;
+  z-index: -1;
+}
+
+[data-grain]::after {
+  background-image: var(--grain-texture);
+  mix-blend-mode: overlay;
+  opacity: var(--grain-opacity, 0.25);
+}
+
+/* A shallow wash ends above the reading area, even on media-heavy pages. */
+[data-grain="wash"] {
+  --wash-shape: ellipse 50% 90% at 50% 9%;
+  --grain-opacity: 0.72;
+}
+
+[data-grain="wash"]::before,
+[data-grain="wash"]::after {
+  height: var(--wash-height, min(100%, 16rem));
+}
+
+[data-grain="wash"]::before {
+  background: radial-gradient(
+      var(--wash-shape),
+      #e3eaf7,
+      #f1f5fb 57%,
+      transparent
+    )
+    var(--wash-base, var(--color-background));
+}
+
+[data-grain="wash"]::after {
+  mask-image: radial-gradient(var(--wash-shape), #0005, #000 60%);
+}
