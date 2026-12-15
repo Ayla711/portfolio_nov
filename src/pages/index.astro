@@ -602,7 +602,7 @@ const otherProjects = featuredProjects.filter(
 
   .site-footer {
     --grain-inset: 0 var(--band-right) 0 calc(var(--column-gap) / -2);
-    --grain-opacity: 0.42;
+    --grain-opacity: var(--footer-grain);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -617,7 +617,7 @@ const otherProjects = featuredProjects.filter(
     content: "";
     position: absolute;
     inset: var(--grain-inset);
-    background-color: #e9eef6;
+    background-color: var(--color-footer);
     z-index: -1;
   }
 

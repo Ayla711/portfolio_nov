@@ -156,31 +156,6 @@ const { title, description, canonicalPath, compact = false } = Astro.props;
     font-size: clamp(1.4rem, 2vw, 1.8rem);
   }
 
-  .project-layout--compact :global(.project-navigation) {
-    gap: 1.5rem;
-  }
-
-  .project-layout--compact :global(.navigation-heading h2) {
-    margin-top: 0.75rem;
-    font-size: clamp(2rem, 3vw, 3rem);
-  }
-
-  .project-layout--compact :global(.project-links a) {
-    min-height: 6rem;
-    gap: 1rem;
-    padding-block: 1rem;
-  }
-
-  .project-layout--compact :global(.back-link) {
-    grid-column: auto;
-  }
-
-  /* With both previous and next links, "Back to …" is alone on the second
-     row; let it span so its rule runs the full width. */
-  .project-layout--compact :global(.project-links a:nth-child(2) + .back-link) {
-    grid-column: 1 / -1;
-  }
-
   @media (max-width: 48rem) {
     .project-layout--compact :global(.hero-heading) {
       grid-template-columns: 1fr;

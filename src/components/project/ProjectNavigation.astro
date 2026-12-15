@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import ArrowUpRight from "../layout/ArrowUpRight.astro";
 import { siteData } from "../../data/site";
 import { withBase } from "../../utils/url";
 
@@ -12,163 +13,153 @@ interface Props {
 const { previousProject, nextProject, homeSection = "projects" } = Astro.props;
 ---
 
-<section
-  class="project-navigation"
-  data-grain="solid"
-  aria-labelledby="continue-title"
->
-  <div class="navigation-heading">
-    <p class="eyebrow">End of case study</p>
-    <h2 id="continue-title">Thanks for passing by ~</h2>
-  </div>
-
-  <nav class="project-links" aria-label="Previous and next projects">
-    {
-      previousProject && (
-        <a href={withBase(`project/${previousProject.id}/`)}>
-          <span>← Previous project</span>
-          <strong>{previousProject.data.title}</strong>
-        </a>
-      )
-    }
-    {
-      nextProject && (
-        <a href={withBase(`project/${nextProject.id}/`)}>
-          <span>Next project →</span>
-          <strong>{nextProject.data.title}</strong>
-        </a>
-      )
-    }
-    <a class="back-link" href={withBase(`#${homeSection}`)}>
-      <span>Portfolio</span>
-      <strong
-        >{
-          homeSection === "others"
-            ? "Back to others"
-            : "Back to selected projects"
-        }</strong
-      >
-    </a>
-  </nav>
-
+<footer class="project-navigation" id="continue-title" data-grain="solid">
+  {
+    (previousProject || nextProject) && (
+      <nav class="project-links" aria-label="Adjacent projects">
+        {previousProject && (
+          <a rel="prev" href={withBase(`project/${previousProject.id}/`)}>
+            <span class="visually-hidden">Previous project </span>
+            {previousProject.data.title}
+          </a>
+        )}
+        {nextProject && (
+          <a rel="next" href={withBase(`project/${nextProject.id}/`)}>
+            <span class="visually-hidden">Next project </span>
+            {nextProject.data.title}
+          </a>
+        )}
+      </nav>
+    )
+  }
   <div class="direct-links">
-    <a class="text-link" href={`mailto:${siteData.email}`}>
-      Email Ayla <span aria-hidden="true">↗</span>
+    <a
+      class="back-link"
+      href={withBase(`#${homeSection}`)}
+      aria-label={homeSection === "others"
+        ? "Back to others"
+        : "Back to selected projects"}
+    >
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.3"
+        aria-hidden="true"
+      >
+        <path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z"></path>
+      </svg>
+      {homeSection === "others" ? "Others" : "Selected Projects"}
     </a>
+    <a href={`mailto:${siteData.email}`}>Email <ArrowUpRight /></a>
     {
       siteData.resumeUrl && (
-        <a
-          class="text-link"
-          href={siteData.resumeUrl}
-          target="_blank"
-          rel="noreferrer"
-        >
-          View {siteData.resumeLabel} <span aria-hidden="true">↗</span>
+        <a href={siteData.resumeUrl} target="_blank" rel="noreferrer">
+          {siteData.resumeLabel} <ArrowUpRight />
         </a>
       )
     }
   </div>
-</section>
+</footer>
 
 <style>
   .project-navigation {
-    display: grid;
-    gap: var(--space-16);
-    padding: var(--section-space) var(--page-gutter);
-    border-top: var(--line);
-    background: var(--color-text-strong);
-    color: rgba(255, 255, 255, 0.78);
+    --grain-opacity: var(--footer-grain);
+    background-color: var(--color-footer);
+    padding: clamp(1.5rem, 3vw, 2.75rem)
+      max(var(--page-gutter), calc((100% - 64rem) / 2)) 1rem;
   }
 
-  .eyebrow {
-    color: rgba(255, 255, 255, 0.68);
-  }
-
-  h2 {
-    margin-top: var(--space-6);
-    color: #ffffff;
-    font-size: var(--text-section);
-    line-height: 1.12;
-  }
-
-  .project-links {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-top: 1px solid rgba(255, 255, 255, 0.24);
-  }
-
-  .project-links a {
-    display: grid;
-    min-height: 6.5rem;
-    align-content: space-between;
-    gap: var(--space-8);
-    padding: var(--space-6) var(--space-6) var(--space-6) 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.24);
-    color: #ffffff;
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
     text-decoration: none;
   }
 
-  .project-links a:nth-child(even) {
-    padding-right: 0;
-    padding-left: var(--space-6);
-    border-left: 1px solid rgba(255, 255, 255, 0.24);
+  a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
   }
 
-  .project-links span {
-    color: rgba(255, 255, 255, 0.68);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+  .project-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding-bottom: clamp(0.75rem, 1.6vw, 1.5rem);
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--color-accent) 22%, transparent);
+    margin-bottom: 0.5rem;
   }
 
-  .project-links strong {
-    color: inherit;
-    font-family: var(--font-display);
-    font-size: clamp(1.2rem, 1.6vw, 1.6rem);
-    font-weight: 500;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
+  .project-links a {
+    min-width: 0;
+    gap: 0.42em;
+    color: var(--color-text-strong);
+    font: 520 clamp(1.25rem, 2.2vw, 2rem)/1.12 var(--font-display);
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
   }
 
-  .project-links a:hover strong {
-    color: var(--color-signal-mist);
+  .project-links a[rel="next"] {
+    margin-left: auto;
+    text-align: right;
   }
 
-  .back-link {
-    grid-column: 1 / -1;
+  .project-links a[rel="prev"]::before,
+  .project-links a[rel="next"]::after {
+    content: "";
+    flex: 0 0 1em;
+    height: 1em;
+    background-color: var(--color-accent);
+    mask: url("../../assets/project-arrow.svg") center / contain no-repeat;
+  }
+
+  .project-links a[rel="prev"]::before {
+    transform: rotate(180deg);
   }
 
   .direct-links {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-4) var(--space-8);
+    column-gap: clamp(0.875rem, 2vw, 1.75rem);
+    color: var(--color-accent);
+    font-size: 0.9375rem;
+    font-weight: 500;
   }
 
-  .text-link {
-    border-color: rgba(255, 255, 255, 0.46);
-    color: #ffffff;
+  .direct-links a {
+    gap: 0.25em;
   }
 
-  .text-link:hover {
-    border-color: #ffffff;
-    color: #ffffff;
+  .direct-links .back-link {
+    gap: 0.6em;
+    margin-right: auto;
   }
 
-  @media (max-width: 48rem) {
+  @media (max-width: 40rem) {
+    .project-navigation {
+      padding-block: 1rem 0.625rem;
+    }
+
     .project-links {
-      grid-template-columns: 1fr;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+      padding-bottom: 0.625rem;
+      margin-bottom: 0.25rem;
     }
 
-    .project-links a,
-    .project-links a:nth-child(even) {
-      min-height: 6rem;
-      padding: var(--space-6) 0;
-      border-left: 0;
+    .project-links a {
+      font-size: clamp(1.0625rem, 4.9vw, 1.3125rem);
     }
 
-    .back-link {
-      grid-column: auto;
+    .direct-links {
+      font-size: clamp(0.75rem, 3.45vw, 0.875rem);
     }
   }
 </style>

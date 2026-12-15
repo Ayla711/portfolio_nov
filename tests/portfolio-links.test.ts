@@ -30,6 +30,7 @@ const projects = (await Promise.all(
   status: string;
   featuredOrder?: number;
   detailPage: boolean;
+  caseStudyType?: string;
   homeSection?: "projects" | "others";
 }>;
 const featured = projects
@@ -406,6 +407,42 @@ test("coursework detail pages keep Overview then the original assignment with al
     )?.[0];
     assert.ok(bar?.includes(`href="${base}#others"`));
     assert.match(html, /Back to others/);
+  }
+});
+
+test("case footers link directly to adjacent work, the original section and contact options", async () => {
+  const cases = featured.filter((entry) => entry.detailPage);
+  for (const [index, entry] of cases.entries()) {
+    const html = await readFile(
+      new URL(`../dist/project/${entry.id}/index.html`, import.meta.url),
+      "utf8",
+    );
+    const footer = html.match(
+      /<footer class="project-navigation"[^>]*>[\s\S]*?<\/footer>/,
+    )?.[0];
+    if (entry.caseStudyType === "video") {
+      assert.equal(footer, undefined);
+      continue;
+    }
+    assert.ok(footer, entry.id);
+    assert.doesNotMatch(footer, /End of case study|Thanks for passing by|<h2/);
+    assert.ok(
+      footer.includes(`href="${base}#${entry.homeSection ?? "projects"}"`),
+    );
+    assert.match(footer, /href="mailto:/);
+    assert.match(footer, /<a [^>]*href="https:[^"]+"[^>]*>Resume/);
+    for (const [rel, neighbor] of [
+      ["prev", cases[index - 1]],
+      ["next", cases[index + 1]],
+    ] as const) {
+      const href: string | undefined = footer.match(
+        new RegExp(`<a rel="${rel}" href="([^"]+)"`),
+      )?.[1];
+      assert.equal(
+        href,
+        neighbor ? `${base}project/${neighbor.id}/` : undefined,
+      );
+    }
   }
 });
 

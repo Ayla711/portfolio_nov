@@ -138,7 +138,7 @@ const rail = isPdf ? (project.data.pdfPage?.rail ?? []) : [];
      windows hide the rail and keep the plain 64rem column. */
   .pdf-body {
     position: relative;
-    padding-bottom: 3rem; /* breathing room before the dark end-of-case-study band */
+    padding-bottom: 1.5rem; /* space before the project footer */
     background: #fff;
   }
 
@@ -177,7 +177,7 @@ const rail = isPdf ? (project.data.pdfPage?.rail ?? []) : [];
       position: absolute;
       z-index: 1;
       top: 9.4rem; /* level with the hero title */
-      /* Stop the sticky list well above the dark end band so the last stop
+      /* Stop the sticky list well above the project footer so the last stop
          never sits on its edge. */
       bottom: 6rem;
       left: var(--rail-margin);
@@ -207,7 +207,6 @@ const rail = isPdf ? (project.data.pdfPage?.rail ?? []) : [];
     --pdf-space-lg: 2.5rem;
     --pdf-gap: 2rem;
 
-    padding-bottom: 3rem;
     color: var(--pdf-ink);
     font-family: var(--font-display);
     font-size: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
