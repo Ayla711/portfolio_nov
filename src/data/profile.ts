@@ -3,7 +3,7 @@ import portrait from "../assets/projects/profile/headshot.png";
 
 export const profileData = {
   name: "Yuanqian (Ayla) Liu",
-  focus: "UX & HCI & Full-Stack Development",
+  focus: ["UX", "Full Stack Development"],
   statement: "I work across",
   availability: "Open to internships & full-time roles",
   about: {

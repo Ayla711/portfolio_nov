@@ -64,10 +64,28 @@ const otherProjects = featuredProjects.filter(
                 <div
                   class="rail-position"
                   role="group"
-                  aria-label="Other projects, position"
+                  aria-label="Other projects, playback and position"
                   data-rail-position
                   hidden
                 >
+                  <button
+                    class="rail-playback"
+                    type="button"
+                    data-rail-playback
+                    aria-label="Pause autoplay"
+                    aria-controls="others-rail"
+                  >
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path class="pause" d="M4 2h3v12H4zm5 0h3v12H9z" />
+                      <path class="play" d="M4 2l10 6-10 6z" />
+                    </svg>
+                  </button>
                   <span class="rail-dots" data-rail-dots />
                 </div>
               )
@@ -155,16 +173,75 @@ const otherProjects = featuredProjects.filter(
     window.setInterval(tick, 1000);
   }
 
-  // Others: a sideways-scrolling row with soft blurred edges, and a row of dots
-  // on the heading line, one per stop (click one to go there). The row snaps card by card; the "stops" are the scroll positions
-  // it can rest at (each card's start, up to the end of the row). The footer is
-  // hidden when everything already fits.
+  // Each stop is a card's start, clamped to the last visible group.
   const rail = document.querySelector<HTMLElement>("#others-rail");
   const position = document.querySelector<HTMLElement>("[data-rail-position]");
   if (rail && position) {
     const dots = position.querySelector<HTMLElement>("[data-rail-dots]")!;
     const frame = rail.closest<HTMLElement>("[data-rail-frame]")!;
+    const playback = position.querySelector<HTMLButtonElement>(
+      "[data-rail-playback]",
+    )!;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let stops: number[] = [];
+    let active = 0;
+    let autoplay = !reducedMotion.matches;
+    let visible = false;
+    let hovering = false;
+    let timer: number | undefined;
+
+    // Always give a manually selected project a full reading interval.
+    const schedule = () => {
+      window.clearTimeout(timer);
+      if (
+        !autoplay ||
+        !visible ||
+        document.hidden ||
+        hovering ||
+        rail.matches(":focus-within") ||
+        dots.querySelector(":focus-visible") ||
+        stops.length < 2
+      )
+        return;
+      timer = window.setTimeout(() => {
+        rail.scrollTo({ left: stops[(active + 1) % stops.length] });
+      }, 5000);
+    };
+
+    const setAutoplay = (enabled: boolean) => {
+      autoplay = enabled;
+      playback.classList.toggle("paused", !enabled);
+      playback.setAttribute(
+        "aria-label",
+        enabled ? "Pause autoplay" : "Start autoplay",
+      );
+      schedule();
+    };
+    playback.addEventListener("click", () => setAutoplay(!autoplay));
+    reducedMotion.addEventListener("change", () =>
+      setAutoplay(!reducedMotion.matches),
+    );
+    document.addEventListener("visibilitychange", schedule);
+    rail.addEventListener("pointerenter", (event) => {
+      hovering = event.pointerType === "mouse";
+      schedule();
+    });
+    rail.addEventListener("pointerleave", () => {
+      hovering = false;
+      schedule();
+    });
+    for (const container of [rail, dots]) {
+      container.addEventListener("focusin", schedule);
+      container.addEventListener("focusout", () => queueMicrotask(schedule));
+    }
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.intersectionRatio >= 0.35;
+        schedule();
+      },
+      { threshold: 0.35 },
+    ).observe(rail);
+    setAutoplay(autoplay);
 
     const measure = () => {
       const inset = parseFloat(getComputedStyle(rail).scrollPaddingLeft) || 0;
@@ -198,7 +275,7 @@ const otherProjects = featuredProjects.filter(
     const update = () => {
       const max = rail.scrollWidth - rail.clientWidth;
       const here = rail.scrollLeft;
-      let active = 0;
+      active = 0;
       stops.forEach((x, index) => {
         if (Math.abs(x - here) < Math.abs(stops[active] - here)) active = index;
       });
@@ -210,6 +287,7 @@ const otherProjects = featuredProjects.filter(
       // the fade on a side shows only while there are cards beyond it
       frame.classList.toggle("at-start", here <= 1);
       frame.classList.toggle("at-end", here >= max - 1);
+      schedule();
     };
 
     rail.addEventListener("scroll", update, { passive: true });
@@ -414,6 +492,24 @@ const otherProjects = featuredProjects.filter(
     margin-right: -0.5rem;
   }
 
+  .rail-playback {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-accent);
+    cursor: pointer;
+  }
+
+  .rail-playback:hover {
+    color: var(--color-text-strong);
+  }
+
+  .rail-playback:not(.paused) .play,
+  .rail-playback.paused .pause,
   .rail-position[hidden] {
     display: none;
   }
@@ -561,6 +657,10 @@ const otherProjects = featuredProjects.filter(
 
     h2 {
       font-size: 1.3rem;
+    }
+
+    .rail-position {
+      margin-right: -0.25rem;
     }
 
     .rail-dots {

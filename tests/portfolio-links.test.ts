@@ -89,6 +89,19 @@ test("identity uses a portrait and exact name instead of the oversized career he
   assert.match(rail, /href="mailto:/);
 });
 
+test("the introduction highlights UX and development while education stays in the sidebar", () => {
+  const intro = home.match(
+    /<section\b[^>]*id="about-me"[^>]*>[\s\S]*?<\/section>/,
+  )?.[0];
+  assert.ok(intro);
+  const copy = intro.replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+  assert.match(copy, /I work across UX and Full Stack Development/);
+  assert.doesNotMatch(copy, /\bHCI\b/);
+  const sidebar = home.match(/<aside\b[^>]*>[\s\S]*?<\/aside>/)?.[0];
+  assert.ok(sidebar);
+  assert.match(sidebar, /HCI &amp; Information Science/);
+});
+
 test("the transparent signature sits between the name and contact links", () => {
   const rail = home.match(/<aside\b[^>]*>[\s\S]*?<\/aside>/)?.[0];
   assert.ok(rail);
@@ -235,6 +248,10 @@ test("Others lists its five projects in the chosen order, none of them among the
   // Others is one row that scrolls sideways, with a row of dots on its heading
   assert.match(others, /class="project-rail"[^>]*tabindex="0"/);
   assert.match(others, /data-rail-dots/);
+  assert.match(
+    others,
+    /<button[^>]*data-rail-playback[^>]*aria-label="Pause autoplay"[^>]*aria-controls="others-rail"/,
+  );
   assert.doesNotMatch(others, /data-rail-step/);
   assert.doesNotMatch(others, /Draft section|Content to be added/);
   assert.deepEqual(

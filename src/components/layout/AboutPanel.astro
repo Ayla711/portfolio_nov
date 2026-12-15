@@ -4,7 +4,6 @@ import { siteData } from "../../data/site";
 import ArrowUpRight from "./ArrowUpRight.astro";
 
 const { about } = profileData;
-const focusItems = profileData.focus.split(" & ");
 ---
 
 <section id="about-me" class="about-panel intro" aria-labelledby="about-title">
@@ -17,8 +16,7 @@ const focusItems = profileData.focus.split(" & ");
   <div>
     <p>
       {profileData.statement}{" "}<strong class="focus"
-        >{focusItems.slice(0, -1).join(" & ")} &amp;{" "}<span
-          >{focusItems.at(-1)}</span
+        >{profileData.focus[0]} and{" "}<span>{profileData.focus[1]}</span
         ></strong
       >
     </p>
@@ -34,10 +32,12 @@ const focusItems = profileData.focus.split(" & ");
     position: relative;
     isolation: isolate;
     display: grid;
-    grid-template-columns: 36% minmax(0, 1fr);
+    grid-template-columns: max-content minmax(0, max-content);
+    column-gap: clamp(2.25rem, 6.4cqi, 4.5rem);
+    justify-content: center;
     align-items: start;
     color: #19293c;
-    padding-block: 0 var(--section-padding, 3rem);
+    padding-block: 0 var(--section-padding);
     scroll-margin-top: calc(var(--intro-offset, 3rem) + 2px);
     font-family:
       var(--font-display, "Figtree"), "Helvetica Neue", Arial, sans-serif;
@@ -50,7 +50,13 @@ const focusItems = profileData.focus.split(" & ");
         -1 * (var(--header-height, 4rem) + var(--intro-offset, 3rem) + 2px)
       )
       var(--band-right, 0px) 0 var(--band-left, 0px);
-    background: #e7eef4;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 57% 86% at 58% 15%,
+      #e3eaf7 0%,
+      #f1f5fb 57%,
+      transparent 100%
+    );
   }
   .intro p {
     margin: 0;
@@ -72,9 +78,8 @@ const focusItems = profileData.focus.split(" & ");
   }
   .intro .focus {
     display: block;
-    margin-top: 0.5em;
-    max-width: 14em;
-    font-size: clamp(1.25rem, 3.1cqi, 2rem);
+    margin-top: 0.36em;
+    font-size: clamp(1.25rem, 3cqi, 1.9375rem);
     line-height: 1.22;
     font-weight: 585;
     letter-spacing: -0.025em;
@@ -93,7 +98,8 @@ const focusItems = profileData.focus.split(" & ");
     font-size: clamp(0.875rem, 1.65cqi, 1.0625rem);
     line-height: 1.45;
     padding-block: 0.6rem;
-    margin: 0.8em 0 -0.6rem;
+    margin: 0.55em 0 -0.6rem;
+    text-wrap: balance;
     text-underline-offset: 0.25em;
     text-decoration-thickness: 1px;
   }
@@ -102,10 +108,13 @@ const focusItems = profileData.focus.split(" & ");
   }
   @container (max-width: 36rem) {
     .intro {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1.4rem;
+      grid-template-columns: minmax(0, max-content);
+      padding-inline: clamp(0rem, 12cqi - 1.5rem, 2.25rem);
+      gap: 1.1rem;
     }
     .intro .name {
+      display: inline-block;
+      margin: 0 0 0 0.08em;
       font-size: clamp(2.2rem, 13.5cqi, 2.875rem);
     }
     .intro .focus {

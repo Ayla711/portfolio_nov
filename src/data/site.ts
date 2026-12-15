@@ -1,9 +1,9 @@
 import { profileData } from "./profile";
 
 export const siteData = {
-  title: `${profileData.name} — ${profileData.focus}`,
+  title: `${profileData.name} — ${profileData.focus.join(" and ")}`,
   description:
-    "Yuanqian (Ayla) Liu works across UX, HCI, and full-stack development. Explore her work in product design, research, and code.",
+    "Yuanqian (Ayla) Liu works across UX and full stack development. Explore her work in product design, research, and code.",
   email: "aylaliu@umich.edu",
   linkedInUrl: "https://www.linkedin.com/in/yuanqian-ayla-liu-845715430/",
   // Replace this URL to update every Resume link across the site.
