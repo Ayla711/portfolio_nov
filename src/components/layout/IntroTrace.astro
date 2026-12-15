@@ -1,0 +1,124 @@
+---
+/* Each dotted path follows a slightly different bend around the centre line. */
+const offsets = Array.from({ length: 17 }, (_, i) => i - 8);
+const curves = [
+  {
+    side: "left",
+    point: [162, 44],
+    path: (i: number) =>
+      `M0 ${110 + i * 8} C85 ${120 + i * 5} 104 ${33 - i * 9} 162 ${44 - i * 4} S230 ${115 + i * 6} 360 ${92 + i * 5}`,
+  },
+  {
+    side: "right",
+    point: [207, 70],
+    path: (i: number) =>
+      `M0 ${130 + i * 3} C92 ${134 + i * 4} 115 ${65 - i * 6} 207 ${70 - i * 5} S313 ${72 + i * 8} 360 ${10 + i * 9}`,
+  },
+];
+---
+
+{
+  curves.map(({ side, point, path }) => (
+    <svg
+      class={`trace ${side}`}
+      viewBox="0 0 360 180"
+      fill="none"
+      stroke="currentColor"
+      stroke-linecap="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {offsets.map((i) => (
+        <path
+          d={path(i)}
+          stroke-width={i === 0 ? 0.85 : 1.45}
+          stroke-dasharray={i === 0 ? undefined : "0.1 6"}
+          opacity={i === 0 ? 0.7 : (0.64 - Math.abs(i) * 0.057).toFixed(2)}
+        />
+      ))}
+      <circle
+        cx={point[0]}
+        cy={point[1]}
+        r="3.1"
+        stroke-width="1.15"
+        fill="#f6f9ff"
+      />
+    </svg>
+  ))
+}
+<style>
+  .trace {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    width: 36%;
+    color: #516da6;
+    opacity: 0.68;
+  }
+  .left {
+    left: -6%;
+    top: -1%;
+    mask-image: linear-gradient(
+      to right,
+      transparent 1%,
+      black 36%,
+      black 43%,
+      transparent 62%
+    );
+  }
+  .right {
+    right: max(-7%, var(--band-right));
+    bottom: -13%;
+    mask-image: linear-gradient(to left, black 14%, black 42%, transparent 90%);
+  }
+  @media (min-width: 92rem) {
+    .right {
+      mask-image: linear-gradient(
+        to left,
+        transparent,
+        black 23%,
+        black 42%,
+        transparent 90%
+      );
+    }
+  }
+  @media (max-width: 60rem) {
+    .left {
+      left: var(--band-left);
+    }
+  }
+  @container (max-width: 50rem) {
+    .left {
+      width: 30%;
+    }
+    .right {
+      bottom: -9%;
+      width: 32%;
+    }
+  }
+  @container (max-width: 42rem) {
+    .left {
+      display: none;
+    }
+    .right {
+      width: 28%;
+      top: auto;
+      bottom: -12%;
+    }
+  }
+  @container (max-width: 36rem) {
+    .right {
+      width: 53%;
+      right: var(--band-right);
+      top: -6%;
+      bottom: auto;
+    }
+  }
+  @container (max-width: 20rem) {
+    .right {
+      width: 50%;
+      top: 1%;
+      opacity: 0.9;
+    }
+  }
+</style>

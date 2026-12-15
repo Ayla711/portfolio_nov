@@ -103,6 +103,24 @@ test("the introduction highlights UX and development while education stays in th
   assert.match(sidebar, /HCI &amp; Information Science/);
 });
 
+test("intro artwork stays decorative and outside the greeting", () => {
+  const intro = home.match(
+    /<section\b[^>]*id="about-me"[^>]*>[\s\S]*?<\/section>/,
+  )?.[0];
+  assert.ok(intro);
+  const traces = intro.match(/<svg\b[^>]*class="trace [^"]+"[^>]*>/g) ?? [];
+  assert.equal(traces.length, 2);
+  for (const trace of traces) {
+    assert.match(trace, /aria-hidden="true"/);
+    assert.match(trace, /focusable="false"/);
+  }
+  const greeting = intro.match(
+    /<p class="introduction"[^>]*>[\s\S]*?<\/p>/,
+  )?.[0];
+  assert.ok(greeting);
+  assert.doesNotMatch(greeting, /<svg\b/);
+});
+
 test("the transparent signature sits between the name and contact links", () => {
   const rail = home.match(/<aside\b[^>]*>[\s\S]*?<\/aside>/)?.[0];
   assert.ok(rail);
