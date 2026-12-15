@@ -66,6 +66,18 @@ test("top navigation has the three current homepage destinations without Educati
   );
 });
 
+test("the profile control belongs to the sidebar, outside the primary navigation", () => {
+  const rail = home.match(
+    /<aside\b[^>]*id="profile"[^>]*>[\s\S]*?<\/aside>/,
+  )?.[0];
+  assert.ok(rail);
+  assert.match(
+    rail,
+    /<button\b[^>]*class="profile-toggle"[^>]*aria-controls="profile"[^>]*aria-expanded="true"[^>]*hidden/,
+  );
+  assert.equal(home.match(/class="profile-toggle"/g)?.length, 1);
+});
+
 test("identity uses a portrait and exact name instead of the oversized career heading", () => {
   const rail = home.match(/<aside\b[^>]*>[\s\S]*?<\/aside>/)?.[0];
   assert.ok(rail);

@@ -132,24 +132,124 @@ const initials = profileData.name
       <span>Email</span>
     </a>
   </nav>
+  <button
+    type="button"
+    class="profile-toggle"
+    aria-controls="profile"
+    aria-expanded="true"
+    aria-label="Collapse profile"
+    title="Collapse profile"
+    hidden
+  >
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M4 3v14"></path>
+      <path d="m15 5-5 5 5 5"></path>
+    </svg>
+  </button>
 </aside>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".profile-toggle");
+  if (toggle) {
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => {
+      const compact =
+        document.documentElement.classList.toggle("compact-profile");
+      toggle.setAttribute("aria-expanded", String(!compact));
+      toggle.title = compact ? "Expand profile" : "Collapse profile";
+      toggle.setAttribute("aria-label", toggle.title);
+    });
+  }
+</script>
 
 <style>
   .identity-rail {
     position: sticky;
     container-type: inline-size;
     top: calc(var(--header-height) + 1rem);
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-self: start;
-    align-items: center;
+    justify-items: center;
     min-width: 0;
-    flex-direction: column;
+    --portrait-size: 9.75rem;
     --profile-space: clamp(0.875rem, 1.6vw, 1.5rem);
+  }
+
+  .profile-toggle {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    color: var(--color-accent);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .profile-toggle svg {
+    display: block;
+    margin: auto;
+    border-radius: 50%;
+    transition:
+      box-shadow var(--duration-fast) ease,
+      background-color var(--duration-fast) ease;
+  }
+
+  .profile-toggle:is(:hover, :focus-visible) svg {
+    background-color: var(--color-surface-soft);
+    box-shadow: 0 0 0 6px var(--color-surface-soft);
+  }
+
+  .profile-toggle:focus-visible {
+    outline: none;
+  }
+
+  .profile-toggle:focus-visible svg {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 7px;
+  }
+
+  .profile-toggle[aria-expanded="false"] svg {
+    transform: scaleX(-1);
+  }
+
+  .profile-toggle:is(:hover, :focus-visible) {
+    color: var(--color-text-strong);
+  }
+
+  /* The wide column gap leaves room for a control beside the portrait. */
+  @media (width > 60rem) {
+    .portrait,
+    .profile-toggle {
+      grid-area: 1 / 1;
+    }
+
+    .profile-toggle {
+      align-self: center;
+      translate: calc(min(50cqi, var(--portrait-size) / 2) + 30px) 0;
+    }
+  }
+
+  @media (max-width: 60rem) {
+    .profile-toggle {
+      margin-top: var(--profile-space);
+      border-top: var(--line);
+    }
   }
 
   .portrait {
     width: 100%;
-    max-width: 9.75rem;
+    max-width: var(--portrait-size);
     aspect-ratio: 1;
     overflow: hidden;
     border-radius: 50%;

@@ -1,11 +1,6 @@
 ---
 import { withBase } from "../../utils/url";
 
-interface Props {
-  home: boolean;
-}
-const { home } = Astro.props;
-
 const sections = [
   { id: "about-me", label: "About Me" },
   { id: "projects", label: "Projects" },
@@ -15,35 +10,6 @@ const sections = [
 
 <header class="site-header">
   <nav class="site-navigation" aria-label="Primary navigation">
-    {
-      home && (
-        <button
-          type="button"
-          class="profile-toggle"
-          aria-controls="profile"
-          aria-expanded="true"
-          aria-label="Collapse profile"
-          title="Collapse profile"
-          hidden
-        >
-          <svg
-            width="21"
-            height="21"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.65"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <rect x="2.5" y="3.5" width="19" height="17" rx="3" />
-            <path d="M9 4v16" />
-            <path class="chevron" d="m17 9-3 3 3 3" />
-          </svg>
-        </button>
-      )
-    }
     {
       sections.map(({ id, label }) => (
         <a href={withBase(`#${id}`)} data-section-link={id}>
@@ -106,25 +72,14 @@ const sections = [
       scheduled = true;
       requestAnimationFrame(updateCurrentSection);
     }
-    const toggle = document.querySelector<HTMLButtonElement>(".profile-toggle");
-    if (toggle) {
-      toggle.hidden = false;
-      toggle.addEventListener("click", () => {
-        const compact =
-          document.documentElement.classList.toggle("compact-profile");
-        toggle.setAttribute("aria-expanded", String(!compact));
-        toggle.title = compact ? "Expand profile" : "Collapse profile";
-        toggle.setAttribute("aria-label", toggle.title);
-        positionIndicator();
-        scheduleUpdate();
-      });
-    }
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     // Remeasure when fonts load or the links wrap, including on mobile.
     const observer = new ResizeObserver(() => {
       positionIndicator();
       scheduleUpdate();
     });
+    // Collapsing the profile changes section heights without resizing the window.
+    sections.forEach((section) => observer.observe(section!));
     if (nav) observer.observe(nav);
     links.forEach((link) => observer.observe(link));
     window.addEventListener("resize", scheduleUpdate);
@@ -167,29 +122,6 @@ const sections = [
     padding-inline: var(--page-gutter);
   }
 
-  .profile-toggle {
-    width: 44px;
-    height: 44px;
-    margin-left: calc((var(--identity-width) - 44px) / 2);
-    margin-right: auto;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--color-muted);
-    cursor: pointer;
-  }
-
-  .profile-toggle:hover,
-  .profile-toggle:focus-visible {
-    color: var(--color-accent);
-  }
-
-  .profile-toggle[aria-expanded="false"] .chevron {
-    transform-box: fill-box;
-    transform-origin: center;
-    transform: scaleX(-1);
-  }
-
   a {
     display: inline-flex;
     min-height: 44px;
@@ -209,6 +141,7 @@ const sections = [
 
   :global(.home) .site-navigation {
     position: relative;
+    justify-content: flex-end;
   }
 
   :global(.home) .site-navigation::after {
