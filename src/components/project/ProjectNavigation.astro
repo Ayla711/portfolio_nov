@@ -66,10 +66,22 @@ const { previousProject, nextProject, homeSection = "projects" } = Astro.props;
 
 <style>
   .project-navigation {
-    --grain-opacity: var(--footer-grain);
+    --grain-opacity: 0.78;
     background-color: var(--color-footer);
     padding: clamp(1.5rem, 3vw, 2.75rem)
       max(var(--page-gutter), calc((100% - 64rem) / 2)) 1rem;
+  }
+
+  /* The wider paper pattern breaks up the repeating fine grain behind the links. */
+  .project-navigation::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("../../assets/footer-paper.svg");
+    mix-blend-mode: overlay;
+    opacity: 0.32;
   }
 
   a {
