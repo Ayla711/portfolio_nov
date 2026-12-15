@@ -185,10 +185,10 @@ const action = external
 
   .project-card-body {
     display: grid;
-    gap: var(--space-2);
+    row-gap: 0.5rem;
     flex: 1;
     grid-template-rows: auto 1fr auto;
-    padding-top: clamp(1rem, 4.4cqi, 1.5rem);
+    padding-top: clamp(0.875rem, 3.8cqi, 1.25rem);
   }
 
   .project-card-heading {
@@ -200,24 +200,26 @@ const action = external
 
   h3 {
     font-family: var(--font-display);
-    font-size: clamp(1.25rem, 5.2cqi, 1.625rem);
-    font-weight: 620;
-    line-height: 1.25;
-    letter-spacing: -0.03em;
+    font-size: clamp(1.25rem, 5.4cqi, 1.6875rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.028em;
     overflow-wrap: anywhere;
     transition: color var(--duration-fast) ease;
   }
 
   .project-summary {
-    max-width: 48ch;
-    letter-spacing: -0.012em;
+    max-width: 49ch;
+    letter-spacing: -0.005em;
     overflow-wrap: anywhere;
     font-size: 1rem;
-    line-height: 1.55;
+    line-height: 1.6;
     text-wrap: pretty;
   }
 
   .project-meta {
+    margin-top: 0.25rem;
+    font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
     color: var(--color-muted);
     font-size: 0.84375rem;
@@ -244,6 +246,34 @@ const action = external
   .case-link :global(svg) {
     width: 1.1em;
     height: 1.1em;
+    transition: transform var(--duration-medium) var(--ease-out);
+  }
+
+  .case-link span {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    text-decoration-color: transparent;
+    transition: text-decoration-color var(--duration-fast) ease;
+  }
+
+  a.project-card-content:is(:hover, :focus-visible) .case-link span {
+    text-decoration-color: currentColor;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    a.project-card-content:is(:hover, :focus-visible) .case-link :global(svg) {
+      transform: translate(0.16em, -0.16em);
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .cover:not(.film-frame) :global(img) {
+      transition: transform 420ms var(--ease-out);
+    }
+
+    a.project-card-content:hover .cover:not(.film-frame) :global(img) {
+      transform: scale(1.025);
+    }
   }
 
   a.project-card-content:is(:hover, :focus-visible) h3 {

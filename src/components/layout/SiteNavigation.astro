@@ -65,7 +65,19 @@ const sections = [
   // Detail pages share these links, but have no homepage sections to track.
   if (sections.every((section) => section !== null)) {
     const header = document.querySelector<HTMLElement>(".site-header");
+    const nav = links[0]?.parentElement;
+    let active: HTMLAnchorElement | undefined;
     let scheduled = false;
+
+    function positionIndicator(animate = false) {
+      if (!nav || !active) return;
+      nav.toggleAttribute("data-moving", animate);
+      const { offsetLeft, offsetTop, offsetWidth, offsetHeight } = active;
+      nav.style.setProperty("--active-x", offsetLeft + "px");
+      nav.style.setProperty("--active-y", offsetTop + offsetHeight - 3 + "px");
+      nav.style.setProperty("--active-width", offsetWidth + "px");
+    }
+
     function updateCurrentSection() {
       scheduled = false;
       header?.toggleAttribute("data-scrolled", window.scrollY > 8);
@@ -81,10 +93,13 @@ const sections = [
       ) {
         current = sections.length - 1;
       }
-      links.forEach((link, index) => {
-        if (index === current) link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
-      });
+      if (active !== links[current]) {
+        const animate = !!active;
+        active?.removeAttribute("aria-current");
+        active = links[current];
+        active.setAttribute("aria-current", "location");
+        positionIndicator(animate);
+      }
     }
     function scheduleUpdate() {
       if (scheduled) return;
@@ -100,10 +115,18 @@ const sections = [
         toggle.setAttribute("aria-expanded", String(!compact));
         toggle.title = compact ? "Expand profile" : "Collapse profile";
         toggle.setAttribute("aria-label", toggle.title);
+        positionIndicator();
         scheduleUpdate();
       });
     }
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    // Remeasure when fonts load or the links wrap, including on mobile.
+    const observer = new ResizeObserver(() => {
+      positionIndicator();
+      scheduleUpdate();
+    });
+    if (nav) observer.observe(nav);
+    links.forEach((link) => observer.observe(link));
     window.addEventListener("resize", scheduleUpdate);
     window.addEventListener("hashchange", scheduleUpdate);
     updateCurrentSection();
@@ -184,15 +207,36 @@ const sections = [
     border-bottom-color: var(--color-accent);
   }
 
-  :global(.home) a {
-    font-weight: 500;
-    border-bottom-width: 1px;
+  :global(.home) .site-navigation {
+    position: relative;
   }
 
-  :global(.home) a:hover,
-  a[aria-current="location"] {
+  :global(.home) .site-navigation::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: var(--active-width, 0px);
+    height: 1.5px;
+    pointer-events: none;
+    background: var(--color-accent);
+    transform: translate(var(--active-x, 0px), var(--active-y, 0px));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.home) .site-navigation[data-moving]::after {
+      transition:
+        transform 240ms var(--ease-out),
+        width 240ms var(--ease-out);
+    }
+  }
+
+  :global(.home) a {
+    font-weight: 500;
+    border-bottom: 0;
+  }
+
+  :global(.home) a[aria-current="location"] {
     color: var(--color-accent);
-    border-bottom-color: var(--color-accent);
   }
 
   @media (max-width: 60rem) {
