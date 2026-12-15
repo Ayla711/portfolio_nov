@@ -42,7 +42,8 @@ const { about } = profileData;
     font-family:
       var(--font-display, "Figtree"), "Helvetica Neue", Arial, sans-serif;
   }
-  .intro::before {
+  .intro::before,
+  .intro::after {
     content: "";
     position: absolute;
     z-index: -1;
@@ -51,12 +52,22 @@ const { about } = profileData;
       )
       var(--band-right, 0px) 0 var(--band-left, 0px);
     pointer-events: none;
+    --wash: ellipse 57% 86% at 58% 15%;
+  }
+  .intro::before {
     background: radial-gradient(
-      ellipse 57% 86% at 58% 15%,
-      #e3eaf7 0%,
-      #f1f5fb 57%,
-      transparent 100%
-    );
+        var(--wash),
+        #e3eaf7 0%,
+        #f1f5fb 57%,
+        transparent 100%
+      )
+      var(--color-background, white);
+  }
+  /* Let the grain show most where the wash fades into the page. */
+  .intro::after {
+    background-image: url("../../assets/intro-grain.svg");
+    mix-blend-mode: overlay;
+    mask-image: radial-gradient(var(--wash), #0005, #000 60%);
   }
   .intro p {
     margin: 0;
