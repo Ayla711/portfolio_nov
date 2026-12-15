@@ -319,6 +319,22 @@ test("film frames and playback controls only appear in Others", () => {
     assert.ok(others.includes('aria-label="' + direction + ' frame"'));
 });
 
+test("a separate contact footer follows the filmstrip and shows the local clock", () => {
+  const footer = home.match(
+    /<footer class="site-footer"[^>]*>[\s\S]+?<\/footer>/,
+  )?.[0];
+  assert.ok(footer);
+  assert.ok(home.indexOf(footer) > home.indexOf('id="others-rail"'));
+  const contact = footer.match(
+    /<a\b[^>]*class="site-footer-cta"[^>]*href="mailto:([^"]+)"[^>]*>([\s\S]*?)<\/a>/,
+  );
+  assert.ok(contact);
+  assert.ok(contact[2].includes(contact[1]));
+  assert.match(footer, /data-clock-face/);
+  assert.match(footer, /data-time-zone="America\/Detroit"/);
+  assert.match(footer, /data-footer-status/);
+});
+
 test("the film shows its local cover and play control before loading YouTube", async () => {
   const html = await readFile(
     new URL("../dist/project/where-is-my-body/index.html", import.meta.url),

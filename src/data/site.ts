@@ -10,9 +10,8 @@ export const siteData = {
   resumeUrl:
     "https://drive.google.com/file/d/161HcyLvORfb4gm-CNmEQpZAuwnSLLhiV/view?usp=sharing",
   resumeLabel: "Resume",
-  // Home footer, left to right: a status line that follows the Ann Arbor
-  // clock (first matching entry wins; `from` is the hour the status starts,
-  // 0–23), "Say hello" (mailto) and the live clock itself.
+  // The footer clock and status share a time zone. Each status starts at
+  // its local hour (0–23) and remains until the next entry.
   footerTimeZone: "America/Detroit",
   footerStatuses: [
     { from: 0, text: "Night owl mode: shipping one more idea" },
