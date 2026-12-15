@@ -96,10 +96,7 @@ test("the introduction highlights UX and development while education stays in th
   )?.[0];
   assert.ok(intro);
   const copy = intro.replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
-  assert.match(
-    copy,
-    /I design user experiences and build full-stack web apps\./,
-  );
+  assert.match(copy, /I focus on UX design and full-stack development\./);
   assert.doesNotMatch(copy, /\bHCI\b/);
   const withoutContact = intro.replace(
     /<a\b[^>]*class="availability"[^>]*>[\s\S]*?<\/a>/,

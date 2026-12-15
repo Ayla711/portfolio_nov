@@ -3,7 +3,7 @@ import { profileData } from "../../data/profile";
 import { siteData } from "../../data/site";
 import ArrowUpRight from "./ArrowUpRight.astro";
 
-const { about, statement } = profileData;
+const { about, statement, focus } = profileData;
 ---
 
 <section
@@ -20,8 +20,8 @@ const { about, statement } = profileData;
   </p>
   <div>
     <p>
-      {statement.lead}{" "}<strong class="focus"
-        >{statement.action}{" "}<span>{statement.product}</span></strong
+      {statement}{" "}<strong class="focus"
+        >{focus[0]} and{" "}<span>{focus[1]}.</span></strong
       >
     </p>
     <a class="availability" href={`mailto:${siteData.email}`}>
