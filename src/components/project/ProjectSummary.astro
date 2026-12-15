@@ -133,8 +133,9 @@ const action = external
     content: "";
     display: block;
     height: clamp(1.125rem, 7.5cqi, 1.625rem);
-    background: url("../../assets/film-hole.svg") repeat-x left center;
-    background-size: calc(100% / 12) 100%;
+    background-color: var(--color-background);
+    mask: url("../../assets/film-hole.svg") left center / calc(100% / 12) 100%
+      repeat-x;
   }
 
   .film-frame .project-card-media {

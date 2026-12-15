@@ -245,9 +245,13 @@ test("Others lists its five projects in the chosen order, none of them among the
   )?.[0];
   assert.ok(others);
   assert.ok(selected);
-  // Others is one row that scrolls sideways, with a row of dots on its heading
+  // Transport controls precede the filmstrip and position buttons follow it.
   assert.match(others, /class="project-rail"[^>]*tabindex="0"/);
-  assert.match(others, /data-rail-dots/);
+  assert.match(
+    others,
+    /data-rail-controls[\s\S]*?<\/header>[\s\S]*?id="others-rail"[\s\S]*?data-rail-dots/,
+  );
+  assert.doesNotMatch(others.split("</header>")[0], /data-rail-dots/);
   assert.match(
     others,
     /<button[^>]*data-rail-playback[^>]*aria-label="Pause autoplay"[^>]*aria-controls="others-rail"/,
