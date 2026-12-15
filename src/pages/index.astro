@@ -154,10 +154,25 @@ const otherProjects = featuredProjects.filter(
       </div>
 
       <footer class="site-footer" data-grain="solid">
-        <a class="site-footer-cta" href={`mailto:${siteData.email}`}>
-          <span>Say hello <ArrowUpRight /></span>
-          {siteData.email}
-        </a>
+        <div class="contact-info">
+          <a
+            class="site-footer-cta"
+            id="contact"
+            href={`mailto:${siteData.email}`}
+          >
+            Say hello <ArrowUpRight />
+          </a>
+          <div class="contact-address">
+            <span id="contact-email">{siteData.email}</span>
+            <button
+              type="button"
+              data-copy-email
+              hidden
+              aria-label="Copy email address">Copy</button
+            >
+          </div>
+          <span class="copy-status" role="status"></span>
+        </div>
         <div class="local-info">
           <svg
             data-clock-face
@@ -209,6 +224,32 @@ const otherProjects = featuredProjects.filter(
 </BaseLayout>
 
 <script>
+  const copy = document.querySelector<HTMLButtonElement>("[data-copy-email]");
+  const address = document.getElementById("contact-email");
+  const feedback = document.querySelector<HTMLElement>(".copy-status");
+  if (copy && address && feedback && navigator.clipboard?.writeText) {
+    copy.hidden = false;
+    let reset: number;
+    copy.addEventListener("click", async () => {
+      window.clearTimeout(reset);
+      try {
+        await navigator.clipboard.writeText(address.innerText);
+        copy.textContent = "Copied";
+        feedback.textContent = "Email address copied.";
+        feedback.classList.add("visually-hidden");
+      } catch {
+        copy.textContent = "Copy";
+        window.getSelection()?.selectAllChildren(address);
+        feedback.classList.remove("visually-hidden");
+        feedback.textContent = "Email selected. Copy it manually.";
+      }
+      reset = window.setTimeout(() => {
+        copy.textContent = "Copy";
+        feedback.textContent = "";
+      }, 3500);
+    });
+  }
+
   // Footer: live Ann Arbor time, plus a status line that follows that clock
   // (the statuses and time zone come from src/data/site.ts).
   const clock = document.querySelector<HTMLTimeElement>("[data-local-clock]");
@@ -622,16 +663,50 @@ const otherProjects = featuredProjects.filter(
     z-index: -1;
   }
 
-  .site-footer-cta {
-    display: grid;
-    justify-items: start;
-    gap: 0.45rem;
+  .contact-info {
+    min-width: 0;
     color: var(--color-accent);
-    text-decoration: none;
     overflow-wrap: anywhere;
   }
 
-  .site-footer-cta span {
+  .contact-address {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  #contact-email {
+    user-select: all;
+  }
+
+  [data-copy-email] {
+    min-width: 3.25rem;
+    min-height: 2.75rem;
+    margin-block: -0.65rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font-size: 0.8125rem;
+    font-weight: 550;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  [data-copy-email]:hover {
+    color: var(--color-text-strong);
+  }
+
+  .copy-status {
+    font-size: 0.8125rem;
+  }
+
+  .site-footer-cta {
+    width: fit-content;
+    text-decoration: none;
     display: flex;
     align-items: center;
     gap: 0.32em;
@@ -647,6 +722,7 @@ const otherProjects = featuredProjects.filter(
     transition: transform var(--duration-fast) ease;
   }
 
+  .site-footer-cta:target + .contact-address #contact-email,
   .site-footer-cta:is(:hover, :focus-visible) {
     text-decoration: underline;
   }

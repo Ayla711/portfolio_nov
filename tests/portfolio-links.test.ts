@@ -98,6 +98,10 @@ test("the introduction highlights UX and development while education stays in th
   const copy = intro.replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
   assert.match(copy, /I focus on UX design and full-stack development\./);
   assert.doesNotMatch(copy, /\bHCI\b/);
+  assert.match(
+    intro,
+    /<a\b[^>]*class="availability"[^>]*href="#contact"[^>]*>\s*<span[^>]*>Open to Work</,
+  );
   const withoutContact = intro.replace(
     /<a\b[^>]*class="availability"[^>]*>[\s\S]*?<\/a>/,
     "",
@@ -336,10 +340,15 @@ test("a separate contact footer follows the filmstrip and shows the local clock"
   assert.ok(footer);
   assert.ok(home.indexOf(footer) > home.indexOf('id="others-rail"'));
   const contact = footer.match(
-    /<a\b[^>]*class="site-footer-cta"[^>]*href="mailto:([^"]+)"[^>]*>([\s\S]*?)<\/a>/,
+    /<a\b[^>]*class="site-footer-cta"[^>]*id="contact"[^>]*href="mailto:([^"]+)"[^>]*>([\s\S]*?)<\/a>/,
   );
   assert.ok(contact);
-  assert.ok(contact[2].includes(contact[1]));
+  assert.match(contact[2], /Say hello/);
+  const email = footer.match(
+    /<span[^>]*id="contact-email"[^>]*>([^<]+)<\/span>/,
+  );
+  assert.equal(email?.[1], contact[1]);
+  assert.match(footer, /<button[^>]*data-copy-email/);
   assert.match(footer, /data-clock-face/);
   assert.match(footer, /data-time-zone="America\/Detroit"/);
   assert.match(footer, /data-footer-status/);

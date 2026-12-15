@@ -5,7 +5,7 @@ export const profileData = {
   name: "Yuanqian (Ayla) Liu",
   focus: ["UX design", "full-stack development"],
   statement: "I focus on",
-  availability: "Open to internships & full-time roles",
+  availability: "Open to Work",
   about: {
     greeting: "Hi, I’m",
     preferredName: "Ayla",

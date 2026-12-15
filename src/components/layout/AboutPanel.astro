@@ -1,6 +1,5 @@
 ---
 import { profileData } from "../../data/profile";
-import { siteData } from "../../data/site";
 import ArrowUpRight from "./ArrowUpRight.astro";
 
 const { about, statement, focus } = profileData;
@@ -24,7 +23,7 @@ const { about, statement, focus } = profileData;
         >{focus[0]} and{" "}<span>{focus[1]}.</span></strong
       >
     </p>
-    <a class="availability" href={`mailto:${siteData.email}`}>
+    <a class="availability" href="#contact">
       <span>{profileData.availability}<ArrowUpRight /></span>
     </a>
   </div>
@@ -89,7 +88,6 @@ const { about, statement, focus } = profileData;
   .availability {
     display: inline-flex;
     align-items: center;
-
     min-height: 2.75rem;
     margin: 0.2em 0 -0.68em;
     color: #414f82;
@@ -115,6 +113,7 @@ const { about, statement, focus } = profileData;
     margin-left: 0.36em;
     width: 0.9em;
     height: 0.9em;
+    rotate: 135deg;
     transition: transform var(--duration-medium) var(--ease-out);
   }
 
@@ -128,7 +127,7 @@ const { about, statement, focus } = profileData;
 
   @media (prefers-reduced-motion: no-preference) {
     .availability:is(:hover, :focus-visible) :global(svg) {
-      transform: translate(0.14em, -0.14em);
+      transform: translate(0.12em, -0.12em);
     }
   }
 
