@@ -2,7 +2,6 @@
 import { profileData } from "../../data/profile";
 import { siteData } from "../../data/site";
 import ArrowUpRight from "./ArrowUpRight.astro";
-import IntroTrace from "./IntroTrace.astro";
 
 const { about } = profileData;
 ---
@@ -13,7 +12,6 @@ const { about } = profileData;
   data-grain="wash"
   aria-labelledby="about-title"
 >
-  <IntroTrace />
   <span id="about" class="anchor-alias" aria-hidden="true"></span>
   <h2 id="about-title" class="visually-hidden">About Me</h2>
   <p class="introduction">
@@ -84,9 +82,7 @@ const { about } = profileData;
     display: inline-block;
   }
   .intro .availability :global(svg) {
-    vertical-align: -0.075em;
-    margin-inline-start: 0.24em;
-    transition: transform var(--duration-fast) var(--ease-out);
+    vertical-align: -0.1em;
     width: 0.85em;
     height: 0.85em;
   }
@@ -100,13 +96,8 @@ const { about } = profileData;
     text-wrap: balance;
     text-underline-offset: 0.25em;
     text-decoration-thickness: 1px;
-    text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
   }
-  .availability:is(:hover, :focus-visible) :global(svg) {
-    transform: translate(0.1em, -0.1em);
-  }
-  .intro .availability:is(:hover, :focus-visible) {
-    text-decoration-color: currentColor;
+  .intro .availability:hover {
     color: #172a50;
   }
   @container (max-width: 36rem) {
