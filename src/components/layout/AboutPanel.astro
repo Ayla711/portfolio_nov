@@ -17,7 +17,7 @@ const { about, statement, focus } = profileData;
     {about.greeting}{" "}
     <span class="name">{about.preferredName}.</span>
   </p>
-  <div>
+  <div class="specialty">
     <p>
       {statement}{" "}<strong class="focus"
         >{focus[0]} and{" "}<span>{focus[1]}.</span></strong
@@ -127,6 +127,37 @@ const { about, statement, focus } = profileData;
   @media (prefers-reduced-motion: no-preference) {
     .availability:is(:hover, :focus-visible) :global(svg) {
       transform: translate(0.12em, -0.12em);
+    }
+  }
+
+  @container (width > 32rem) {
+    .intro {
+      grid-template-columns: max-content minmax(0, max-content);
+      gap: 0 clamp(1.75rem, 5.8cqi, 4rem);
+      padding-block: 0.5rem 1.25rem;
+      align-items: center;
+      align-items: last baseline;
+    }
+
+    /* Align Ayla with the area of focus, independently of the contact link. */
+    .specialty {
+      display: contents;
+    }
+
+    .specialty p {
+      font-size: clamp(1rem, 1.85cqi, 1.1875rem);
+    }
+
+    .focus {
+      display: block;
+      margin: 0.3125rem 0 0 -0.035em;
+      font-size: clamp(1.1875rem, 3cqi, 1.8125rem);
+    }
+
+    .availability {
+      grid-column: 2;
+      place-self: start;
+      margin-top: 0;
     }
   }
 
