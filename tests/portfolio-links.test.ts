@@ -118,31 +118,48 @@ test("the introduction highlights UX and development while education stays in th
     /<a\b[^>]*class="availability"[^>]*>[\s\S]*?<\/a>/,
     "",
   );
+  // The one drawing allowed here is the name loop: the wordmark morphing into the cat signature.
+  const withoutNameLoop = withoutContact.replace(
+    /<svg\b[^>]*class="name-morph"[^>]*>[\s\S]*?<\/svg>/,
+    "",
+  );
+  assert.notEqual(withoutNameLoop, withoutContact);
+  assert.match(copy, /Hi, I’m Ayla\./);
+  const visibleIntro = withoutNameLoop.replace(
+    /<span\b[^>]*class="visually-hidden"[^>]*>[\s\S]*?<\/span>/g,
+    "",
+  );
+  assert.match(visibleIntro, /Hi, I’m/, "Only the animated name may be hidden");
   assert.doesNotMatch(
-    withoutContact,
+    withoutNameLoop,
     /<svg\b/,
-    "Keep the greeting and background free of decorative icons",
+    "Keep the greeting and background free of other decorative icons",
   );
   const sidebar = home.match(/<aside\b[^>]*>[\s\S]*?<\/aside>/)?.[0];
   assert.ok(sidebar);
   assert.match(sidebar, /HCI &amp; Information Science/);
 });
 
-test("the transparent signature sits between the name and contact links", () => {
+test("the intro has one looping Ayla signature with a pause control", () => {
+  const intro = home.match(
+    /<section\b[^>]*id="about-me"[^>]*>[\s\S]*?<\/section>/,
+  )?.[0];
+  assert.ok(intro);
+  assert.equal(home.match(/class="name-morph"/g)?.length, 1);
+  assert.ok(/<animate\b[^>]*dur="8s"[^>]*repeatCount="indefinite"/.test(intro));
+  assert.ok(/<button\b[^>]*aria-label="Pause Ayla animation"/.test(intro));
+});
+
+test("the static cat sits between education and the profile links", () => {
   const rail = home.match(/<aside\b[^>]*>[\s\S]*?<\/aside>/)?.[0];
   assert.ok(rail);
-  const signature = rail.match(
-    /<img\b[^>]*class="personal-signature"[^>]*>/,
-  )?.[0];
-  assert.ok(
-    signature,
-    "The supplied signature must appear in the identity rail",
-  );
-  assert.match(signature, /src="[^"]*\/ayla-signature\.[^"]+"/);
-  assert.ok(rail.indexOf(signature) > rail.indexOf("</h1>"));
-  assert.ok(
-    rail.indexOf(signature) < rail.indexOf('<nav class="profile-links"'),
-  );
+  const signature = rail.match(/<img\b[^>]*\/ayla-signature\.[^>]*>/g);
+  assert.equal(signature?.length, 1, "Show the original cat exactly once");
+  assert.match(signature[0], /\salt(?:="")?(?=\s|>)/);
+  const position = rail.indexOf(signature[0]);
+  assert.ok(position > rail.indexOf("</p>"));
+  assert.ok(position < rail.indexOf('<nav class="profile-links"'));
+  assert.doesNotMatch(rail, /name-morph/);
 });
 
 test("contact links have decorative leading icons without replacing their labels", () => {

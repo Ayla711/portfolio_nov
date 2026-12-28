@@ -1,4 +1,5 @@
 ---
+import AylaLoop from "./AylaLoop.astro";
 import { profileData } from "../../data/profile";
 import ArrowUpRight from "./ArrowUpRight.astro";
 
@@ -15,7 +16,7 @@ const { about, statement, focus } = profileData;
   <h2 id="about-title" class="visually-hidden">About Me</h2>
   <p class="introduction">
     {about.greeting}{" "}
-    <span class="name">{about.preferredName}.</span>
+    <AylaLoop>{about.preferredName}.</AylaLoop>
   </p>
   <div class="specialty">
     <p>
@@ -31,6 +32,7 @@ const { about, statement, focus } = profileData;
 
 <style>
   .intro {
+    --intro-size: clamp(1.1875rem, 2.9cqi, 1.75rem);
     --grain-inset: calc(
         -1 * (var(--header-height, 4rem) + var(--intro-offset, 3rem) + 2px)
       )
@@ -51,7 +53,7 @@ const { about, statement, focus } = profileData;
   .intro p {
     margin: 0;
     color: var(--color-text);
-    font-size: clamp(1.1875rem, 2.9cqi, 1.75rem);
+    font-size: var(--intro-size);
     font-weight: 410;
     line-height: 1.32;
     letter-spacing: -0.018em;
@@ -61,17 +63,11 @@ const { about, statement, focus } = profileData;
   .intro .introduction {
     margin-inline-start: -0.055em;
     color: var(--color-muted);
+    font-size: calc(var(--intro-size) * 1.08);
     font-weight: 400;
     line-height: 1.08;
     letter-spacing: -0.024em;
-  }
-
-  .name {
-    margin-inline-start: 0.04em;
-    color: #3d527c;
-    font-size: 1.78em;
-    font-weight: 450;
-    letter-spacing: -0.045em;
+    white-space: nowrap;
   }
 
   .focus {
@@ -139,7 +135,6 @@ const { about, statement, focus } = profileData;
       align-items: last baseline;
     }
 
-    /* Align Ayla with the area of focus, independently of the contact link. */
     .specialty {
       display: contents;
     }
@@ -163,11 +158,8 @@ const { about, statement, focus } = profileData;
 
   @container (max-width: 32rem) {
     .intro {
+      --intro-size: clamp(1.0625rem, 7cqi, 1.375rem);
       justify-content: start;
-    }
-
-    .intro p {
-      font-size: clamp(1.0625rem, 7cqi, 1.375rem);
     }
   }
 </style>

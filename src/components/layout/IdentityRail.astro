@@ -338,10 +338,9 @@ const initials = profileData.name
   .personal-signature {
     display: block;
     margin-top: var(--profile-space);
-    width: 4.125rem;
+    width: min(50%, 3rem);
     filter: grayscale(1) sepia(0.6) hue-rotate(185deg) saturate(2)
       brightness(0.85);
-    max-width: 100%;
     height: auto;
     justify-self: center;
   }
@@ -383,10 +382,6 @@ const initials = profileData.name
 
     h1 {
       font-size: clamp(0.875rem, 12cqi, 1.3125rem);
-    }
-
-    .personal-signature {
-      width: min(62%, 4.125rem);
     }
 
     .profile-links a {
