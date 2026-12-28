@@ -6,6 +6,7 @@ export const siteData = {
     "Yuanqian (Ayla) Liu focuses on UX design and full-stack development. Explore her work in product design, research, and code.",
   email: "aylaliu@umich.edu",
   linkedInUrl: "https://www.linkedin.com/in/yuanqian-ayla-liu-845715430/",
+  githubUrl: "https://github.com/Ayla711",
   // Replace this URL to update every Resume link across the site.
   resumeUrl:
     "https://drive.google.com/file/d/161HcyLvORfb4gm-CNmEQpZAuwnSLLhiV/view?usp=sharing",

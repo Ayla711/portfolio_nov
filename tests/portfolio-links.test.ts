@@ -99,6 +99,7 @@ test("identity uses a portrait and exact name instead of the oversized career he
     /href="https:[^"]+"[^>]*target="_blank"[^>]*>[\s\S]*?Resume/,
   );
   assert.match(rail, /href="https:\/\/www\.linkedin\.com\/in\//);
+  assert.match(rail, /href="https:\/\/github\.com\/Ayla711"/);
   assert.match(rail, /href="mailto:/);
 });
 
@@ -168,8 +169,13 @@ test("contact links have decorative leading icons without replacing their labels
   )?.[0];
   assert.ok(nav);
   const links = [...nav.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)];
-  assert.equal(links.length, 3);
-  for (const [index, label] of ["Resume", "LinkedIn", "Email"].entries()) {
+  assert.equal(links.length, 4);
+  for (const [index, label] of [
+    "Resume",
+    "LinkedIn",
+    "GitHub",
+    "Email",
+  ].entries()) {
     const content = links[index][1];
     assert.match(content, /^\s*<svg\b/);
     const icon = content.match(/<svg\b[^>]*>/)?.[0];
