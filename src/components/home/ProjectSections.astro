@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import ProjectSummary from "../project/ProjectSummary.astro";
+import ProjectCard from "./ProjectCard.astro";
 import ProjectRail from "./ProjectRail.astro";
 import RailControls from "./RailControls.astro";
 
@@ -22,7 +22,7 @@ const { selectedProjects, otherProjects } = Astro.props;
     <h2 id="projects-title">Selected Projects</h2>
   </header>
   <div class="project-grid">
-    {selectedProjects.map((project) => <ProjectSummary project={project} />)}
+    {selectedProjects.map((project) => <ProjectCard project={project} />)}
   </div>
   {
     selectedProjects.length === 0 && (
@@ -42,7 +42,7 @@ const { selectedProjects, otherProjects } = Astro.props;
       <h2 id="others-title">Others</h2>
       {otherProjects.length > 0 && <RailControls />}
     </header>
-    <ProjectRail projects={otherProjects} />
+    <ProjectRail otherProjects={otherProjects} />
     {
       otherProjects.length === 0 && (
         <p class="empty-state">More explorations are on their way.</p>

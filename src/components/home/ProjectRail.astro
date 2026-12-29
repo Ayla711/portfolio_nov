@@ -1,12 +1,12 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import ProjectSummary from "../project/ProjectSummary.astro";
+import ProjectCard from "./ProjectCard.astro";
 
 interface Props {
-  projects: CollectionEntry<"projects">[];
+  otherProjects: CollectionEntry<"projects">[];
 }
 
-const { projects } = Astro.props;
+const { otherProjects } = Astro.props;
 ---
 
 <div
@@ -17,8 +17,8 @@ const { projects } = Astro.props;
   tabindex="0"
 >
   {
-    projects.map((project, index) => (
-      <ProjectSummary project={project} filmFrame={index + 1} />
+    otherProjects.map((project, index) => (
+      <ProjectCard project={project} filmFrame={index + 1} />
     ))
   }
 </div>

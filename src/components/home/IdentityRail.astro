@@ -1,0 +1,225 @@
+---
+import { Image } from "astro:assets";
+import signature from "../../assets/projects/profile/ayla-signature.png";
+import ProfileLinks from "./ProfileLinks.astro";
+import ProfileToggle from "./ProfileToggle.astro";
+import { profileData } from "../../data/profile";
+import { withBase } from "../../utils/url";
+const { about } = profileData;
+const initials = profileData.name
+  .split(" ")
+  .map((name) => name[0])
+  .join("");
+---
+
+<aside id="profile" class="identity-rail" aria-label="Portfolio introduction">
+  <div class:list={["portrait", { "portrait--monogram": !about.portrait }]}>
+    {
+      about.portrait ? (
+        <Image
+          src={about.portrait}
+          alt={about.portraitAlt}
+          widths={[160, 180, 240, 360]}
+          sizes="(max-width: 960px) 20vw, 180px"
+          loading="eager"
+          style={{ objectPosition: about.portraitPosition }}
+        />
+      ) : (
+        <span class="monogram" aria-hidden="true">
+          {initials}
+        </span>
+      )
+    }
+  </div>
+
+  <div class="brand-row">
+    <h1>
+      <a
+        class="wordmark"
+        data-short-name={about.preferredName}
+        href={withBase()}
+        aria-label={`${profileData.name}, home`}
+      >
+        <span>{profileData.name}</span>
+      </a>
+    </h1>
+  </div>
+
+  <p class="education">
+    <span>{about.field}</span>
+    <a href={about.program.url} target="_blank" rel="noopener"
+      >{about.program.label}</a
+    >
+  </p>
+
+  <Image
+    class="personal-signature"
+    src={signature}
+    alt=""
+    format="png"
+    loading="eager"
+  />
+
+  <ProfileLinks />
+  <ProfileToggle />
+</aside>
+
+<style>
+  .identity-rail {
+    position: sticky;
+    container-type: inline-size;
+    top: calc(var(--header-height) + 1rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-self: start;
+    justify-items: center;
+    min-width: 0;
+    /* ProfileLinks and ProfileToggle read these two as well, and query this
+       element as their container. */
+    --portrait-size: 9.75rem;
+    --profile-space: clamp(0.875rem, 1.6vw, 1.5rem);
+  }
+
+  /* On wide screens ProfileToggle sits in this same cell, beside the portrait. */
+  @media (width > 60rem) {
+    .portrait {
+      grid-area: 1 / 1;
+    }
+  }
+
+  .portrait {
+    width: 100%;
+    max-width: var(--portrait-size);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--color-background-deep);
+  }
+
+  .portrait :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .portrait--monogram {
+    display: grid;
+    place-items: center;
+    color: var(--color-accent);
+  }
+
+  .monogram {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    letter-spacing: -0.06em;
+  }
+
+  .brand-row {
+    display: flex;
+    width: 100%;
+    margin-top: var(--profile-space);
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  h1 {
+    min-width: 0;
+    text-align: center;
+    text-wrap: balance;
+    font-family: var(--font-sans);
+    font-size: 1.3125rem;
+    font-weight: 590;
+    line-height: 1.24;
+    letter-spacing: -0.035em;
+  }
+
+  .wordmark {
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+
+  .wordmark:hover {
+    color: var(--color-accent);
+  }
+
+  .education {
+    margin-top: 0.375rem;
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    text-align: center;
+    line-height: 1.55;
+  }
+
+  .education span {
+    display: block;
+  }
+
+  .education a {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .education a:hover {
+    text-decoration: underline;
+  }
+
+  .personal-signature {
+    display: block;
+    margin-top: var(--profile-space);
+    width: min(50%, 3rem);
+    filter: grayscale(1) sepia(0.6) hue-rotate(185deg) saturate(2)
+      brightness(0.85);
+    height: auto;
+    justify-self: center;
+  }
+
+  @container (max-width: 13rem) {
+    .portrait {
+      max-width: 80%;
+    }
+
+    h1 {
+      font-size: clamp(0.875rem, 12cqi, 1.3125rem);
+    }
+
+    .education {
+      font-size: 0.8125rem;
+      text-wrap: balance;
+    }
+  }
+
+  @container (max-width: 7rem) {
+    .education span {
+      display: none;
+    }
+
+    .education {
+      font-size: 0.75rem;
+    }
+  }
+
+  @container (max-width: 4rem) {
+    .portrait {
+      max-width: 100%;
+    }
+
+    .education,
+    .wordmark span,
+    .personal-signature {
+      display: none;
+    }
+
+    .wordmark::before {
+      content: attr(data-short-name);
+    }
+  }
+
+  @media (max-height: 38rem) {
+    .identity-rail {
+      position: static;
+    }
+  }
+</style>

@@ -1,8 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
-import { profileData } from "../../data/profile";
-import { withBase } from "../../utils/url";
+import HeroFooter from "./HeroFooter.astro";
 
 interface Props {
   project: CollectionEntry<"projects">;
@@ -14,7 +13,6 @@ const isCoursework = data.caseStudyType === "coursework";
 const isPdf = data.caseStudyType === "pdf";
 const isResearch =
   data.caseStudyType === "research" || data.caseStudyType === "coursework";
-const isOther = data.homeSection === "others";
 const heroVideoUrl = data.heroVideo
   ? `https://www.youtube-nocookie.com/embed/${data.heroVideo.id}?rel=0`
   : undefined;
@@ -57,13 +55,6 @@ const chapters = isCoursework
         { href: "#reflection", label: "Outcome" },
       ];
 ---
-
-<nav class="project-bar" aria-label="Project navigation">
-  <a href={withBase(isOther ? "#others" : "#projects")}>
-    ← {isOther ? "Others" : "Selected projects"}
-  </a>
-  <a class="project-brand" href={withBase()}>{profileData.name}</a>
-</nav>
 
 <header
   data-grain="wash"
@@ -131,57 +122,12 @@ const chapters = isCoursework
   {
     /* PDF pages navigate with the sticky chapter rail instead */
     !isPdf && (
-      <div class="hero-footer">
-        <ul class="capabilities" aria-label="Project capabilities">
-          {data.capabilities.map((capability) => (
-            <li>{capability}</li>
-          ))}
-        </ul>
-
-        <nav class="chapter-nav" aria-label="Case study chapters">
-          {chapters.map((chapter) => (
-            <a href={chapter.href}>{chapter.label}</a>
-          ))}
-        </nav>
-      </div>
+      <HeroFooter capabilities={data.capabilities} chapters={chapters} />
     )
   }
 </header>
 
 <style>
-  .project-bar {
-    position: relative;
-    z-index: var(--z-sticky);
-    top: 0;
-    display: flex;
-    min-height: 4.2rem;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-6);
-    padding: var(--space-4) var(--page-gutter);
-    border-bottom: var(--line);
-    background: color-mix(in srgb, var(--color-background) 86%, transparent);
-    backdrop-filter: blur(18px);
-  }
-
-  .project-bar a {
-    color: var(--color-text-strong);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    text-decoration: none;
-    transition: color var(--duration-fast) ease;
-  }
-
-  .project-bar a:hover {
-    color: var(--color-accent);
-  }
-
-  .project-brand {
-    font-family: var(--font-display);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
   .project-hero {
     display: grid;
     gap: var(--space-10);
@@ -278,39 +224,6 @@ const chapters = isCoursework
     line-height: 1.4;
   }
 
-  .hero-footer {
-    display: flex;
-    align-items: start;
-    justify-content: space-between;
-    gap: var(--space-8);
-  }
-
-  .capabilities,
-  .chapter-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .capabilities li,
-  .chapter-nav a {
-    padding: 0.42rem 0.66rem;
-    border: var(--line);
-    border-radius: var(--radius-pill);
-    color: var(--color-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    line-height: 1.2;
-    text-decoration: none;
-  }
-
-  .chapter-nav {
-    justify-content: flex-end;
-  }
-
   /* No cover or video: pull the facts and chapter nav up under the title */
   .project-hero--no-media {
     gap: var(--space-5, 1.25rem);
@@ -330,37 +243,14 @@ const chapters = isCoursework
     margin-top: var(--space-2);
   }
 
-  .chapter-nav a {
-    transition:
-      border-color var(--duration-fast) ease,
-      color var(--duration-fast) ease;
-  }
-
-  .chapter-nav a:hover {
-    border-color: var(--color-line-strong);
-    color: var(--color-text-strong);
-  }
-
   @media (max-width: 64rem) {
     .hero-heading {
       grid-template-columns: 1fr;
       gap: var(--space-8);
     }
-
-    .hero-footer {
-      display: grid;
-    }
-
-    .chapter-nav {
-      justify-content: flex-start;
-    }
   }
 
   @media (max-width: 48rem) {
-    .project-bar {
-      min-height: 3.8rem;
-    }
-
     .project-hero {
       padding-top: var(--space-20);
     }

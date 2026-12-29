@@ -1,0 +1,74 @@
+---
+interface Props {
+  capabilities: string[];
+  chapters: { href: string; label: string }[];
+}
+
+const { capabilities, chapters } = Astro.props;
+---
+
+<div class="hero-footer">
+  <ul class="capabilities" aria-label="Project capabilities">
+    {capabilities.map((capability) => <li>{capability}</li>)}
+  </ul>
+
+  <nav class="chapter-nav" aria-label="Case study chapters">
+    {chapters.map((chapter) => <a href={chapter.href}>{chapter.label}</a>)}
+  </nav>
+</div>
+
+<style>
+  .hero-footer {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: var(--space-8);
+  }
+
+  .capabilities,
+  .chapter-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .capabilities li,
+  .chapter-nav a {
+    padding: 0.42rem 0.66rem;
+    border: var(--line);
+    border-radius: var(--radius-pill);
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.2;
+    text-decoration: none;
+  }
+
+  .chapter-nav {
+    justify-content: flex-end;
+  }
+
+  .chapter-nav a {
+    transition:
+      border-color var(--duration-fast) ease,
+      color var(--duration-fast) ease;
+  }
+
+  .chapter-nav a:hover {
+    border-color: var(--color-line-strong);
+    color: var(--color-text-strong);
+  }
+
+  @media (max-width: 64rem) {
+    .hero-footer {
+      display: grid;
+    }
+
+    .chapter-nav {
+      justify-content: flex-start;
+    }
+  }
+</style>

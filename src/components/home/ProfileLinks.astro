@@ -1,0 +1,171 @@
+---
+// Sits inside IdentityRail: the container queries below measure the rail,
+// and the top margin uses the rail's --profile-space.
+import { siteData } from "../../data/site";
+---
+
+<nav class="profile-links" aria-label="Resume and contact">
+  {
+    siteData.resumeUrl && (
+      <a
+        title={siteData.resumeLabel}
+        href={siteData.resumeUrl}
+        target="_blank"
+        rel="noreferrer"
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M6 2h7v4.25A2.75 2.75 0 0 0 15.75 9H20v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm8.5.5L19.5 7.5h-3.75a1.25 1.25 0 0 1-1.25-1.25Z" />
+          <path
+            d="M8 11.75h8M8 15h8M8 18.25h4.75"
+            fill="none"
+            stroke="var(--color-surface)"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+        </svg>
+        <span>{siteData.resumeLabel}</span>{" "}
+      </a>
+    )
+  }
+  <a
+    title="LinkedIn"
+    href={siteData.linkedInUrl}
+    target="_blank"
+    rel="noreferrer"
+  >
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect x="2" y="2" width="20" height="20" rx="3"></rect>
+      <circle cx="7" cy="7" r="1.5" fill="var(--color-surface)"></circle>
+      <path
+        d="M5.5 10h3v9h-3v-9Zm5 0h2.8v1.2c.6-.9 1.5-1.5 2.8-1.5 2.5 0 3.4 1.6 3.4 4V19h-3v-4.7c0-1.3-.4-2-1.5-2s-1.5.8-1.5 2V19h-3v-9Z"
+        fill="var(--color-surface)"></path>
+    </svg>
+    <span>LinkedIn</span>
+  </a>
+  <a title="GitHub" href={siteData.githubUrl} target="_blank" rel="noreferrer">
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M12 1C5.923 1 1 5.923 1 12c0 4.867 3.149 8.979 7.521 10.436.55.096.756-.233.756-.522 0-.262-.013-1.128-.013-2.049-2.764.509-3.479-.674-3.699-1.292-.124-.317-.66-1.293-1.127-1.554-.385-.207-.936-.715-.014-.729.866-.014 1.485.797 1.691 1.128.99 1.663 2.571 1.196 3.204.907.096-.715.385-1.196.701-1.471-2.448-.275-5.005-1.224-5.005-5.432 0-1.196.426-2.186 1.128-2.956-.111-.275-.496-1.402.11-2.915 0 0 .921-.288 3.024 1.128a10.193 10.193 0 0 1 2.75-.371c.936 0 1.871.123 2.75.371 2.104-1.43 3.025-1.128 3.025-1.128.605 1.513.221 2.64.111 2.915.701.77 1.127 1.747 1.127 2.956 0 4.222-2.571 5.157-5.019 5.432.399.344.743 1.004.743 2.035 0 1.471-.014 2.654-.014 3.025 0 .289.206.632.756.522C19.851 20.979 23 16.854 23 12c0-6.077-4.922-11-11-11Z"
+      ></path>
+    </svg>
+    <span>GitHub</span>
+  </a>
+  <a title="Email" href={`mailto:${siteData.email}`}>
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect x="1.5" y="4" width="21" height="16" rx="3"></rect>
+      <path
+        d="m1.5 6 9.05 6.8a2.4 2.4 0 0 0 2.9 0L22.5 6"
+        fill="none"
+        stroke="var(--color-surface)"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+    </svg>
+    <span>Email</span>
+  </a>
+</nav>
+
+<style>
+  .profile-links {
+    display: grid;
+    width: max-content;
+    max-width: 100%;
+    justify-self: center;
+    justify-items: start;
+    margin-top: calc(var(--profile-space) - 0.5rem);
+  }
+
+  .profile-links a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-text);
+    font-size: 0.9375rem;
+    font-weight: 475;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: color var(--duration-fast) ease;
+  }
+
+  .profile-links a:is(:hover, :focus-visible) {
+    color: var(--color-accent);
+  }
+
+  .profile-links a:is(:hover, :focus-visible) span {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    text-decoration-thickness: 1px;
+  }
+
+  .profile-links a > svg:first-child {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex-shrink: 0;
+    color: var(--color-accent);
+  }
+
+  @container (max-width: 13rem) {
+    .profile-links a {
+      gap: 0.4rem;
+      font-size: 0.875rem;
+    }
+  }
+
+  @container (max-width: 7rem) {
+    .profile-links {
+      justify-items: center;
+      gap: 0.5rem;
+    }
+
+    .profile-links a {
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.25rem;
+      min-width: 44px;
+      font-size: 0.8125rem;
+    }
+  }
+
+  @container (max-width: 4rem) {
+    .profile-links {
+      gap: 0.25rem;
+    }
+
+    .profile-links a span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+</style>
