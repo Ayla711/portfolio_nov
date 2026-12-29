@@ -14,6 +14,11 @@
     "check": "ASTRO_TELEMETRY_DISABLED=1 astro check",
     "validate:content": "node --import tsx scripts/validate-content.ts",
     "test": "node --test --import tsx tests/*.test.ts",
+    "visual:install": "playwright install --only-shell chromium",
+    "visual:baseline": "npm run build && playwright test --project=regular --update-snapshots=all",
+    "visual": "npm run build && playwright test --project=regular",
+    "visual:baseline:dense": "npm run build && playwright test --project=dense --update-snapshots=all",
+    "visual:dense": "npm run build && playwright test --project=dense",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "ci": "npm run check && npm run validate:content && npm run format:check && npm run build && npm test"
@@ -25,6 +30,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
+    "@playwright/test": "^1.66.1",
     "gray-matter": "^4.0.3",
     "prettier": "^3.9.6",
     "prettier-plugin-astro": "^0.14.1",
