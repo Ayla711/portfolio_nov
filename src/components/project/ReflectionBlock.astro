@@ -18,10 +18,10 @@ const { label = "Reflection", title } = Astro.props;
 <style>
   .reflection-block {
     display: grid;
-    grid-template-columns: minmax(8rem, 0.55fr) minmax(0, 1.45fr);
+    grid-template-columns: 1fr;
     gap: var(--space-8);
     margin: var(--space-10) 0;
-    padding: var(--space-8);
+    padding: var(--space-6);
     border-top: 3px solid var(--color-accent);
     background: var(--color-surface-soft);
   }
@@ -36,10 +36,10 @@ const { label = "Reflection", title } = Astro.props;
     margin-bottom: 0;
   }
 
-  @media (max-width: 42rem) {
+  @media (min-width: 42rem) {
     .reflection-block {
-      grid-template-columns: 1fr;
-      padding: var(--space-6);
+      grid-template-columns: minmax(8rem, 0.55fr) minmax(0, 1.45fr);
+      padding: var(--space-8);
     }
   }
 </style>
