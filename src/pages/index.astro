@@ -2,10 +2,8 @@
 import { getCollection } from "astro:content";
 import AboutPanel from "../components/layout/AboutPanel.astro";
 import IdentityRail from "../components/layout/IdentityRail.astro";
-import ProjectRail from "../components/layout/ProjectRail.astro";
-import RailControls from "../components/layout/RailControls.astro";
+import ProjectSections from "../components/layout/ProjectSections.astro";
 import SiteFooter from "../components/layout/SiteFooter.astro";
-import ProjectSummary from "../components/project/ProjectSummary.astro";
 import { siteData } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
@@ -28,50 +26,10 @@ const otherProjects = featuredProjects.filter(
     <IdentityRail />
     <div class="content-stream">
       <AboutPanel />
-
-      <section
-        id="projects"
-        class="projects-section"
-        aria-labelledby="projects-title"
-      >
-        <span id="work" class="anchor-alias" aria-hidden="true"></span>
-        <header class="section-heading">
-          <h2 id="projects-title">Selected Projects</h2>
-        </header>
-        <div class="project-grid">
-          {
-            selectedProjects.map((project) => (
-              <ProjectSummary project={project} />
-            ))
-          }
-        </div>
-        {
-          selectedProjects.length === 0 && (
-            <p class="empty-state">New work is on its way.</p>
-          )
-        }
-      </section>
-
-      <div class="secondary-content">
-        <section
-          id="others"
-          class="background-section"
-          aria-labelledby="others-title"
-          data-content-status={otherProjects.length ? "ready" : "pending"}
-        >
-          <header class="section-heading">
-            <h2 id="others-title">Others</h2>
-            {otherProjects.length > 0 && <RailControls />}
-          </header>
-          <ProjectRail projects={otherProjects} />
-          {
-            otherProjects.length === 0 && (
-              <p class="empty-state">More explorations are on their way.</p>
-            )
-          }
-        </section>
-      </div>
-
+      <ProjectSections
+        selectedProjects={selectedProjects}
+        otherProjects={otherProjects}
+      />
       <SiteFooter />
     </div>
   </main>
@@ -116,58 +74,6 @@ const otherProjects = featuredProjects.filter(
     min-width: 0;
   }
 
-  .projects-section {
-    padding-block: clamp(1.5rem, 3.6cqi, 2.25rem)
-      calc(1.5 * var(--section-padding));
-  }
-
-  .secondary-content {
-    min-width: 0;
-    border-top: var(--line);
-    padding-block: var(--section-padding) 2rem;
-    --color-line-strong: #81889a;
-  }
-
-  .projects-section,
-  .background-section {
-    position: relative;
-    min-width: 0;
-  }
-
-  .background-section {
-    scroll-margin-top: var(--section-padding);
-  }
-
-  .section-heading {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    margin-bottom: clamp(1rem, 2.3cqi, 1.5rem);
-  }
-
-  h2 {
-    font-size: clamp(1.5rem, 3.7cqi, 2rem);
-    font-weight: 570;
-    line-height: 1.18;
-    letter-spacing: -0.04em;
-  }
-
-  .project-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(3rem, 5.5cqi, 4rem) clamp(1.5rem, 3.8cqi, 2.75rem);
-  }
-
-  .background-section .section-heading {
-    align-items: center;
-  }
-
-  .empty-state {
-    font-size: 0.95rem;
-  }
-
   @media (max-width: 60rem) {
     .site-shell {
       --column-gap: clamp(1.25rem, 3vw, 2rem);
@@ -189,23 +95,6 @@ const otherProjects = featuredProjects.filter(
       --column-gap: clamp(0.875rem, 4vw, 1.5rem);
       --intro-offset: 1.25rem;
       --section-padding: 1.75rem;
-    }
-  }
-
-  @container (max-width: 14rem) {
-    .section-heading {
-      column-gap: 0.25rem;
-    }
-
-    h2 {
-      font-size: 1.3rem;
-    }
-  }
-
-  @container (max-width: 32rem) {
-    .project-grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 2.75rem;
     }
   }
 </style>
