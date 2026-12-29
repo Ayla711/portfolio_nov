@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import ArrowUpRight from "../components/layout/ArrowUpRight.astro";
 import AboutPanel from "../components/layout/AboutPanel.astro";
 import IdentityRail from "../components/layout/IdentityRail.astro";
+import LocalClock from "../components/layout/LocalClock.astro";
 import ProjectSummary from "../components/project/ProjectSummary.astro";
 import { siteData } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -173,51 +174,7 @@ const otherProjects = featuredProjects.filter(
           </div>
           <span class="copy-status" role="status"></span>
         </div>
-        <div class="local-info">
-          <svg
-            data-clock-face
-            data-pending="true"
-            class="clock-face"
-            aria-hidden="true"
-            viewBox="0 0 60 60"
-            fill="none"
-          >
-            <circle cx="30" cy="30" r="29" fill="currentColor"></circle>
-            {
-              Array.from({ length: 12 }, (_, i) => (
-                <path
-                  d={i % 3 === 0 ? "M30 4V8" : "M30 4V6"}
-                  transform={`rotate(${i * 30} 30 30)`}
-                  stroke="#fff"
-                  stroke-opacity={i % 3 === 0 ? 1 : 0.6}
-                  stroke-width="1.5"
-                />
-              ))
-            }
-            <g stroke="#fff" stroke-linecap="round">
-              <path data-hour-hand d="M30 30V18" stroke-width="3"></path>
-              <path data-minute-hand d="M30 30V11" stroke-width="2"></path>
-            </g>
-            <path
-              data-second-hand
-              d="M30 36V7"
-              stroke="#efbf89"
-              stroke-width="1.5"></path>
-            <circle cx="30" cy="30" r="2.4" fill="#efbf89"></circle>
-          </svg>
-          <div>
-            <div class="site-footer-clock">
-              <span>Ann Arbor, MI</span>
-              <time data-local-clock data-time-zone={siteData.footerTimeZone}
-              ></time>
-            </div>
-            <span
-              class="site-footer-status"
-              data-footer-status={JSON.stringify(siteData.footerStatuses)}
-              >{siteData.footerStatuses[0].text}</span
-            >
-          </div>
-        </div>
+        <LocalClock />
       </footer>
     </div>
   </main>
@@ -248,59 +205,6 @@ const otherProjects = featuredProjects.filter(
         feedback.textContent = "";
       }, 3500);
     });
-  }
-
-  // Footer: live Ann Arbor time, plus a status line that follows that clock
-  // (the statuses and time zone come from src/data/site.ts).
-  const clock = document.querySelector<HTMLTimeElement>("[data-local-clock]");
-  const status = document.querySelector<HTMLElement>("[data-footer-status]");
-  if (clock) {
-    const face = document.querySelector<SVGElement>("[data-clock-face]");
-    const hourHand = face?.querySelector("[data-hour-hand]");
-    const minuteHand = face?.querySelector("[data-minute-hand]");
-    const secondHand = face?.querySelector("[data-second-hand]");
-    const timeZone = clock.dataset.timeZone;
-    const timeFormat = new Intl.DateTimeFormat("en-US", {
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: true,
-      timeZone,
-    });
-    const local24 = new Intl.DateTimeFormat("en-US", {
-      hour: "numeric",
-      minute: "2-digit",
-      hourCycle: "h23",
-      timeZone,
-    });
-    const statuses: { from: number; text: string }[] = status
-      ? JSON.parse(status.dataset.footerStatus ?? "[]")
-      : [];
-    const tick = () => {
-      const now = new Date();
-      clock.dateTime = now.toISOString();
-      const localTime = timeFormat.format(now);
-      secondHand?.setAttribute(
-        "transform",
-        `rotate(${now.getUTCSeconds() * 6} 30 30)`,
-      );
-      if (clock.textContent === localTime) return;
-      clock.textContent = localTime;
-      const [hour, minute] = local24.format(now).split(":").map(Number);
-      hourHand?.setAttribute(
-        "transform",
-        `rotate(${hour * 30 + minute / 2} 30 30)`,
-      );
-      minuteHand?.setAttribute("transform", `rotate(${minute * 6} 30 30)`);
-      face?.removeAttribute("data-pending");
-      if (status && statuses.length) {
-        const current = [...statuses]
-          .reverse()
-          .find((entry) => hour >= entry.from);
-        status.textContent = (current ?? statuses[statuses.length - 1]).text;
-      }
-    };
-    tick();
-    window.setInterval(tick, 1000);
   }
 
   // Each stop is a card's start, clamped to the last visible group.
@@ -731,61 +635,12 @@ const otherProjects = featuredProjects.filter(
     transform: translate(0.08em, -0.08em);
   }
 
-  .local-info {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    max-width: 24rem;
-    font-size: 0.875rem;
-  }
-
-  .clock-face {
-    width: 3.4rem;
-    flex: none;
-    color: #27262c;
-  }
-
-  .clock-face[data-pending] {
-    display: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    [data-second-hand] {
-      display: none;
-    }
-  }
-
-  .site-footer-clock {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    column-gap: 0.8rem;
-    margin-bottom: 0.25rem;
-    color: var(--color-text-strong);
-    font-weight: 550;
-  }
-
-  .site-footer-clock time {
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-
   @container (max-width: 38rem) {
     .site-footer {
       flex-direction: column;
       align-items: flex-start;
       padding-block: 2rem;
       gap: 1.75rem;
-    }
-
-    .local-info {
-      align-items: flex-start;
-      gap: 0.75rem;
-      font-size: 0.8125rem;
-    }
-
-    .clock-face {
-      width: 2.5rem;
     }
   }
 
