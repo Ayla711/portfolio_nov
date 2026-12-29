@@ -38,7 +38,7 @@ const otherProjects = featuredProjects.filter(
 <style>
   :global(html.home) {
     --home-max: 87rem;
-    --identity-width: clamp(9rem, 20vw, 14rem);
+    --identity-width: clamp(5rem, 22vw, 8.5rem);
     --color-background: var(--color-surface);
     scroll-padding-top: var(--header-height);
     background: var(--color-background);
@@ -48,15 +48,23 @@ const otherProjects = featuredProjects.filter(
     --identity-width: 3rem;
   }
 
+  /* Phones get a tighter gutter than the site-wide --page-gutter. It is set
+     on <body> so that `inherit` can hand the site-wide value back from
+     42rem. */
+  :global(html.home body) {
+    --page-gutter: clamp(0.75rem, 3.6vw, 1.25rem);
+  }
+
   .site-shell {
     display: grid;
     grid-template-columns: var(--identity-width) minmax(0, 1fr);
     align-items: start;
-    --column-gap: clamp(2.5rem, 6.5vw, 6rem);
-    --section-padding: clamp(2rem, 3.3vw, 3rem);
-    --intro-offset: clamp(2.25rem, 3.5vw, 3.5rem);
-    /* Extend tinted sections halfway into the column gap and out to the viewport edge. */
-    --band-left: calc(var(--column-gap) / -2);
+    --column-gap: clamp(0.875rem, 4vw, 1.5rem);
+    --section-padding: 1.75rem;
+    --intro-offset: 1.25rem;
+    /* Extend tinted sections one page gutter to the left and out to the
+       viewport edge on the right. */
+    --band-left: calc(-1 * var(--page-gutter));
     --band-right: calc(
       -1 * var(--page-gutter) - max(0px, (100vw - var(--home-max)) / 2)
     );
@@ -74,27 +82,29 @@ const otherProjects = featuredProjects.filter(
     min-width: 0;
   }
 
-  @media (max-width: 60rem) {
+  @media (min-width: 42rem) {
+    /* :not() so that the collapsed width above still wins. */
+    :global(html.home:not(.compact-profile)) {
+      --identity-width: clamp(9rem, 20vw, 14rem);
+    }
+
+    :global(html.home body) {
+      --page-gutter: inherit;
+    }
+
     .site-shell {
       --column-gap: clamp(1.25rem, 3vw, 2rem);
+      --section-padding: clamp(2rem, 3.3vw, 3rem);
       --intro-offset: 1.5rem;
-      --band-left: calc(-1 * var(--page-gutter));
     }
   }
 
-  @media (max-width: 42rem) {
-    :global(html.home:not(.compact-profile)) {
-      --identity-width: clamp(5rem, 22vw, 8.5rem);
-    }
-
-    :global(html.home) {
-      --page-gutter: clamp(0.75rem, 3.6vw, 1.25rem);
-    }
-
+  @media (min-width: 60rem) {
     .site-shell {
-      --column-gap: clamp(0.875rem, 4vw, 1.5rem);
-      --intro-offset: 1.25rem;
-      --section-padding: 1.75rem;
+      --column-gap: clamp(2.5rem, 6.5vw, 6rem);
+      --intro-offset: clamp(2.25rem, 3.5vw, 3.5rem);
+      /* The gap is wide enough here for the tint to stop halfway into it. */
+      --band-left: calc(var(--column-gap) / -2);
     }
   }
 </style>

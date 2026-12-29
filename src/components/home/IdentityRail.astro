@@ -80,13 +80,6 @@ const initials = profileData.name
     --profile-space: clamp(0.875rem, 1.6vw, 1.5rem);
   }
 
-  /* On wide screens ProfileToggle sits in this same cell, beside the portrait. */
-  @media (width > 60rem) {
-    .portrait {
-      grid-area: 1 / 1;
-    }
-  }
-
   .portrait {
     width: 100%;
     max-width: var(--portrait-size);
@@ -217,6 +210,15 @@ const initials = profileData.name
     }
   }
 
+  /* On wide screens ProfileToggle sits in this same cell, beside the portrait. */
+  @media (min-width: 60rem) {
+    .portrait {
+      grid-area: 1 / 1;
+    }
+  }
+
+  /* A height query, not a width breakpoint: a window this short cannot show
+     the whole rail, so it scrolls with the page instead of sticking. */
   @media (max-height: 38rem) {
     .identity-rail {
       position: static;

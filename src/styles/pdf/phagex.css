@@ -59,8 +59,9 @@
   display: block;
 }
 
+/* Two across on phones, where the shared grid would give one */
 .pdf-case--phagex .phagex-people {
-  --cols: 5;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
 }
 
@@ -114,9 +115,9 @@
 }
 
 /* Focus-group findings as a band under the interview row: intro line, then
-   the two figures side by side */
+   the two figures, side by side from 36rem */
 .pdf-case--phagex .phagex-stats--band {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem var(--pdf-gap);
   margin-top: -0.25rem;
   padding: 1rem 1.25rem;
@@ -183,7 +184,7 @@
 
 .pdf-case--phagex .phagex-takeaways {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--pdf-space);
   padding: 0;
   list-style: none;
@@ -401,11 +402,13 @@
   background: var(--pdf-panel);
 }
 
-/* Avatar text and its 2x2 image sit closer together than the Status/Logo group */
+/* Avatar text above its 2x2 image; from 56rem side by side, closer together
+   than the Status/Logo group */
 .pdf-case--phagex .phagex-guide-avatar {
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
-  gap: clamp(1.25rem, 2.8vw, 2rem);
+  gap: var(--pdf-space);
 }
 
 /* the 2x2 image has ~0.45rem of transparent space on its left */
@@ -477,7 +480,28 @@
   list-style: none;
 }
 
-@media (max-width: 56rem) {
+/* Testing photos: the first on a row of its own, the rest two to a row */
+.pdf-case--phagex .phagex-testing-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.pdf-case--phagex .phagex-testing-strip > li:first-child {
+  grid-column: 1 / -1;
+  max-width: 22rem;
+}
+
+@media (min-width: 36rem) {
+  .pdf-case--phagex .phagex-stats--band,
+  .pdf-case--phagex .phagex-takeaways {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Only between the two breakpoints: the persona chapter is full width there,
+   and wide enough for its cards to share one row. */
+@media (36rem <= width < 56rem) {
   .pdf-case--phagex .phagex-personas {
     flex-direction: row;
   }
@@ -485,49 +509,25 @@
   .pdf-case--phagex .phagex-personas li {
     flex: 1 1 0;
   }
+}
 
-  .pdf-case--phagex .phagex-guide-avatar {
-    flex-direction: column;
-    gap: var(--pdf-space);
+@media (min-width: 56rem) {
+  .pdf-case--phagex .phagex-people {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
+  .pdf-case--phagex .phagex-guide-avatar {
+    flex-direction: row;
+    gap: clamp(1.25rem, 2.8vw, 2rem);
+  }
+
+  /* Back to the row that the shared .pdf-strip rule lays out. */
   .pdf-case--phagex .phagex-testing-strip {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
+    display: flex;
+    align-items: flex-end;
   }
 
   .pdf-case--phagex .phagex-testing-strip > li:first-child {
-    grid-column: 1 / -1;
-    max-width: 22rem;
-  }
-
-  .pdf-case--phagex .phagex-people {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .pdf-case--phagex .phagex-shots--external {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 36rem) {
-  .pdf-case--phagex .phagex-people,
-  .pdf-case--phagex .phagex-shots--external {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .pdf-case--phagex .phagex-shots--external,
-  .pdf-case--phagex .phagex-stats--band,
-  .pdf-case--phagex .phagex-takeaways {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .pdf-case--phagex .phagex-personas {
-    flex-direction: column;
-  }
-
-  .pdf-case--phagex .phagex-personas li {
-    flex: none;
+    max-width: none;
   }
 }

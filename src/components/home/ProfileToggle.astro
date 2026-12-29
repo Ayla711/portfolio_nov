@@ -45,11 +45,14 @@
 </script>
 
 <style>
+  /* Below 60rem the toggle is the last item in the rail, under a hairline. */
   .profile-toggle {
     width: 44px;
     height: 44px;
+    margin-top: var(--profile-space);
     padding: 0;
     border: 0;
+    border-top: var(--line);
     color: var(--color-accent);
     background: transparent;
     cursor: pointer;
@@ -87,18 +90,13 @@
   }
 
   /* The wide column gap leaves room for a control beside the portrait. */
-  @media (width > 60rem) {
+  @media (min-width: 60rem) {
     .profile-toggle {
       grid-area: 1 / 1;
       align-self: center;
+      margin-top: 0;
+      border-top: 0;
       translate: calc(min(50cqi, var(--portrait-size) / 2) + 30px) 0;
-    }
-  }
-
-  @media (max-width: 60rem) {
-    .profile-toggle {
-      margin-top: var(--profile-space);
-      border-top: var(--line);
     }
   }
 </style>

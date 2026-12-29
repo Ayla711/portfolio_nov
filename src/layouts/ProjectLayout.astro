@@ -28,8 +28,6 @@ const { title, description, canonicalPath, compact = false } = Astro.props;
   .project-layout {
     width: min(100%, var(--content-max));
     margin-inline: auto;
-    border-right: var(--line);
-    border-left: var(--line);
     background: rgba(251, 252, 251, 0.38);
   }
 
@@ -45,8 +43,8 @@ const { title, description, canonicalPath, compact = false } = Astro.props;
   .project-layout--compact :global(.hero-heading) {
     width: min(100%, 64rem);
     justify-self: center;
-    gap: 1rem 1.5rem;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 1rem;
+    grid-template-columns: 1fr;
     align-items: center;
   }
 
@@ -68,9 +66,10 @@ const { title, description, canonicalPath, compact = false } = Astro.props;
      summary column. */
   .project-layout--compact :global(.project-hero--research h1) {
     max-width: none;
-    font-size: clamp(2.25rem, 3.6vw, 3.25rem);
+    font-size: clamp(2rem, 9vw, 2.75rem);
     line-height: 1.05;
     text-wrap: balance;
+    overflow-wrap: anywhere;
   }
 
   .project-layout--compact :global(.hero-summary) {
@@ -156,25 +155,24 @@ const { title, description, canonicalPath, compact = false } = Astro.props;
     font-size: clamp(1.4rem, 2vw, 1.8rem);
   }
 
-  @media (max-width: 48rem) {
-    .project-layout--compact :global(.hero-heading) {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-  }
-
-  @media (max-width: 38rem) {
+  @media (min-width: 38rem) {
     .project-layout--compact :global(.project-hero--research h1) {
-      max-width: none;
-      font-size: clamp(2rem, 9vw, 2.75rem);
-      overflow-wrap: anywhere;
+      font-size: clamp(2.25rem, 3.6vw, 3.25rem);
+      overflow-wrap: normal;
     }
   }
 
-  @media (max-width: 60rem) {
+  @media (min-width: 48rem) {
+    .project-layout--compact :global(.hero-heading) {
+      gap: 1rem 1.5rem;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    }
+  }
+
+  @media (min-width: 60rem) {
     .project-layout {
-      border-right: 0;
-      border-left: 0;
+      border-right: var(--line);
+      border-left: var(--line);
     }
   }
 </style>

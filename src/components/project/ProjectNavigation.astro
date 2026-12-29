@@ -68,8 +68,7 @@ const { previousProject, nextProject, homeSection = "projects" } = Astro.props;
   .project-navigation {
     --grain-opacity: 0.78;
     background-color: var(--color-footer);
-    padding: clamp(1.5rem, 3vw, 2.75rem)
-      max(var(--page-gutter), calc((100% - 64rem) / 2)) 1rem;
+    padding: 1rem max(var(--page-gutter), calc((100% - 64rem) / 2)) 0.625rem;
   }
 
   /* The wider paper pattern breaks up the repeating fine grain behind the links. */
@@ -99,19 +98,20 @@ const { previousProject, nextProject, homeSection = "projects" } = Astro.props;
 
   .project-links {
     display: flex;
-    align-items: center;
-    gap: 2rem;
-    padding-bottom: clamp(0.75rem, 1.6vw, 1.5rem);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding-bottom: 0.625rem;
     border-bottom: 1px solid
       color-mix(in srgb, var(--color-accent) 22%, transparent);
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.25rem;
   }
 
   .project-links a {
     min-width: 0;
     gap: 0.42em;
     color: var(--color-text-strong);
-    font: 520 clamp(1.25rem, 2.2vw, 2rem)/1.12 var(--font-display);
+    font: 520 clamp(1.0625rem, 4.9vw, 1.3125rem)/1.12 var(--font-display);
     letter-spacing: -0.035em;
     text-wrap: balance;
     overflow-wrap: anywhere;
@@ -140,7 +140,7 @@ const { previousProject, nextProject, homeSection = "projects" } = Astro.props;
     flex-wrap: wrap;
     column-gap: clamp(0.875rem, 2vw, 1.75rem);
     color: var(--color-accent);
-    font-size: 0.9375rem;
+    font-size: clamp(0.75rem, 3.45vw, 0.875rem);
     font-weight: 500;
   }
 
@@ -153,25 +153,25 @@ const { previousProject, nextProject, homeSection = "projects" } = Astro.props;
     margin-right: auto;
   }
 
-  @media (max-width: 40rem) {
+  @media (min-width: 40rem) {
     .project-navigation {
-      padding-block: 1rem 0.625rem;
+      padding-block: clamp(1.5rem, 3vw, 2.75rem) 1rem;
     }
 
     .project-links {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.25rem;
-      padding-bottom: 0.625rem;
-      margin-bottom: 0.25rem;
+      flex-direction: row;
+      align-items: center;
+      gap: 2rem;
+      padding-bottom: clamp(0.75rem, 1.6vw, 1.5rem);
+      margin-bottom: 0.5rem;
     }
 
     .project-links a {
-      font-size: clamp(1.0625rem, 4.9vw, 1.3125rem);
+      font-size: clamp(1.25rem, 2.2vw, 2rem);
     }
 
     .direct-links {
-      font-size: clamp(0.75rem, 3.45vw, 0.875rem);
+      font-size: 0.9375rem;
     }
   }
 </style>

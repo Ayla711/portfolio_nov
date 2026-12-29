@@ -17,7 +17,8 @@
   --pdf-highlight: #b9542b;
 }
 
-/* Background: one sentence beside one poster figure, vertically centred */
+/* Background: from 56rem one sentence sits beside one poster figure,
+   vertically centred */
 .pdf-case--echobloom .eb-bg-row {
   align-items: center;
 }
@@ -40,11 +41,12 @@
   margin-top: 0.25rem;
 }
 
-/* Prototyping process: numbered steps. Steps 1–2 sit side by side (text
-   above the figure); the others run text beside their figure(s). */
+/* Prototyping process: numbered steps, each with its text above its
+   figure(s). From 56rem steps 1–2 sit side by side and the others run text
+   beside their figure(s). */
 .pdf-case--echobloom .eb-steps {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem var(--pdf-gap);
   margin: 0;
   padding: 0;
@@ -55,11 +57,16 @@
 .pdf-case--echobloom .eb-steps > li {
   display: grid;
   grid-column: 1 / -1;
-  grid-template-columns: 2.25rem 14rem minmax(0, 1fr);
+  grid-template-columns: 2.25rem minmax(0, 1fr);
   column-gap: 1.25rem;
+  row-gap: 0.75rem;
   align-items: center;
   min-width: 0;
   counter-increment: eb-step;
+}
+
+.pdf-case--echobloom .eb-steps > li > :nth-child(2) {
+  grid-column: 1 / -1;
 }
 
 .pdf-case--echobloom .eb-steps > li::before {
@@ -112,8 +119,13 @@
 }
 
 .pdf-case--echobloom .eb-step-strip {
+  flex-wrap: wrap;
   align-items: flex-start;
   gap: 1rem;
+}
+
+.pdf-case--echobloom .eb-step-strip > li {
+  flex-basis: 100%;
 }
 
 /* The two p5 editor links from the poster, as small pills */
@@ -164,7 +176,7 @@
 /* Live demo: the four states on the demo's own background colours */
 .pdf-case--echobloom .eb-states {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   margin: 0;
   padding: 0;
@@ -230,31 +242,33 @@
   background: var(--pdf-blue);
 }
 
-@media (max-width: 56rem) {
-  .pdf-case--echobloom .eb-steps {
-    grid-template-columns: minmax(0, 1fr);
+@media (min-width: 36rem) {
+  .pdf-case--echobloom .eb-step-strip {
+    flex-wrap: nowrap;
   }
 
-  .pdf-case--echobloom .eb-steps > li {
-    grid-template-columns: 2.25rem minmax(0, 1fr);
-    row-gap: 0.75rem;
-  }
-
-  .pdf-case--echobloom .eb-steps > li > :nth-child(2) {
-    grid-column: 1 / -1;
-  }
-
-  .pdf-case--echobloom .eb-states {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Share the row by aspect ratio again, as the shared .pdf-strip rule has
+     it. */
+  .pdf-case--echobloom .eb-step-strip > li {
+    flex-basis: 0%;
   }
 }
 
-@media (max-width: 36rem) {
-  .pdf-case--echobloom .eb-step-strip {
-    flex-wrap: wrap;
+@media (min-width: 56rem) {
+  .pdf-case--echobloom .eb-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .pdf-case--echobloom .eb-step-strip > li {
-    flex-basis: 100%;
+  .pdf-case--echobloom .eb-steps > li {
+    grid-template-columns: 2.25rem 14rem minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  .pdf-case--echobloom .eb-steps > li > :nth-child(2) {
+    grid-column: auto;
+  }
+
+  .pdf-case--echobloom .eb-states {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
