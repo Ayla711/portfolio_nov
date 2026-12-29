@@ -115,7 +115,7 @@
 }
 
 /* Focus-group findings as a band under the interview row: intro line, then
-   the two figures side by side */
+   the two figures, side by side from 36rem */
 .pdf-case--phagex .phagex-stats--band {
   grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem var(--pdf-gap);

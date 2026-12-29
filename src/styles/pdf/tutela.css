@@ -46,7 +46,8 @@
   line-height: 1.45;
 }
 
-/* Background: each card sits beside its own figures, rows aligned to the card */
+/* Background: from 56rem each card sits beside its own figures, rows aligned
+   to the card */
 .pdf-case--tutela .tutela-bg-row {
   align-items: center;
 }
@@ -103,7 +104,9 @@
   margin-top: 0;
 }
 
-/* Treatment approaches (arrow to the right) meet the challenges (arrow to the left) */
+/* Treatment approaches (arrow to the right) meet the challenges (arrow to
+   the left) from 36rem; below that they are two plain boxes, one above the
+   other */
 .pdf-case--tutela #research > .pdf-row > figure:first-child {
   align-self: end;
   max-width: 22rem;
@@ -229,7 +232,8 @@
   line-height: 1.5;
 }
 
-/* Interview: user and expert on either side of the photos, findings below */
+/* Interview: from 56rem the user, the expert and the photos share one row;
+   findings below */
 .pdf-case--tutela .tutela-interviews {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

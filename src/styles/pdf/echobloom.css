@@ -17,7 +17,8 @@
   --pdf-highlight: #b9542b;
 }
 
-/* Background: one sentence beside one poster figure, vertically centred */
+/* Background: from 56rem one sentence sits beside one poster figure,
+   vertically centred */
 .pdf-case--echobloom .eb-bg-row {
   align-items: center;
 }
