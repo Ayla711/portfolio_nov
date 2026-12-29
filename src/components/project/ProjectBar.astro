@@ -23,7 +23,7 @@ const isOther = homeSection === "others";
     z-index: var(--z-sticky);
     top: 0;
     display: flex;
-    min-height: 4.2rem;
+    min-height: 3.8rem;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-6);
@@ -51,9 +51,9 @@ const isOther = homeSection === "others";
     text-transform: uppercase;
   }
 
-  @media (max-width: 48rem) {
+  @media (min-width: 48rem) {
     .project-bar {
-      min-height: 3.8rem;
+      min-height: 4.2rem;
     }
   }
 </style>

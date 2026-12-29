@@ -19,7 +19,7 @@ const { capabilities, chapters } = Astro.props;
 
 <style>
   .hero-footer {
-    display: flex;
+    display: grid;
     align-items: start;
     justify-content: space-between;
     gap: var(--space-8);
@@ -48,7 +48,7 @@ const { capabilities, chapters } = Astro.props;
   }
 
   .chapter-nav {
-    justify-content: flex-end;
+    justify-content: flex-start;
   }
 
   .chapter-nav a {
@@ -62,13 +62,13 @@ const { capabilities, chapters } = Astro.props;
     color: var(--color-text-strong);
   }
 
-  @media (max-width: 64rem) {
+  @media (min-width: 64rem) {
     .hero-footer {
-      display: grid;
+      display: flex;
     }
 
     .chapter-nav {
-      justify-content: flex-start;
+      justify-content: flex-end;
     }
   }
 </style>
