@@ -121,12 +121,6 @@ const { items } = Astro.props;
     display: none;
   }
 
-  @media (min-width: 74rem) {
-    .chapter-rail {
-      display: block;
-    }
-  }
-
   ol {
     position: sticky;
     top: var(--rail-top, calc(var(--header-height) + 4.5rem));
@@ -187,5 +181,11 @@ const { items } = Astro.props;
 
   a[aria-current="true"]::before {
     opacity: 1;
+  }
+
+  @media (min-width: 74rem) {
+    .chapter-rail {
+      display: block;
+    }
   }
 </style>
