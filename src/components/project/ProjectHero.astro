@@ -1,8 +1,6 @@
 ---
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
-import { profileData } from "../../data/profile";
-import { withBase } from "../../utils/url";
 
 interface Props {
   project: CollectionEntry<"projects">;
@@ -14,7 +12,6 @@ const isCoursework = data.caseStudyType === "coursework";
 const isPdf = data.caseStudyType === "pdf";
 const isResearch =
   data.caseStudyType === "research" || data.caseStudyType === "coursework";
-const isOther = data.homeSection === "others";
 const heroVideoUrl = data.heroVideo
   ? `https://www.youtube-nocookie.com/embed/${data.heroVideo.id}?rel=0`
   : undefined;
@@ -57,13 +54,6 @@ const chapters = isCoursework
         { href: "#reflection", label: "Outcome" },
       ];
 ---
-
-<nav class="project-bar" aria-label="Project navigation">
-  <a href={withBase(isOther ? "#others" : "#projects")}>
-    ← {isOther ? "Others" : "Selected projects"}
-  </a>
-  <a class="project-brand" href={withBase()}>{profileData.name}</a>
-</nav>
 
 <header
   data-grain="wash"
@@ -149,39 +139,6 @@ const chapters = isCoursework
 </header>
 
 <style>
-  .project-bar {
-    position: relative;
-    z-index: var(--z-sticky);
-    top: 0;
-    display: flex;
-    min-height: 4.2rem;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-6);
-    padding: var(--space-4) var(--page-gutter);
-    border-bottom: var(--line);
-    background: color-mix(in srgb, var(--color-background) 86%, transparent);
-    backdrop-filter: blur(18px);
-  }
-
-  .project-bar a {
-    color: var(--color-text-strong);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    text-decoration: none;
-    transition: color var(--duration-fast) ease;
-  }
-
-  .project-bar a:hover {
-    color: var(--color-accent);
-  }
-
-  .project-brand {
-    font-family: var(--font-display);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
   .project-hero {
     display: grid;
     gap: var(--space-10);
@@ -357,10 +314,6 @@ const chapters = isCoursework
   }
 
   @media (max-width: 48rem) {
-    .project-bar {
-      min-height: 3.8rem;
-    }
-
     .project-hero {
       padding-top: var(--space-20);
     }

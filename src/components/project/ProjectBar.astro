@@ -1,0 +1,59 @@
+---
+import { profileData } from "../../data/profile";
+import { withBase } from "../../utils/url";
+
+interface Props {
+  homeSection?: "projects" | "others";
+}
+
+const { homeSection = "projects" } = Astro.props;
+const isOther = homeSection === "others";
+---
+
+<nav class="project-bar" aria-label="Project navigation">
+  <a href={withBase(isOther ? "#others" : "#projects")}>
+    ← {isOther ? "Others" : "Selected projects"}
+  </a>
+  <a class="project-brand" href={withBase()}>{profileData.name}</a>
+</nav>
+
+<style>
+  .project-bar {
+    position: relative;
+    z-index: var(--z-sticky);
+    top: 0;
+    display: flex;
+    min-height: 4.2rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    padding: var(--space-4) var(--page-gutter);
+    border-bottom: var(--line);
+    background: color-mix(in srgb, var(--color-background) 86%, transparent);
+    backdrop-filter: blur(18px);
+  }
+
+  .project-bar a {
+    color: var(--color-text-strong);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color var(--duration-fast) ease;
+  }
+
+  .project-bar a:hover {
+    color: var(--color-accent);
+  }
+
+  .project-brand {
+    font-family: var(--font-display);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 48rem) {
+    .project-bar {
+      min-height: 3.8rem;
+    }
+  }
+</style>

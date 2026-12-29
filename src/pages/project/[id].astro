@@ -5,6 +5,7 @@ import ChapterRail from "../../components/project/ChapterRail.astro";
 import CourseworkContent from "../../components/project/CourseworkContent.astro";
 import InsightQuote from "../../components/project/InsightQuote.astro";
 import MediaFigure from "../../components/project/MediaFigure.astro";
+import ProjectBar from "../../components/project/ProjectBar.astro";
 import ProjectHero from "../../components/project/ProjectHero.astro";
 import ProjectImage from "../../components/project/ProjectImage.astro";
 import ProjectNavigation from "../../components/project/ProjectNavigation.astro";
@@ -79,6 +80,7 @@ const rail = isPdf ? (project.data.pdfPage?.rail ?? []) : [];
       <>
         <div class:list={["pdf-page", { "has-rail": rail.length > 0 }]}>
           {rail.length > 0 && <ChapterRail items={rail} />}
+          <ProjectBar homeSection={project.data.homeSection} />
           <ProjectHero project={project} />
 
           <div class="pdf-body">
