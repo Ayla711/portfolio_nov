@@ -1,0 +1,123 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ProjectSummary from "../project/ProjectSummary.astro";
+import ProjectRail from "./ProjectRail.astro";
+import RailControls from "./RailControls.astro";
+
+interface Props {
+  selectedProjects: CollectionEntry<"projects">[];
+  otherProjects: CollectionEntry<"projects">[];
+}
+
+const { selectedProjects, otherProjects } = Astro.props;
+---
+
+<section
+  id="projects"
+  class="projects-section"
+  aria-labelledby="projects-title"
+>
+  <span id="work" class="anchor-alias" aria-hidden="true"></span>
+  <header class="section-heading">
+    <h2 id="projects-title">Selected Projects</h2>
+  </header>
+  <div class="project-grid">
+    {selectedProjects.map((project) => <ProjectSummary project={project} />)}
+  </div>
+  {
+    selectedProjects.length === 0 && (
+      <p class="empty-state">New work is on its way.</p>
+    )
+  }
+</section>
+
+<div class="secondary-content">
+  <section
+    id="others"
+    class="background-section"
+    aria-labelledby="others-title"
+    data-content-status={otherProjects.length ? "ready" : "pending"}
+  >
+    <header class="section-heading">
+      <h2 id="others-title">Others</h2>
+      {otherProjects.length > 0 && <RailControls />}
+    </header>
+    <ProjectRail projects={otherProjects} />
+    {
+      otherProjects.length === 0 && (
+        <p class="empty-state">More explorations are on their way.</p>
+      )
+    }
+  </section>
+</div>
+
+<style>
+  .projects-section {
+    padding-block: clamp(1.5rem, 3.6cqi, 2.25rem)
+      calc(1.5 * var(--section-padding));
+  }
+
+  .secondary-content {
+    min-width: 0;
+    border-top: var(--line);
+    padding-block: var(--section-padding) 2rem;
+    --color-line-strong: #81889a;
+  }
+
+  .projects-section,
+  .background-section {
+    position: relative;
+    min-width: 0;
+  }
+
+  .background-section {
+    scroll-margin-top: var(--section-padding);
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-bottom: clamp(1rem, 2.3cqi, 1.5rem);
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 3.7cqi, 2rem);
+    font-weight: 570;
+    line-height: 1.18;
+    letter-spacing: -0.04em;
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(3rem, 5.5cqi, 4rem) clamp(1.5rem, 3.8cqi, 2.75rem);
+  }
+
+  .background-section .section-heading {
+    align-items: center;
+  }
+
+  .empty-state {
+    font-size: 0.95rem;
+  }
+
+  @container (max-width: 14rem) {
+    .section-heading {
+      column-gap: 0.25rem;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+    }
+  }
+
+  @container (max-width: 32rem) {
+    .project-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.75rem;
+    }
+  }
+</style>

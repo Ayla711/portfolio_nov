@@ -1,0 +1,262 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ProjectSummary from "../project/ProjectSummary.astro";
+
+interface Props {
+  projects: CollectionEntry<"projects">[];
+}
+
+const { projects } = Astro.props;
+---
+
+<div
+  id="others-rail"
+  class="project-rail"
+  role="region"
+  aria-label="Other projects, scroll sideways"
+  tabindex="0"
+>
+  {
+    projects.map((project, index) => (
+      <ProjectSummary project={project} filmFrame={index + 1} />
+    ))
+  }
+</div>
+<div
+  class="rail-dots"
+  data-rail-dots
+  role="group"
+  aria-label="Filmstrip position"
+  hidden
+>
+</div>
+
+<script>
+  // The playback buttons this script drives are in RailControls.astro.
+
+  // Each stop is a card's start, clamped to the last visible group.
+  const rail = document.querySelector<HTMLElement>("#others-rail");
+  const controls = document.querySelector<HTMLElement>("[data-rail-controls]");
+  const dots = document.querySelector<HTMLElement>("[data-rail-dots]");
+  if (rail && controls && dots) {
+    const playback = controls.querySelector<HTMLButtonElement>(
+      "[data-rail-playback]",
+    )!;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let stops: number[] = [];
+    let active = 0;
+    let autoplay = !reducedMotion.matches;
+    let visible = false;
+    let hovering = false;
+    let timer: number | undefined;
+
+    const stepFrame = (step: number) => {
+      if (stops.length < 2) return;
+      const next = (active + step + stops.length) % stops.length;
+      rail.scrollTo({ left: stops[next] });
+    };
+    for (const control of controls.querySelectorAll<HTMLButtonElement>(
+      "[data-skip]",
+    )) {
+      control.addEventListener("click", () =>
+        stepFrame(Number(control.dataset.skip)),
+      );
+    }
+
+    // Always give a manually selected project a full reading interval.
+    const schedule = () => {
+      window.clearTimeout(timer);
+      if (
+        !autoplay ||
+        !visible ||
+        document.hidden ||
+        hovering ||
+        rail.matches(":focus-within") ||
+        dots.querySelector(":focus-visible") ||
+        stops.length < 2
+      )
+        return;
+      timer = window.setTimeout(() => stepFrame(1), 5000);
+    };
+
+    const setAutoplay = (enabled: boolean) => {
+      autoplay = enabled;
+      playback.classList.toggle("paused", !enabled);
+      playback.setAttribute(
+        "aria-label",
+        enabled ? "Pause autoplay" : "Start autoplay",
+      );
+      schedule();
+    };
+    playback.addEventListener("click", () => setAutoplay(!autoplay));
+    reducedMotion.addEventListener("change", () =>
+      setAutoplay(!reducedMotion.matches),
+    );
+    document.addEventListener("visibilitychange", schedule);
+    rail.addEventListener("pointerenter", (event) => {
+      hovering = event.pointerType === "mouse";
+      schedule();
+    });
+    rail.addEventListener("pointerleave", () => {
+      hovering = false;
+      schedule();
+    });
+    for (const container of [rail, dots]) {
+      container.addEventListener("focusin", schedule);
+      container.addEventListener("focusout", () => queueMicrotask(schedule));
+    }
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.intersectionRatio >= 0.35;
+        schedule();
+      },
+      { threshold: 0.35 },
+    ).observe(rail);
+    setAutoplay(autoplay);
+
+    const measure = () => {
+      const max = rail.scrollWidth - rail.clientWidth;
+      stops = [...rail.querySelectorAll<HTMLElement>("[data-project-card]")]
+        .map((card) => card.offsetLeft)
+        .filter((x) => x < max - 1);
+      if (max > 1) stops.push(max);
+      if (dots.childElementCount !== stops.length) {
+        dots.replaceChildren(
+          ...stops.map((_, index) => {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "rail-dot";
+            dot.setAttribute("aria-controls", "others-rail");
+            dot.setAttribute(
+              "aria-label",
+              `Position ${index + 1} of ${stops.length}`,
+            );
+            dot.addEventListener("click", () =>
+              rail.scrollTo({ left: stops[index] }),
+            );
+            return dot;
+          }),
+        );
+      }
+      controls.hidden = dots.hidden = stops.length < 2;
+    };
+
+    const update = () => {
+      const here = rail.scrollLeft;
+      active = 0;
+      stops.forEach((x, index) => {
+        if (Math.abs(x - here) < Math.abs(stops[active] - here)) active = index;
+      });
+      [...dots.children].forEach((dot, index) => {
+        dot.classList.toggle("is-active", index === active);
+        if (index === active) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      });
+      schedule();
+    };
+
+    rail.addEventListener("scroll", update, { passive: true });
+    new ResizeObserver(() => {
+      measure();
+      update();
+    }).observe(rail);
+    measure();
+    update();
+  }
+</script>
+
+<style>
+  /* Show whole projects at each stop, including the last one. */
+  .project-rail {
+    /* positioned, so each card's offsetLeft is measured from the row (see the script) */
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc(100% / 3);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    /* without this the cards scrolled out of view still widen the page */
+    contain: paint;
+    scroll-snap-type: x mandatory;
+    /* The position buttons below the captions replace the native scrollbar. */
+    scrollbar-width: none;
+  }
+
+  .project-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .project-rail > :global(*) {
+    scroll-snap-align: start;
+  }
+
+  .project-rail :global(.project-card-heading h3) {
+    font-size: 1.15rem;
+  }
+
+  .project-rail :global(.project-summary) {
+    font-size: 0.9375rem;
+  }
+
+  .project-rail:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 0.15rem;
+  }
+
+  .rail-dots[hidden] {
+    display: none;
+  }
+
+  /* Keep the position control below the captions, clear of the transport. */
+  .rail-dots {
+    display: flex;
+    justify-content: center;
+    margin: clamp(1rem, 3cqi, 2rem) auto 0;
+  }
+
+  .rail-dots :global(.rail-dot) {
+    display: grid;
+    align-items: center;
+    flex: 0 1 2.75rem;
+    height: 2.5rem;
+    padding: 0 0.175rem;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .rail-dots :global(.rail-dot)::before {
+    content: "";
+    height: 2px;
+    background: var(--color-line-strong);
+    transition: background-color var(--duration-fast) ease;
+  }
+
+  .rail-dots :global(.rail-dot:hover)::before {
+    background: var(--color-accent);
+  }
+
+  .rail-dots :global(.rail-dot.is-active)::before {
+    height: 3px;
+    background: #27262c;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .project-rail {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @container (max-width: 51rem) {
+    .project-rail {
+      grid-auto-columns: 50%;
+    }
+  }
+
+  @container (max-width: 32rem) {
+    .project-rail {
+      grid-auto-columns: 100%;
+    }
+  }
+</style>

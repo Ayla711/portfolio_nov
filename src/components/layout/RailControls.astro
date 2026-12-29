@@ -1,0 +1,104 @@
+---
+// The script in ProjectRail.astro shows these buttons and handles their clicks.
+---
+
+<div
+  class="rail-controls"
+  role="group"
+  aria-label="Filmstrip playback"
+  data-rail-controls
+  hidden
+>
+  <button
+    class="rail-skip"
+    type="button"
+    data-skip="-1"
+    aria-label="Previous frame"
+    aria-controls="others-rail"
+  >
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M3 2h1.8v12H3zM13 2 5 8l8 6z"></path>
+    </svg>
+  </button>
+  <button
+    class="rail-playback"
+    type="button"
+    data-rail-playback
+    aria-label="Pause autoplay"
+    aria-controls="others-rail"
+  >
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path class="pause" d="M4 2h3v12H4zm5 0h3v12H9z"></path>
+      <path class="play" d="M4 2l10 6-10 6z"></path>
+    </svg>
+  </button>
+  <button
+    class="rail-skip"
+    type="button"
+    data-skip="1"
+    aria-label="Next frame"
+    aria-controls="others-rail"
+  >
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M11.2 2H13v12h-1.8zM3 2l8 6-8 6z"></path>
+    </svg>
+  </button>
+</div>
+
+<style>
+  .rail-controls {
+    display: flex;
+    margin: -0.25rem -0.5rem -0.25rem 0;
+  }
+
+  .rail-skip,
+  .rail-playback {
+    display: grid;
+    place-items: center;
+    width: clamp(2.5rem, 6cqi, 2.75rem);
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #27262c;
+    cursor: pointer;
+  }
+
+  .rail-playback svg {
+    width: 2rem;
+    height: 2rem;
+    padding: 0.56rem;
+    border-radius: 50%;
+    background: currentColor;
+    fill: var(--color-background);
+  }
+
+  .rail-skip:hover,
+  .rail-playback:hover {
+    color: var(--color-accent);
+  }
+
+  .rail-playback:not(.paused) .play,
+  .rail-playback.paused .pause,
+  .rail-controls[hidden] {
+    display: none;
+  }
+</style>
