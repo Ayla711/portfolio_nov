@@ -9,7 +9,7 @@ const duration = 8;
 export const gentle = ".42 0 .48 1";
 export const flow = ".38 0 .32 1";
 export const settle = ".24 0 .26 1";
-export type Key = [time: number, value: string | number, spline?: string];
+type Key = [time: number, value: string | number, spline?: string];
 
 // Smooth the tip's change of direction between the hand-drawn poses.
 // Sample a Catmull–Rom spline at build time; the browser only plays SVG.
