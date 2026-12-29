@@ -1,0 +1,260 @@
+/* ---------- EchoBloom ---------- */
+/* Rose palette from the poster: mauve headings, soft pink surfaces, one
+   orange-tinted callout. All text colours are checked at ≥ 4.5:1. */
+.pdf-case--echobloom {
+  --pdf-ink: #3a2a37;
+  --pdf-muted: #7a5e72;
+  --pdf-heading: #a8457e;
+  --pdf-blue: #9a3d73;
+  --pdf-bright: #ad4a84;
+  --pdf-subtitle: #c06a9c;
+  --pdf-surface: #fbeef2;
+  --pdf-surface-alt: #fde8df;
+  --pdf-callout-ink: #a9461f;
+  --pdf-panel: linear-gradient(180deg, #fdf3f5 0%, #fbe8ec 100%);
+  --pdf-line: #efc9d6;
+  --pdf-tag: #ad4a84;
+  --pdf-highlight: #b9542b;
+}
+
+/* Background: one sentence beside one poster figure, vertically centred */
+.pdf-case--echobloom .eb-bg-row {
+  align-items: center;
+}
+
+.pdf-case--echobloom .eb-bg-figure img.project-image {
+  border-radius: 0.5rem;
+}
+
+/* Approach: the poster's question keeps its bulb icon; the callout keeps
+   the poster's orange tint */
+.pdf-case--echobloom .pdf-card--callout {
+  font-weight: 500;
+}
+
+.pdf-case--echobloom .pdf-card--callout strong {
+  color: var(--pdf-highlight);
+}
+
+.pdf-case--echobloom .eb-scenario {
+  margin-top: 0.25rem;
+}
+
+/* Prototyping process: numbered steps. Steps 1–2 sit side by side (text
+   above the figure); the others run text beside their figure(s). */
+.pdf-case--echobloom .eb-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem var(--pdf-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: eb-step;
+}
+
+.pdf-case--echobloom .eb-steps > li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 2.25rem 14rem minmax(0, 1fr);
+  column-gap: 1.25rem;
+  align-items: center;
+  min-width: 0;
+  counter-increment: eb-step;
+}
+
+.pdf-case--echobloom .eb-steps > li::before {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  align-self: start;
+  border-radius: 50%;
+  background: var(--pdf-surface);
+  color: var(--pdf-blue);
+  content: counter(eb-step);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.pdf-case--echobloom .eb-steps > li.eb-step--half {
+  grid-column: auto;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  row-gap: 0.75rem;
+  align-items: start;
+}
+
+.pdf-case--echobloom .eb-steps > li.eb-step--half > .eb-step-text {
+  min-height: 3rem; /* two title lines, so both figures start level */
+}
+
+.pdf-case--echobloom .eb-steps > li.eb-step--half > .eb-step-figure {
+  grid-column: 1 / -1;
+  width: min(100%, var(--w, 100%));
+}
+
+.pdf-case--echobloom .eb-step-text {
+  display: grid;
+  align-self: start;
+  gap: 0.75rem;
+}
+
+.pdf-case--echobloom .eb-step-text > p {
+  color: var(--pdf-blue);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+.pdf-case--echobloom .eb-step-figure {
+  width: min(100%, var(--w, 100%));
+}
+
+.pdf-case--echobloom .eb-step-strip {
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+/* The two p5 editor links from the poster, as small pills */
+.pdf-case--echobloom .eb-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pdf-case--echobloom .eb-links a {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--pdf-surface);
+  color: var(--pdf-blue);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Prettier puts link and caption text on its own line, so MDX wraps it in
+   <p>; keep those inline */
+.pdf-case--echobloom :is(.eb-links a, .eb-button, .eb-states figcaption) p {
+  display: inline;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+.pdf-case--echobloom .eb-links a:hover {
+  background: var(--pdf-line);
+}
+
+/* App concept: the poster's three-screen panel, centred */
+.pdf-case--echobloom .eb-app {
+  width: min(100%, 34rem);
+  margin-inline: auto;
+}
+
+.pdf-case--echobloom .eb-exhibition {
+  width: min(100%, 44rem);
+  margin-inline: auto;
+}
+
+/* Live demo: the four states on the demo's own background colours */
+.pdf-case--echobloom .eb-states {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pdf-case--echobloom .eb-states > li {
+  min-width: 0;
+}
+
+.pdf-case--echobloom .eb-states figure {
+  gap: 0;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: var(--bg, #222);
+}
+
+.pdf-case--echobloom .eb-states img.project-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 0.85;
+  padding: 0.75rem;
+  border-radius: 0;
+  object-fit: contain;
+}
+
+.pdf-case--echobloom .eb-states figcaption {
+  padding: 0.55rem 0.75rem 0.7rem;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.pdf-case--echobloom .eb-states figcaption [lang="zh"] {
+  margin-right: 0.4rem;
+  font-size: 1.05rem;
+}
+
+.pdf-case--echobloom .eb-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.pdf-case--echobloom .eb-cta p {
+  color: var(--pdf-muted);
+  font-size: 0.9rem;
+}
+
+.pdf-case--echobloom .eb-button {
+  display: inline-block;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  background: var(--pdf-bright);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pdf-case--echobloom .eb-button:hover {
+  background: var(--pdf-blue);
+}
+
+@media (max-width: 56rem) {
+  .pdf-case--echobloom .eb-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pdf-case--echobloom .eb-steps > li {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    row-gap: 0.75rem;
+  }
+
+  .pdf-case--echobloom .eb-steps > li > :nth-child(2) {
+    grid-column: 1 / -1;
+  }
+
+  .pdf-case--echobloom .eb-states {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 36rem) {
+  .pdf-case--echobloom .eb-step-strip {
+    flex-wrap: wrap;
+  }
+
+  .pdf-case--echobloom .eb-step-strip > li {
+    flex-basis: 100%;
+  }
+}

@@ -1,0 +1,515 @@
+/*
+ * PDF-based detail pages (docs/PORTFOLIO_WEBSITE_PLAN.md §7.1).
+ * One set of layout rules for every PDF page:
+ * 1. The hero and every chapter share one centered column (--pdf-col) with at
+ *    least --pdf-gutter of white space on each side.
+ * 2. Headings follow the PDF's two title sizes: every large PDF title is an
+ *    h2 chapter, every bar title (| …) or chevron title (» …) is an h3, and
+ *    smaller labels are h4. Text, cards, grids and images all start at the
+ *    column's left edge; nothing floats centered in empty space.
+ * 3. Content is arranged in columns the way the PDF arranges it: .pdf-row
+ *    puts two columns side by side (widths in --split), both columns share
+ *    one top and one bottom edge, and a text column (.pdf-col) spreads its
+ *    groups to meet the media column. Repeated items use .pdf-grid.
+ * 4. Images fill the cell they sit in; a cell's width sets the image size.
+ * 5. One vertical rhythm: --pdf-space between blocks, --pdf-space-lg before
+ *    a new subsection, a hairline between chapters.
+ * Colors from a PDF that fail WCAG AA as text are darkened.
+ */
+.project-layout .project-hero.project-hero--pdf,
+.pdf-case {
+  --pdf-col: 64rem;
+  --pdf-gutter: clamp(1.25rem, 5vw, 4rem);
+
+  padding-inline: max(var(--pdf-gutter), calc((100% - var(--pdf-col)) / 2));
+  background: #fff;
+}
+
+/* Rail + page. With a rail (≥74rem) the hero and the article share one
+   52rem column, so the title, facts and every chapter have the same left
+   edge; the rail sits in the left margin level with the title. Narrower
+   windows hide the rail and keep the plain 64rem column. */
+.pdf-body {
+  position: relative;
+  padding-bottom: 1.5rem; /* space before the project footer */
+  background: #fff;
+}
+
+@media (min-width: 74rem) {
+  /* Rail (8rem) + gap (2rem) + column are centred together, so the page has
+     the same margin left of the rail as right of the column. The column
+     grows from 52rem at 1184px to 58rem on wide screens. */
+  .pdf-page.has-rail {
+    --rail-width: 8rem;
+    --rail-gap: 2rem;
+    --rail-col: clamp(52rem, 100vw - 26rem, 58rem);
+    --rail-margin: calc(
+      (100% - var(--rail-col) - var(--rail-width) - var(--rail-gap)) / 2
+    );
+
+    position: relative;
+  }
+
+  .pdf-page.has-rail .project-hero.project-hero--pdf,
+  .pdf-page.has-rail .pdf-case {
+    --pdf-col: var(--rail-col);
+
+    padding-inline: calc(
+        var(--rail-margin) + var(--rail-width) + var(--rail-gap)
+      )
+      var(--rail-margin);
+  }
+
+  .pdf-page.has-rail .project-hero--pdf .hero-heading {
+    width: min(100%, var(--rail-col));
+  }
+
+  /* The rail column overlays the left margin of the whole page (hero + body)
+     and the rail itself sticks inside it, level with the title. */
+  .pdf-page.has-rail > .chapter-rail {
+    position: absolute;
+    z-index: 1;
+    top: 9.4rem; /* level with the hero title */
+    /* Stop the sticky list well above the project footer so the last stop
+       never sits on its edge. */
+    bottom: 6rem;
+    left: var(--rail-margin);
+    width: var(--rail-width);
+  }
+}
+
+.pdf-case {
+  --pdf-ink: #14203a;
+  --pdf-muted: #5b677b;
+  --pdf-heading: #3a5785;
+  --pdf-blue: #3962c0;
+  --pdf-bright: #2a6ad8;
+  --pdf-subtitle: #5482d6;
+  --pdf-chevron: #628ecb;
+  --pdf-chevron-mark: #a3bbec;
+  --pdf-highlight: #b84f48;
+  --pdf-highlight-large: #d0625a;
+  --pdf-surface: #ebf8ff;
+  --pdf-surface-alt: #e1f9fd;
+  --pdf-panel: var(--pdf-surface);
+  --pdf-line: #a9c8ee;
+  --pdf-callout-ink: #2f62a8;
+  --pdf-tag: #4a6fd0;
+  --pdf-radius: 0.75rem;
+  --pdf-space: 1.25rem;
+  --pdf-space-lg: 2.5rem;
+  --pdf-gap: 2rem;
+
+  color: var(--pdf-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  line-height: 1.5;
+}
+
+/* Reset, then one flow rhythm */
+.pdf-case :is(h2, h3, h4, h5, p, ul, ol, dl, dd, figure, blockquote) {
+  margin: 0;
+}
+
+.pdf-case :is(p, li, dt, dd) {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.pdf-case .pdf-chapter,
+.pdf-case .pdf-block {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: var(--pdf-space);
+}
+
+.pdf-case .pdf-block {
+  gap: 0.875rem;
+}
+
+.pdf-case .pdf-chapter > *,
+.pdf-case .pdf-block > * {
+  min-width: 0;
+}
+
+.pdf-case .pdf-chapter {
+  padding-block: 3rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.pdf-case .pdf-chapter:first-child {
+  padding-top: 1.5rem;
+  border-top: 0;
+}
+
+/* Two short chapters side by side; each keeps its own h2 and anchor */
+.pdf-case .pdf-chapter-row {
+  display: grid;
+  grid-template-columns: var(--split, repeat(2, minmax(0, 1fr)));
+  gap: var(--pdf-gap);
+  padding-block: 3rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.pdf-case .pdf-chapter-row > .pdf-chapter {
+  padding-block: 0;
+  border-top: 0;
+}
+
+.pdf-case .pdf-chapter > :is(h3, h4) {
+  margin-bottom: -0.375rem;
+}
+
+.pdf-case .pdf-block > :is(h3, h4) {
+  margin-bottom: -0.125rem;
+}
+
+.pdf-case
+  .pdf-chapter
+  > :is(h3, .pdf-row, .pdf-headline):not(:first-child, h2 + *, h3 + *, h4 + *) {
+  margin-top: calc(var(--pdf-space-lg) - var(--pdf-space));
+}
+
+/* Headings: one style per level */
+.pdf-case h2,
+.pdf-case h3,
+.pdf-case h4 {
+  font-family: var(--font-display);
+  letter-spacing: 0;
+}
+
+.pdf-case h2 {
+  color: var(--pdf-heading);
+  font-size: clamp(1.5rem, 1.2rem + 1.25vw, 2.125rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.pdf-case h2 .pdf-h2-sub {
+  margin-left: 0.6em;
+  color: var(--pdf-subtitle);
+  font-size: 0.8em;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.pdf-case h3 {
+  padding-left: 0.7rem;
+  border-left: 3px solid currentColor;
+  color: var(--pdf-blue);
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.pdf-case :is(h3, h4).pdf-chevron {
+  padding-left: 0;
+  border-left: 0;
+  color: var(--pdf-chevron);
+  font-size: clamp(1.2rem, 1.1rem + 0.25vw, 1.3rem);
+  font-weight: 700;
+}
+
+.pdf-case :is(h3, h4).pdf-chevron::before {
+  color: var(--pdf-chevron-mark);
+  content: "» ";
+}
+
+.pdf-case h4 {
+  color: var(--pdf-bright);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Heading with a companion on the same line (callout, warning, term) */
+.pdf-case .pdf-headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem var(--pdf-gap);
+}
+
+.pdf-case .pdf-headline > :first-child {
+  flex: 0 0 auto;
+}
+
+.pdf-case .pdf-headline > :not(:first-child) {
+  flex: 1 1 14rem;
+}
+
+/* Text */
+.pdf-case strong {
+  color: inherit;
+  font-weight: 700;
+}
+
+.pdf-case a {
+  color: var(--pdf-bright);
+  text-underline-offset: 0.15em;
+}
+
+.pdf-case .pdf-lead {
+  font-size: 1.1em;
+  line-height: 1.45;
+}
+
+.pdf-case .pdf-lead > p + p {
+  margin-top: 0.75rem;
+}
+
+.pdf-case .pdf-key {
+  color: var(--pdf-blue);
+  font-weight: 700;
+}
+
+.pdf-case .pdf-hl {
+  color: var(--pdf-highlight);
+  font-weight: 700;
+}
+
+.pdf-case .pdf-source {
+  margin-top: -0.5rem;
+  color: var(--pdf-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.pdf-case ul:not([class]) {
+  display: grid;
+  gap: 0.4rem;
+  padding-left: 1.25rem;
+}
+
+.pdf-case ul.pdf-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem var(--pdf-gap);
+  padding-left: 1.25rem;
+}
+
+/* Cards: one shape, three tones */
+.pdf-case .pdf-card {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.125rem 1.375rem;
+  border-radius: var(--pdf-radius);
+  background: var(--pdf-surface);
+}
+
+.pdf-case .pdf-card--dashed {
+  border: 1.5px dashed var(--pdf-line);
+  background: #effbfd;
+}
+
+.pdf-case .pdf-card--callout {
+  background: var(--pdf-surface-alt);
+  color: var(--pdf-callout-ink);
+  font-size: 1.1em;
+  line-height: 1.45;
+}
+
+/* "Selected" tag for the chosen option; replaces the PDF's emoji ratings and check marks */
+.pdf-case .pdf-selected {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 0.4rem;
+  background: var(--pdf-tag);
+  color: #fff;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 600;
+  vertical-align: 0.15em;
+}
+
+.pdf-case .pdf-points ol,
+.pdf-case ol.pdf-points {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: pdf-point;
+}
+
+.pdf-case .pdf-points li {
+  position: relative;
+  padding-left: 2.25rem;
+  counter-increment: pdf-point;
+}
+
+.pdf-case .pdf-points li::before {
+  position: absolute;
+  top: 0.15em;
+  left: 0;
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pdf-bright);
+  color: #fff;
+  content: counter(pdf-point);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* "At a glance" summary panel. Not part of a PDF: add it only with the user's approval.
+   One row per item: a small-caps label, then one sentence. Keep each sentence under about
+   95 characters so it stays on one line in the 64rem column. */
+.pdf-case .pdf-glance {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.5rem clamp(1.25rem, 3vw, 2rem) 0.5rem;
+  border-radius: 1rem;
+  background: var(--pdf-panel);
+}
+
+.pdf-case .pdf-glance h2 {
+  font-size: 1.125rem;
+  letter-spacing: 0.04em;
+}
+
+/* Optional one-line note under the heading (e.g. the project name's meaning) */
+.pdf-case .pdf-glance-note {
+  margin-top: -0.25rem;
+  color: var(--pdf-muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.pdf-case .pdf-glance dl > div {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  column-gap: 1.5rem;
+  align-items: baseline;
+  padding-block: 0.85rem;
+  border-top: 1px solid var(--pdf-line);
+}
+
+.pdf-case .pdf-glance dt {
+  color: var(--pdf-blue);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pdf-case .pdf-glance dd {
+  text-wrap: pretty;
+}
+
+/* Figures fill their cell */
+.pdf-case figure {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+.pdf-case figure img.project-image,
+.pdf-case .pdf-grid img.project-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+.pdf-case a.pdf-zoom {
+  display: block;
+  border-radius: 0.5rem;
+}
+
+.pdf-case a.pdf-zoom:hover img {
+  outline: 2px solid var(--pdf-line);
+  outline-offset: 3px;
+}
+
+.pdf-case figcaption {
+  color: var(--pdf-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+/* Rows and grids */
+.pdf-case .pdf-row {
+  display: grid;
+  grid-template-columns: var(--split, repeat(2, minmax(0, 1fr)));
+  gap: var(--pdf-gap);
+  align-items: stretch;
+}
+
+.pdf-case .pdf-col {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--pdf-space);
+}
+
+.pdf-case .pdf-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  gap: var(--pdf-space);
+  padding: 0;
+  list-style: none;
+}
+
+.pdf-case .pdf-grid > li {
+  min-width: 0;
+}
+
+/* A row of images that share one height; each <li> sets its aspect ratio as --r */
+.pdf-case .pdf-strip {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pdf-case .pdf-strip > li {
+  flex: var(--r, 1) 1 0%;
+  min-width: 0;
+}
+
+.pdf-case .pdf-strip img.project-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+@media (max-width: 56rem) {
+  .pdf-case .pdf-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--pdf-space-lg);
+  }
+
+  .pdf-case .pdf-col {
+    justify-content: flex-start;
+  }
+
+  .pdf-case .pdf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 36rem) {
+  .pdf-case .pdf-grid,
+  .pdf-case ul.pdf-two-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pdf-case .pdf-glance dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.2rem;
+    padding-block: 0.75rem;
+  }
+}

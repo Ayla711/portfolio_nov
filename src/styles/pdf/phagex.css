@@ -1,0 +1,544 @@
+/* ---------- PhageX ---------- */
+.pdf-case--phagex {
+  --pdf-panel: linear-gradient(180deg, #e8f4fe 0%, #d7e9fa 100%);
+}
+
+.pdf-case--phagex .phagex-reasons {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.pdf-case--phagex .phagex-reasons li {
+  display: flex;
+  gap: 0.6rem;
+  color: #3f6fc2;
+  font-size: 1.05em;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* A plain marker instead of the PDF's emoji, centred on the first line */
+.pdf-case--phagex .phagex-reasons li::before {
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-top: calc(0.675em - 0.225rem);
+  border-radius: 50%;
+  background: var(--pdf-chevron);
+  content: "";
+}
+
+.pdf-case--phagex .phagex-term {
+  position: relative;
+  justify-self: start;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--pdf-line);
+  border-radius: 0.75rem;
+  color: var(--pdf-blue);
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.pdf-case--phagex .phagex-term::after {
+  position: absolute;
+  bottom: -0.5rem;
+  left: 1.5rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-right: 2px solid var(--pdf-line);
+  border-bottom: 2px solid var(--pdf-line);
+  background: #fff;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.pdf-case--phagex .phagex-term span {
+  display: block;
+}
+
+.pdf-case--phagex .phagex-people {
+  --cols: 5;
+  gap: 1rem;
+}
+
+.pdf-case--phagex .phagex-people li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.9rem;
+  border-radius: var(--pdf-radius);
+  background: var(--pdf-surface);
+}
+
+.pdf-case--phagex .phagex-people li.is-impacted {
+  box-shadow: inset 0 0 0 2px var(--pdf-line);
+}
+
+.pdf-case--phagex .phagex-people img.project-image {
+  flex: 0 0 auto;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.pdf-case--phagex .phagex-people strong,
+.pdf-case--phagex .phagex-people span {
+  display: block;
+}
+
+.pdf-case--phagex .phagex-people span {
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.pdf-case--phagex .phagex-people em {
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 0.4rem;
+  background: var(--pdf-tag);
+  color: #fff;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.pdf-case--phagex .phagex-stats {
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* Focus-group findings as a band under the interview row: intro line, then
+   the two figures side by side */
+.pdf-case--phagex .phagex-stats--band {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem var(--pdf-gap);
+  margin-top: -0.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--pdf-radius);
+  background: var(--pdf-surface);
+}
+
+.pdf-case--phagex .phagex-stats--band > p:first-child {
+  grid-column: 1 / -1;
+}
+
+.pdf-case--phagex .phagex-stats > p:first-child {
+  color: var(--pdf-blue);
+  font-weight: 700;
+}
+
+.pdf-case--phagex .phagex-stat b {
+  color: var(--pdf-highlight-large);
+  font-size: 1.6em;
+  font-weight: 700;
+}
+
+.pdf-case--phagex .phagex-stat strong {
+  color: #3f6fc2;
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+.pdf-case--phagex .phagex-stat p + p {
+  color: var(--pdf-muted);
+}
+
+.pdf-case--phagex #persona {
+  grid-template-rows: auto 1fr;
+}
+
+.pdf-case--phagex #stakeholder-map {
+  align-content: space-between;
+}
+
+.pdf-case--phagex .phagex-personas {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: var(--pdf-radius);
+  background: #d6e8f6;
+  list-style: none;
+}
+
+.pdf-case--phagex .phagex-personas li {
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.pdf-case--phagex .phagex-personas img.project-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pdf-case--phagex .phagex-takeaways {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pdf-space);
+  padding: 0;
+  list-style: none;
+  counter-reset: pdf-point;
+}
+
+.pdf-case--phagex .phagex-takeaways li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--pdf-radius);
+  background: #d6eafc;
+  color: var(--pdf-callout-ink);
+  font-size: 1.05em;
+  line-height: 1.45;
+  counter-increment: pdf-point;
+}
+
+.pdf-case--phagex .phagex-takeaways li::before {
+  display: grid;
+  flex: 0 0 auto;
+  margin-top: 0.1rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pdf-bright);
+  color: #fff;
+  content: counter(pdf-point);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.pdf-case--phagex .phagex-takeaways strong {
+  color: #1f4f9c;
+}
+
+.pdf-case--phagex .phagex-solutions > li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pdf-case--phagex .phagex-solutions img.project-image {
+  aspect-ratio: 5 / 3;
+  object-fit: contain;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+
+.pdf-case--phagex .phagex-solutions h4 {
+  color: var(--pdf-ink);
+}
+
+.pdf-case--phagex .phagex-solutions h4 span {
+  display: block;
+  color: var(--pdf-bright);
+  font-size: 0.95rem;
+}
+
+.pdf-case--phagex .phagex-solutions .pdf-card {
+  flex: 1;
+  align-content: space-between;
+}
+
+.pdf-case--phagex .phagex-solutions > li.is-chosen .pdf-card {
+  box-shadow: inset 0 0 0 2px var(--pdf-line);
+}
+
+/* Why the selected solution: a title and its three reasons in one bar */
+.pdf-case--phagex .phagex-compare {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 2.5rem;
+  padding: 1rem 1.5rem;
+  border: 2px solid var(--pdf-line);
+  border-radius: var(--pdf-radius);
+}
+
+.pdf-case--phagex .phagex-compare-reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  padding: 0;
+  color: var(--pdf-blue);
+  list-style: none;
+}
+
+.pdf-case--phagex .phagex-compare-reasons li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pdf-case--phagex .phagex-compare-reasons li::before {
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--pdf-chevron);
+  content: "";
+}
+
+.pdf-case--phagex .phagex-warning {
+  color: #a3570c;
+  font-size: 1.05em;
+  font-weight: 600;
+}
+
+.pdf-case--phagex .phagex-ai {
+  --cols: 4;
+}
+
+.pdf-case--phagex .phagex-ai li {
+  padding: 1rem 1.25rem;
+  border-radius: var(--pdf-radius);
+  background: var(--pdf-surface);
+  color: var(--pdf-blue);
+}
+
+.pdf-case--phagex .phagex-ai strong {
+  color: var(--pdf-bright);
+}
+
+.pdf-case--phagex .phagex-shots figure {
+  height: 100%;
+  grid-template-rows: auto 1fr;
+}
+
+.pdf-case--phagex .phagex-shots figcaption {
+  padding: 0.875rem 1rem;
+  border-radius: var(--pdf-radius);
+  background: #d4e4fb;
+  color: var(--pdf-ink);
+  font-size: 0.9rem;
+}
+
+.pdf-case--phagex .phagex-shots--external figcaption {
+  background: #4d72b0;
+  color: #fff;
+}
+
+.pdf-case--phagex .phagex-shots figcaption strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.pdf-case--phagex .phagex-shots--external {
+  --cols: 1;
+}
+
+/* The left grid and the right column share one height; the right column's
+   two items each take one row so they line up with the left rows */
+.pdf-case--phagex #how-it-works > .pdf-row:first-of-type .pdf-col,
+.pdf-case--phagex #how-it-works > .pdf-row:first-of-type .pdf-block {
+  height: 100%;
+}
+
+.pdf-case--phagex #how-it-works > .pdf-row:first-of-type .pdf-block {
+  grid-template-rows: auto 1fr;
+}
+
+.pdf-case--phagex #how-it-works > .pdf-row:first-of-type .phagex-shots {
+  grid-auto-rows: 1fr;
+}
+
+/* Three phones in one row, so the column is wide enough for its heading
+   and the phones start level with the glasses panel */
+/* Two phones over one beside the large glasses panel, as in the PDF */
+.pdf-case--phagex .phagex-hifi .pdf-col {
+  justify-content: flex-start;
+}
+
+/* The phones column is narrower than its heading; let the heading run on */
+.pdf-case--phagex .phagex-hifi .pdf-col:last-child h4 {
+  white-space: nowrap;
+}
+
+.pdf-case--phagex .phagex-phones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.pdf-case--phagex .phagex-phones li:last-child {
+  grid-column: 1 / -1;
+  width: calc(50% - 0.375rem);
+  justify-self: center;
+}
+
+.pdf-case--phagex .phagex-phones img.project-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pdf-case--phagex .phagex-guide dl {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.pdf-case--phagex .phagex-guide dd + dt {
+  margin-top: 0.6rem;
+}
+
+.pdf-case--phagex .phagex-guide {
+  justify-content: center;
+  column-gap: clamp(2rem, 6.5vw, 4.5rem);
+  padding: 1.75rem clamp(1.25rem, 4vw, 2.5rem);
+  border-radius: 1rem;
+  background: var(--pdf-panel);
+}
+
+/* Avatar text and its 2x2 image sit closer together than the Status/Logo group */
+.pdf-case--phagex .phagex-guide-avatar {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1.25rem, 2.8vw, 2rem);
+}
+
+/* the 2x2 image has ~0.45rem of transparent space on its left */
+.pdf-case--phagex .phagex-avatar-grid {
+  margin-left: -0.45rem;
+}
+
+.pdf-case--phagex .phagex-avatar-grid img.project-image {
+  width: 14.6rem;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+
+.pdf-case--phagex .phagex-guide dt {
+  color: #2458c2;
+  font-weight: 700;
+}
+
+.pdf-case--phagex .phagex-guide dd {
+  max-width: 13.5rem;
+  color: var(--pdf-blue);
+}
+
+.pdf-case--phagex .phagex-guide h4 {
+  color: var(--pdf-heading);
+}
+
+.pdf-case--phagex .phagex-guide ul {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0;
+  list-style: none;
+  font-size: 1.05em;
+}
+
+/* Status colours come from the avatar states: hello bubble, alert flames, healing hearts */
+.pdf-case--phagex .phagex-swatch {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-right: 0.5rem;
+  border-radius: 0.25rem;
+  vertical-align: -0.1em;
+}
+
+.pdf-case--phagex .phagex-swatch--safe {
+  background: linear-gradient(135deg, #a6f8a7, #5fd36a);
+}
+
+.pdf-case--phagex .phagex-swatch--danger {
+  background: linear-gradient(180deg, #f6934e, #f4dc55);
+}
+
+.pdf-case--phagex .phagex-swatch--healing {
+  background: linear-gradient(135deg, #fca0b6, #ef697f);
+}
+
+.pdf-case--phagex .phagex-logo img.project-image {
+  width: 8rem;
+  max-width: 100%;
+  height: auto;
+}
+
+.pdf-case--phagex .phagex-feedback ul {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 56rem) {
+  .pdf-case .pdf-chapter-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .pdf-case .pdf-chapter-row > .pdf-chapter + .pdf-chapter {
+    margin-top: 3rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .pdf-case--phagex .phagex-personas {
+    flex-direction: row;
+  }
+
+  .pdf-case--phagex .phagex-personas li {
+    flex: 1 1 0;
+  }
+
+  .pdf-case--phagex .phagex-guide-avatar {
+    flex-direction: column;
+    gap: var(--pdf-space);
+  }
+
+  .pdf-case--phagex .phagex-testing-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .pdf-case--phagex .phagex-testing-strip > li:first-child {
+    grid-column: 1 / -1;
+    max-width: 22rem;
+  }
+
+  .pdf-case--phagex .phagex-people {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pdf-case--phagex .phagex-shots--external {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 36rem) {
+  .pdf-case--phagex .phagex-people,
+  .pdf-case--phagex .phagex-shots--external {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pdf-case--phagex .phagex-shots--external,
+  .pdf-case--phagex .phagex-stats--band,
+  .pdf-case--phagex .phagex-takeaways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pdf-case--phagex .phagex-personas {
+    flex-direction: column;
+  }
+
+  .pdf-case--phagex .phagex-personas li {
+    flex: none;
+  }
+}
