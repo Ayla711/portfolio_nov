@@ -39,8 +39,9 @@ npm run visual            # after it: compare with the baseline
 | Projects                                  | `src/content/projects/<id>.mdx`                                           |
 | Project images                            | `src/assets/projects/<id>/`                                               |
 | Project field rules                       | `src/content.config.ts`, `scripts/validate-content.ts`                    |
-| Homepage                                  | `src/pages/index.astro`                                                   |
-| Detail pages and PDF-page styles          | `src/pages/project/[id].astro`                                            |
+| Homepage                                  | `src/pages/index.astro`; its sections are in `src/components/layout/`     |
+| Detail pages                              | `src/pages/project/[id].astro`                                            |
+| PDF-page styles                           | `src/styles/pdf/`                                                         |
 | Design and technical plans                | `docs/PORTFOLIO_WEBSITE_PLAN.md`, `docs/TECHNICAL_IMPLEMENTATION_PLAN.md` |
 
 ## Homepage
@@ -55,7 +56,7 @@ The left rail shows the circular portrait, name, education, a small static cat s
 
 `caseStudyType` picks the detail page:
 
-- `pdf` — rebuilt from the project's PDF (PhageX, EchoBloom, Tutela). Needs `pdfPage` with `tagline`, `facts` and `rail` (the sticky chapter rail; each stop is a `<section id="…" class="pdf-chapter">` in the MDX body). `pdfPage.hideHeroMedia: true` drops the hero image or video. Shared and per-project styles live under `.pdf-case` in `[id].astro`; see design plan §7.1–7.2.
+- `pdf` — rebuilt from the project's PDF (PhageX, EchoBloom, Tutela). Needs `pdfPage` with `tagline`, `facts` and `rail` (the sticky chapter rail; each stop is a `<section id="…" class="pdf-chapter">` in the MDX body). `pdfPage.hideHeroMedia: true` drops the hero image or video. Shared and per-project styles live under `.pdf-case` in `src/styles/pdf/` (`shared.css` plus one file per project); see design plan §7.1–7.2.
 - `coursework` — past assignments reproduced as written (From Following to Discovery, The Evolution of Commemoration): a `CaseSection` Overview, then `CourseworkContent id="original"` with the original text, figures and references. Keep the original wording; only remove page headers and student IDs. Copy an existing coursework MDX to start one.
 - `video` — a minimal page with a click-to-play YouTube player (`heroVideo`); any MDX body text is shown under the title (Where Is My Body?).
 - `design` / `research` (default `design`) — five `CaseSection`s with ids overview, insight, decisions, prototype, reflection. `templates/project.mdx` is a starting point.
