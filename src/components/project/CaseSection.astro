@@ -36,8 +36,8 @@ const resolvedLabel = label ?? defaults?.label;
 <style>
   .case-section {
     display: grid;
-    grid-template-columns: minmax(10rem, 0.7fr) minmax(0, 1.3fr);
-    gap: var(--space-16);
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
     padding: var(--section-space) var(--page-gutter);
     border-top: var(--line);
     scroll-margin-top: 4.2rem;
@@ -73,17 +73,15 @@ const resolvedLabel = label ?? defaults?.label;
     font-size: clamp(1.5rem, 2.5vw, 2.4rem);
   }
 
-  @media (min-width: 64.01rem) {
+  @media (min-width: 64rem) {
+    .case-section {
+      grid-template-columns: minmax(10rem, 0.7fr) minmax(0, 1.3fr);
+      gap: var(--space-16);
+    }
+
     .section-heading {
       position: sticky;
       top: 6.8rem;
-    }
-  }
-
-  @media (max-width: 64rem) {
-    .case-section {
-      grid-template-columns: 1fr;
-      gap: var(--space-10);
     }
   }
 </style>
