@@ -42,7 +42,7 @@ const { selectedProjects, otherProjects } = Astro.props;
       <h2 id="others-title">Others</h2>
       {otherProjects.length > 0 && <RailControls />}
     </header>
-    <ProjectRail projects={otherProjects} />
+    <ProjectRail otherProjects={otherProjects} />
     {
       otherProjects.length === 0 && (
         <p class="empty-state">More explorations are on their way.</p>
