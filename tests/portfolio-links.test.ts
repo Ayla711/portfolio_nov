@@ -298,7 +298,7 @@ test("Others lists its five projects in the chosen order, none of them among the
   assert.match(others, /class="project-rail"[^>]*tabindex="0"/);
   assert.match(
     others,
-    /data-rail-controls[\s\S]*?<\/header>[\s\S]*?id="others-rail"[\s\S]*?data-rail-dots/,
+    /<div[^>]*data-rail-controls[\s\S]*?<\/header>[\s\S]*?id="others-rail"[\s\S]*?<div[^>]*data-rail-dots/,
   );
   assert.doesNotMatch(others.split("</header>")[0], /data-rail-dots/);
   assert.match(
@@ -384,9 +384,9 @@ test("a separate contact footer follows the filmstrip and shows the local clock"
   );
   assert.equal(email?.[1], contact[1]);
   assert.match(footer, /<button[^>]*data-copy-email/);
-  assert.match(footer, /data-clock-face/);
+  assert.match(footer, /<svg[^>]*data-clock-face/);
   assert.match(footer, /data-time-zone="America\/Detroit"/);
-  assert.match(footer, /data-footer-status/);
+  assert.match(footer, /<span[^>]*data-footer-status/);
 });
 
 test("the film shows its local cover and play control before loading YouTube", async () => {
