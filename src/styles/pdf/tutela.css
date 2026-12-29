@@ -1,0 +1,902 @@
+/* ---------- Tutela ---------- */
+.pdf-case--tutela {
+  --pdf-ink: #3f4473;
+  --pdf-muted: #676b90;
+  --pdf-heading: #5a5c96;
+  --pdf-blue: #4f55b0;
+  --pdf-bright: #5b61bb;
+  --pdf-subtitle: #7c80d8;
+  --pdf-surface: #e9edfc;
+  --pdf-surface-alt: #f0eafc;
+  --pdf-panel: linear-gradient(180deg, #f6f3fd 0%, #efeafb 100%);
+  --pdf-line: #cdd0f3;
+  --pdf-tag: #4d68cf;
+  --pdf-highlight: #a3285f;
+  --tutela-title: #1d1f3a;
+  --tutela-bar: #8a8ee6;
+  --tutela-purple: #6a5c9c;
+  --tutela-violet: #5b4bb0;
+  --tutela-lilac: #ded8f6;
+  --tutela-card: #f9fafc;
+  --tutela-band: #535683;
+}
+
+/* PDF style: chapter titles carry a bar, section titles are plain dark text */
+.pdf-case--tutela .pdf-chapter > h2 {
+  padding-left: 0.45em;
+  border-left: 0.26em solid var(--tutela-bar);
+}
+
+.pdf-case--tutela h3 {
+  padding-left: 0;
+  border-left: 0;
+  color: var(--tutela-title);
+  font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.4rem);
+  font-weight: 500;
+}
+
+.pdf-case--tutela .pdf-glance dt {
+  color: #464ca6;
+}
+
+.pdf-case--tutela .tutela-card {
+  padding: 1.5rem 1.6rem;
+  border-radius: 1.25rem;
+  font-size: 1.1em;
+  line-height: 1.45;
+}
+
+/* Background: each card sits beside its own figures, rows aligned to the card */
+.pdf-case--tutela .tutela-bg-row {
+  align-items: center;
+}
+
+.pdf-case--tutela .tutela-bg-row + .tutela-bg-row {
+  margin-top: var(--pdf-space);
+}
+
+/* Centre the two images on the card: the row starts at the h3, so offset
+   by its height; the word-cloud caption hangs below without shifting it. */
+.pdf-case--tutela .tutela-bg-figures {
+  display: grid;
+  align-self: center;
+  margin-top: 2.6rem;
+}
+
+/* The strip shares one height; the first item's --r is set above its true
+   aspect ratio so the symptoms card gets more of the row. */
+.pdf-case--tutela .tutela-bg-top {
+  align-items: center;
+}
+
+.pdf-case--tutela .tutela-bg-top figure {
+  position: relative;
+}
+
+.pdf-case--tutela .tutela-bg-top figcaption {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 0.5rem;
+}
+
+.pdf-case--tutela .tutela-bg-top > li:first-child img.project-image {
+  width: 100%;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+
+.pdf-case--tutela .tutela-bg-charts {
+  display: grid;
+  gap: 1rem;
+}
+
+.pdf-case--tutela .tutela-bg-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.pdf-case--tutela .tutela-bg-bottom .pdf-source {
+  margin-top: 0;
+}
+
+/* Treatment approaches (arrow to the right) meet the challenges (arrow to the left) */
+.pdf-case--tutela #research > .pdf-row > figure:first-child {
+  align-self: end;
+}
+
+.pdf-case--tutela .tutela-treatment {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  color: #2f6f7c;
+}
+
+.pdf-case--tutela .tutela-treatment > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pdf-case--tutela .tutela-treatment ul {
+  flex: 1;
+  margin: 0;
+  list-style: none;
+}
+
+.pdf-case--tutela .tutela-approaches ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem 1rem;
+  padding: 0.9rem 2.6rem 0.9rem 1rem;
+  background: linear-gradient(90deg, #e3f6fb 0%, #ebedfd 100%);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 2.5rem) 0,
+    100% 50%,
+    calc(100% - 2.5rem) 100%,
+    0 100%
+  );
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.pdf-case--tutela .tutela-approaches strong {
+  color: #2c6a77;
+  font-size: 1.05em;
+  font-weight: 600;
+}
+
+.pdf-case--tutela .tutela-challenges ul {
+  display: grid;
+  align-content: center;
+  gap: 0.4rem;
+  padding: 0.9rem 0.75rem 0.9rem 2.6rem;
+  background: #fbeaf8;
+  clip-path: polygon(2.5rem 0, 100% 0, 100% 100%, 2.5rem 100%, 0 50%);
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.pdf-case--tutela .tutela-icon {
+  display: inline;
+  margin-right: 0.35rem;
+  font-style: normal;
+}
+
+/* Prettier splits these list items over lines and MDX wraps each piece in <p>; keep them inline */
+.pdf-case--tutela :is(.tutela-treatment, .tutela-persona-lists) li p {
+  display: inline;
+}
+
+.pdf-case--tutela .tutela-approaches strong {
+  display: inline;
+}
+
+.pdf-case--tutela .tutela-axis {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #4f7d89;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.pdf-case--tutela .tutela-axis span:last-child {
+  text-align: right;
+}
+
+.pdf-case--tutela .tutela-challenges .tutela-axis {
+  justify-content: flex-end;
+  color: #a0559f;
+}
+
+.pdf-case--tutela .tutela-insights {
+  display: grid;
+  gap: 0.35rem;
+  padding-left: 1.25rem;
+  font-size: 1.1em;
+  line-height: 1.45;
+}
+
+.pdf-case--tutela .tutela-data {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 0.95fr);
+  gap: var(--pdf-space) var(--pdf-gap);
+  align-items: center;
+}
+
+/* Images and text centre on one line; captions hang below the images so
+   they do not shift them. */
+.pdf-case--tutela .tutela-data {
+  padding-bottom: 4.5rem; /* room for the 3-line chart caption */
+}
+
+.pdf-case--tutela .tutela-data > figure {
+  position: relative;
+}
+
+.pdf-case--tutela .tutela-data > figure > figcaption {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 0.5rem;
+}
+
+.pdf-case--tutela .tutela-data-text {
+  line-height: 1.5;
+}
+
+/* Interview: user and expert on either side of the photos, findings below */
+.pdf-case--tutela .tutela-interviews {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 16rem;
+  gap: var(--pdf-gap);
+  align-items: start;
+}
+
+.pdf-case--tutela .tutela-person {
+  display: grid;
+  grid-template-columns: 3.75rem minmax(0, 1fr);
+  grid-template-areas:
+    "tag tag"
+    "quote quote"
+    "avatar name"
+    "avatar desc";
+  gap: 0.3rem 0.9rem;
+  align-items: start;
+}
+
+.pdf-case--tutela .tutela-person img.project-image {
+  grid-area: avatar;
+  width: 3.75rem;
+  height: 3.75rem;
+  margin-top: 0.75rem;
+}
+
+.pdf-case--tutela .tutela-tag {
+  grid-area: tag;
+  justify-self: start;
+  padding: 0.3rem 0.9rem;
+  border-radius: 0.75rem;
+  background: var(--pdf-tag);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.pdf-case--tutela .tutela-name {
+  grid-area: name;
+  align-self: end;
+  margin-top: 0.75rem;
+  color: var(--tutela-title);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.pdf-case--tutela .tutela-desc {
+  grid-area: desc;
+  color: #4d68c4;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.pdf-case--tutela .tutela-person blockquote {
+  position: relative;
+  grid-area: quote;
+  margin-top: 0.35rem;
+  padding: 0.7rem 1rem;
+  border-radius: 1rem;
+  background: var(--pdf-surface);
+  color: #4a5fa3;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.pdf-case--tutela .tutela-person blockquote::before {
+  position: absolute;
+  top: -0.55rem;
+  left: 1.25rem;
+  border: 0.55rem solid transparent;
+  border-top: 0;
+  border-bottom-color: var(--pdf-surface);
+  content: "";
+}
+
+.pdf-case--tutela .tutela-interviews + .pdf-source {
+  margin-top: -0.75rem;
+}
+
+.pdf-case--tutela .tutela-findings {
+  display: grid;
+  margin-top: -0.5rem;
+  grid-template-columns: 0.8fr 1.15fr 1fr 1.05fr;
+  gap: var(--pdf-space);
+  padding: 0;
+  list-style: none;
+  counter-reset: tutela-finding;
+}
+
+.pdf-case--tutela .tutela-findings > li {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 1.1rem 1.2rem 1.25rem;
+  border: 1.5px solid var(--pdf-line);
+  border-radius: 1.25rem;
+  background: #fff;
+  counter-increment: tutela-finding;
+}
+
+.pdf-case--tutela .tutela-findings h4 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.pdf-case--tutela .tutela-findings h4::before {
+  display: grid;
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pdf-bright);
+  color: #fff;
+  content: counter(tutela-finding);
+  font-size: 0.75rem;
+  font-weight: 700;
+  transform: translateY(-0.1em);
+}
+
+/* Persona: the PDF's lavender band */
+.pdf-case--tutela .tutela-persona {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "name"
+    "lists"
+    "insight";
+  gap: 0.75rem 1.5rem;
+  align-items: start;
+  padding: 1.25rem clamp(1.25rem, 3vw, 1.75rem);
+  border-radius: 1rem;
+  background: var(--pdf-surface-alt);
+  color: var(--tutela-purple);
+}
+
+.pdf-case--tutela .tutela-persona-wrap {
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  gap: var(--pdf-gap);
+  align-items: stretch;
+}
+
+.pdf-case--tutela .tutela-persona-figure {
+  align-content: center;
+}
+
+.pdf-case--tutela .tutela-persona-figure img.project-image {
+  border-radius: 1rem;
+}
+
+.pdf-case--tutela .tutela-persona-name {
+  grid-area: name;
+  color: #675a9b;
+  font-size: 1.45rem;
+  font-style: italic;
+  line-height: 1.25;
+}
+
+.pdf-case--tutela .tutela-persona-lists {
+  display: grid;
+  grid-area: lists;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  font-size: 0.95rem;
+}
+
+.pdf-case--tutela .tutela-persona ul {
+  gap: 0.3rem;
+}
+
+.pdf-case--tutela .tutela-persona h3 {
+  margin-bottom: 0.4rem;
+  color: #6f5fa8;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.pdf-case--tutela .tutela-insight {
+  grid-area: insight;
+  margin-top: 0.25rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 1rem;
+  background: var(--tutela-lilac);
+  color: var(--tutela-violet);
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.pdf-case--tutela .tutela-insight h3 {
+  color: var(--tutela-violet);
+}
+
+/* Product analysis table */
+.pdf-case--tutela .tutela-table-wrap {
+  overflow-x: auto;
+}
+
+.pdf-case--tutela .tutela-products {
+  width: 100%;
+  min-width: 50rem;
+  border-collapse: collapse;
+  color: var(--tutela-title);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  table-layout: fixed;
+  text-align: center;
+}
+
+.pdf-case--tutela .tutela-products :is(th, td) {
+  padding: 0.7rem 0.6rem;
+  vertical-align: middle;
+}
+
+.pdf-case--tutela .tutela-products :is(th, td):first-child {
+  width: 8.5rem;
+}
+
+.pdf-case--tutela .tutela-products-media td {
+  padding: 0 0.3rem 0.5rem;
+  vertical-align: bottom;
+}
+
+.pdf-case--tutela .tutela-products-media img.project-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.375rem;
+}
+
+.pdf-case--tutela .tutela-brand {
+  display: inline-block;
+  margin-bottom: 0.4rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.6rem 0.6rem 0 0.6rem;
+  background: #6f5fbd;
+  color: #fff;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+}
+
+.pdf-case--tutela .tutela-products thead tr:last-child th {
+  background: #5c6896;
+  color: #fff;
+  font-weight: 500;
+  text-align: left;
+}
+
+.pdf-case--tutela .tutela-products tbody th,
+.pdf-case--tutela .tutela-products tfoot th {
+  color: #1f638c;
+  font-weight: 700;
+  text-align: left;
+}
+
+.pdf-case--tutela .tutela-products tbody tr:nth-child(even) {
+  background: #f3f5fe;
+}
+
+.pdf-case--tutela .tutela-products td + td {
+  border-left: 1.5px solid #c3cdf0;
+}
+
+.pdf-case--tutela .tutela-products td.is-best {
+  background: #dde5fd;
+}
+
+.pdf-case--tutela .tutela-products tfoot td {
+  border: 2px solid #cbbff2;
+  background: #e1f3fb;
+  color: #2b4fb5;
+  font-size: 1rem;
+  text-align: left;
+}
+
+/* Gap & strategy */
+.pdf-case--tutela .tutela-note,
+.pdf-case--tutela .tutela-options > li {
+  padding: 0.9rem 1.1rem;
+  background: #dfe5fc;
+  color: var(--tutela-title);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.pdf-case--tutela .tutela-options > li {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+}
+
+.pdf-case--tutela .tutela-options strong {
+  color: var(--pdf-blue);
+}
+
+.pdf-case--tutela .tutela-options > li.is-chosen {
+  box-shadow: inset 0 0 0 2px var(--pdf-bright);
+}
+
+/* PDF cards with a pale panel behind a sketch */
+.pdf-case--tutela .tutela-panel {
+  display: grid;
+  justify-items: center;
+  padding: 1.25rem clamp(1rem, 3vw, 2rem);
+  border-radius: 1.25rem;
+  background: var(--tutela-card);
+  box-shadow: inset 0 0 0 1px #e3e6f5;
+}
+
+.pdf-case--tutela .tutela-panel--survey img.project-image {
+  max-width: 36rem;
+}
+
+.pdf-case--tutela .tutela-panel--structure img.project-image {
+  max-width: 40rem;
+}
+
+.pdf-case--tutela .tutela-panel--ideation {
+  max-width: 46rem;
+}
+
+.pdf-case--tutela .tutela-panel--exploded img.project-image {
+  max-width: 40rem;
+}
+
+.pdf-case--tutela .tutela-panel .pdf-source {
+  margin-top: 0.75rem;
+  justify-self: start;
+}
+
+/* Prototyping */
+.pdf-case--tutela .tutela-proto-strip {
+  align-items: flex-start;
+  gap: var(--pdf-gap);
+}
+
+.pdf-case--tutela .tutela-proto-strip + .tutela-proto-strip {
+  margin-top: 0.5rem;
+}
+
+.pdf-case--tutela figcaption.tutela-point {
+  color: var(--pdf-ink);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.pdf-case--tutela .tutela-video {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.5rem;
+  background: #111;
+}
+
+.pdf-case--tutela .tutela-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Form & function */
+.pdf-case--tutela .tutela-massage {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr) 19rem;
+  gap: var(--pdf-gap);
+  align-items: center;
+}
+
+.pdf-case--tutela .tutela-massage-text {
+  display: grid;
+  gap: 0.6rem;
+  color: #5e6080;
+}
+
+.pdf-case--tutela .tutela-massage-key {
+  color: var(--tutela-title);
+  font-size: 1.45rem;
+  line-height: 1.3;
+}
+
+.pdf-case--tutela .tutela-legend {
+  display: grid;
+  gap: 0.2rem;
+  padding-left: 1.1rem;
+  font-style: italic;
+}
+
+.pdf-case--tutela .tutela-legend .is-clockwise {
+  color: #4a67a8;
+}
+
+.pdf-case--tutela .tutela-legend .is-counter {
+  color: #a0574b;
+}
+
+.pdf-case--tutela .tutela-legend .is-acupoint {
+  color: #8f5c86;
+}
+
+/* The PDF's dark summary band */
+.pdf-case--tutela .tutela-summary {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr) minmax(0, 14rem);
+  gap: var(--pdf-gap);
+  align-items: center;
+  padding: 1.75rem clamp(1.25rem, 3vw, 2.25rem);
+  border-radius: 1rem;
+  background: var(--tutela-band);
+  color: #fff;
+}
+
+.pdf-case--tutela .tutela-summary-material {
+  color: #dcdaeb;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.pdf-case--tutela .tutela-summary-claim {
+  font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.7rem);
+  line-height: 1.3;
+}
+
+.pdf-case--tutela .tutela-dots {
+  display: inline-flex;
+  gap: 0.25em;
+  margin-right: 0.35em;
+  vertical-align: -0.05em;
+}
+
+.pdf-case--tutela .tutela-dots i {
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 50%;
+  background: #84bad2;
+}
+
+.pdf-case--tutela .tutela-summary dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 1rem;
+  margin-top: 1rem;
+}
+
+.pdf-case--tutela .tutela-summary figure {
+  min-width: 0;
+}
+
+.pdf-case--tutela .tutela-summary figure img.project-image {
+  width: 100%;
+  max-width: 14rem;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 0;
+}
+
+.pdf-case--tutela .tutela-summary dt {
+  color: #dcdaeb;
+}
+
+.pdf-case--tutela .tutela-summary dd {
+  color: #b0dcf0;
+}
+
+.pdf-case--tutela .tutela-summary figcaption {
+  color: #fff;
+  font-size: 1rem;
+  text-align: center;
+}
+
+/* User flow cards */
+.pdf-case--tutela .tutela-flow {
+  gap: 0.75rem;
+}
+
+.pdf-case--tutela .tutela-flow > li {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 0.75rem 0.8rem 0.9rem;
+  border: 1px solid #e3e6f5;
+  border-radius: 1.25rem;
+  background: var(--tutela-card);
+}
+
+.pdf-case--tutela .tutela-flow img.project-image {
+  width: auto;
+  max-width: 100%;
+  height: 7rem;
+  margin-inline: auto;
+  object-fit: contain;
+  border-radius: 0;
+}
+
+.pdf-case--tutela .tutela-flow > li > div {
+  color: #5c6aa0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+/* Testing feedback and the solution each one led to */
+.pdf-case--tutela .tutela-feedback {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.25rem;
+  align-content: center;
+  height: 100%;
+}
+
+.pdf-case--tutela .tutela-feedback > div {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--tutela-lilac);
+  font-size: 0.95rem;
+  color: var(--tutela-title);
+}
+
+.pdf-case--tutela .tutela-feedback > div:nth-child(odd)::after {
+  position: absolute;
+  top: 50%;
+  right: -1.3rem;
+  width: 1.1rem;
+  border-top: 3px dotted #b3a3ea;
+  content: "";
+}
+
+.pdf-case--tutela .tutela-feedback h4 {
+  color: var(--tutela-violet);
+}
+
+/* The sketch panel and the summary band are one block in the PDF */
+/* As in the PDF, the SKETCH heading sits inside the panel's top-left corner */
+.pdf-case--tutela #sketch {
+  position: relative;
+}
+
+.pdf-case--tutela #sketch > h2 {
+  position: absolute;
+  top: calc(3rem - 0.6rem);
+  left: 1.5rem;
+  z-index: 1;
+}
+
+.pdf-case--tutela .tutela-sketch-panel {
+  display: grid;
+  margin-top: -2.5rem;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.pdf-case--tutela .tutela-sketch-panel img.project-image {
+  border-radius: 0;
+}
+
+.pdf-case--tutela .tutela-sketch-panel .tutela-summary {
+  border-radius: 0;
+}
+
+/* Images whose PDF version has rounded corners */
+.pdf-case--tutela
+  :is(.tutela-proto-strip, #prototyping, #final-rendering, #testing)
+  img.project-image {
+  border-radius: 1rem;
+}
+
+@media (max-width: 56rem) {
+  .pdf-case--tutela .tutela-interviews,
+  .pdf-case--tutela .tutela-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pdf-case--tutela .tutela-findings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pdf-case--tutela .tutela-data {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+  }
+
+  .pdf-case--tutela .tutela-data > :nth-child(n + 3) {
+    grid-column: 1 / -1;
+  }
+
+  .pdf-case--tutela .tutela-massage {
+    grid-template-columns: 10rem minmax(0, 1fr);
+  }
+
+  .pdf-case--tutela .tutela-massage > figure:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .pdf-case--tutela .tutela-summary {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .pdf-case--tutela #research > .pdf-row > figure:first-child,
+  .pdf-case--tutela .tutela-interview-photos {
+    max-width: 22rem;
+  }
+
+  .pdf-case--tutela .tutela-summary-material {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 36rem) {
+  .pdf-case--tutela .tutela-bg-bottom {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pdf-case--tutela .tutela-persona-wrap,
+  .pdf-case--tutela .tutela-findings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pdf-case--tutela .tutela-persona-figure {
+    max-width: 12rem;
+  }
+
+  .pdf-case--tutela .tutela-persona {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "name"
+      "lists"
+      "insight";
+  }
+
+  .pdf-case--tutela .tutela-persona-lists,
+  .pdf-case--tutela .tutela-treatment,
+  .pdf-case--tutela .tutela-approaches ul,
+  .pdf-case--tutela .tutela-massage,
+  .pdf-case--tutela .tutela-summary dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pdf-case--tutela .tutela-approaches ul,
+  .pdf-case--tutela .tutela-challenges ul {
+    padding: 1.25rem;
+    clip-path: none;
+  }
+
+  .pdf-case--tutela .tutela-massage > figure:first-child img.project-image {
+    width: 12rem;
+  }
+
+  .pdf-case--tutela .tutela-treatment {
+    gap: var(--pdf-space);
+  }
+
+  .pdf-case--tutela .tutela-proto-strip {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pdf-case--tutela .tutela-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pdf-case--tutela .tutela-summary dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
