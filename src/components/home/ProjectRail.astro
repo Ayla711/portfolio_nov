@@ -233,10 +233,6 @@ const { otherProjects } = Astro.props;
     transition: background-color var(--duration-fast) ease;
   }
 
-  .rail-dots :global(.rail-dot:hover)::before {
-    background: var(--color-accent);
-  }
-
   .rail-dots :global(.rail-dot.is-active)::before {
     height: 3px;
     background: #27262c;
@@ -245,6 +241,12 @@ const { otherProjects } = Astro.props;
   @media (prefers-reduced-motion: no-preference) {
     .project-rail {
       scroll-behavior: smooth;
+    }
+  }
+
+  @media (hover: hover) {
+    .rail-dots :global(.rail-dot:not(.is-active):hover)::before {
+      background: var(--color-accent);
     }
   }
 
