@@ -294,14 +294,6 @@ const dot = letters[4];
     height: 100%;
     overflow: visible;
   }
-  @media (prefers-reduced-motion: reduce) {
-    .name-text {
-      opacity: 1;
-    }
-    svg {
-      display: none;
-    }
-  }
   button {
     position: absolute;
     inset: 0;
@@ -333,6 +325,14 @@ const dot = letters[4];
   }
   button:focus-visible::after {
     opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .name-text {
+      opacity: 1;
+    }
+    svg {
+      display: none;
+    }
   }
   @media (hover: hover) {
     button:hover::after {
