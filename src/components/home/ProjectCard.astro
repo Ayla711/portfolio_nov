@@ -244,14 +244,15 @@ const action = external
     transition: transform var(--duration-medium) var(--ease-out);
   }
 
-  /* The narrowest cards have room for the arrow only. The label stays in
-     the page for screen readers. */
   .case-link span {
+    /* Cards under 24rem have room for the arrow only. The label stays in the
+       page for screen readers. */
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
+
     text-decoration: underline;
     text-underline-offset: 0.25em;
     text-decoration-color: transparent;

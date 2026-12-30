@@ -180,7 +180,8 @@ const initials = profileData.name
   }
 
   /* The collapsed rail is 3rem wide. From 4rem the rail is open: the full
-     name, the school and the signature fit, and the portrait gets a margin. */
+     name, the school and the signature fit, and the portrait is held to 80%
+     of the rail. */
   @container (min-width: 4rem) {
     .portrait {
       max-width: 80%;
@@ -212,7 +213,7 @@ const initials = profileData.name
   }
 
   /* From 13rem the portrait fits at its full size, and the two lines under
-     the name fit at theirs without balancing. */
+     the name fit at their full size and no longer need balancing. */
   @container (min-width: 13rem) {
     .portrait {
       max-width: var(--portrait-size);
