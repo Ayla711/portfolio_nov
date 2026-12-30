@@ -27,6 +27,7 @@
   background: #fff;
 }
 
+/* The coursework pages use this wrapper too. */
 .pdf-body {
   position: relative;
   padding-bottom: 1.5rem; /* space before the project footer */
@@ -128,6 +129,7 @@
   border-top: 1px solid var(--color-line);
 }
 
+/* Headings sit closer to the text they introduce than the gap between blocks. */
 .pdf-case .pdf-chapter > :is(h3, h4) {
   margin-bottom: -0.375rem;
 }
@@ -243,6 +245,7 @@
   font-weight: 700;
 }
 
+/* Closer to the content it belongs to than the gap between blocks. */
 .pdf-case .pdf-source {
   margin-top: -0.5rem;
   color: var(--pdf-muted);
@@ -338,7 +341,8 @@
   letter-spacing: 0.04em;
 }
 
-/* Optional one-line note under the heading (e.g. the project name's meaning) */
+/* Optional one-line note under the heading (e.g. the project name's meaning),
+   closer to it than the panel's gap */
 .pdf-case .pdf-glance-note {
   margin-top: -0.25rem;
   color: var(--pdf-muted);

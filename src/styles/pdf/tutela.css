@@ -306,6 +306,8 @@
   content: "";
 }
 
+/* The note on names and the findings sit closer to the interviews than the
+   gap between blocks. */
 .pdf-case--tutela .tutela-interviews + .pdf-source {
   margin-top: -0.75rem;
 }
