@@ -32,7 +32,7 @@ const { about, statement, focus } = profileData;
 
 <style>
   .intro {
-    --intro-size: clamp(1.1875rem, 2.9cqi, 1.75rem);
+    --intro-size: clamp(1.0625rem, 7cqi, 1.375rem);
     --grain-inset: calc(
         -1 * (var(--header-height, 4rem) + var(--intro-offset, 3rem) + 2px)
       )
@@ -43,7 +43,7 @@ const { about, statement, focus } = profileData;
     display: grid;
     grid-template-columns: minmax(0, max-content);
     row-gap: clamp(0.75rem, 1.5cqi, 0.875rem);
-    justify-content: center;
+    justify-content: start;
     padding-bottom: 0.25rem;
     scroll-margin-top: calc(var(--intro-offset, 3rem) + 2px);
     font-family:
@@ -126,10 +126,13 @@ const { about, statement, focus } = profileData;
     }
   }
 
-  @container (width > 32rem) {
+  /* From 32rem the greeting and the statement fit side by side. */
+  @container (min-width: 32rem) {
     .intro {
+      --intro-size: clamp(1.1875rem, 2.9cqi, 1.75rem);
       grid-template-columns: max-content minmax(0, max-content);
       gap: 0 clamp(1.75rem, 5.8cqi, 4rem);
+      justify-content: center;
       padding-block: 0.5rem 1.25rem;
       align-items: center;
       align-items: last baseline;
@@ -153,13 +156,6 @@ const { about, statement, focus } = profileData;
       grid-column: 2;
       place-self: start;
       margin-top: 0;
-    }
-  }
-
-  @container (max-width: 32rem) {
-    .intro {
-      --intro-size: clamp(1.0625rem, 7cqi, 1.375rem);
-      justify-content: start;
     }
   }
 </style>
