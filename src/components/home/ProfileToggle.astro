@@ -47,8 +47,8 @@
 <style>
   /* Below 60rem the toggle is the last item in the rail, under a hairline. */
   .profile-toggle {
-    width: 44px;
-    height: 44px;
+    width: 2.75rem;
+    height: 2.75rem;
     margin-top: var(--profile-space);
     padding: 0;
     border: 0;
@@ -74,9 +74,9 @@
 
   .profile-toggle:focus-visible svg {
     outline: 2px solid var(--color-accent);
-    outline-offset: 7px;
+    outline-offset: 0.4375rem;
     background-color: var(--color-surface-soft);
-    box-shadow: 0 0 0 6px var(--color-surface-soft);
+    box-shadow: 0 0 0 0.375rem var(--color-surface-soft);
   }
 
   .profile-toggle[aria-expanded="false"] svg {
@@ -90,7 +90,7 @@
 
     .profile-toggle:hover svg {
       background-color: var(--color-surface-soft);
-      box-shadow: 0 0 0 6px var(--color-surface-soft);
+      box-shadow: 0 0 0 0.375rem var(--color-surface-soft);
     }
   }
 
@@ -101,7 +101,7 @@
       align-self: center;
       margin-top: 0;
       border-top: 0;
-      translate: calc(min(50cqi, var(--portrait-size) / 2) + 30px) 0;
+      translate: calc(min(50cqi, var(--portrait-size) / 2) + 1.875rem) 0;
     }
   }
 </style>
