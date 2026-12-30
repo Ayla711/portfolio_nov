@@ -267,14 +267,14 @@ const action = external
     text-decoration-color: currentColor;
   }
 
+  a.project-card-content:focus-visible h3 {
+    color: var(--color-accent);
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     a.project-card-content:focus-visible .project-card-link :global(svg) {
       transform: translate(0.16em, -0.16em);
     }
-  }
-
-  a.project-card-content:focus-visible h3 {
-    color: var(--color-accent);
   }
 
   @media (hover: hover) {
