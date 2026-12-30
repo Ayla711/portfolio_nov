@@ -102,14 +102,14 @@ import { siteData } from "../../data/site";
 <style>
   .local-info {
     display: flex;
-    align-items: center;
-    gap: 1rem;
+    align-items: flex-start;
+    gap: 0.75rem;
     max-width: 24rem;
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
   }
 
   .clock-face {
-    width: 3.4rem;
+    width: 2.5rem;
     flex: none;
     color: #27262c;
   }
@@ -139,15 +139,17 @@ import { siteData } from "../../data/site";
     white-space: nowrap;
   }
 
-  @container (max-width: 38rem) {
+  /* From 38rem the footer is a row (see SiteFooter), and the clock fits at
+     its full size beside the contact details. */
+  @container (min-width: 38rem) {
     .local-info {
-      align-items: flex-start;
-      gap: 0.75rem;
-      font-size: 0.8125rem;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.875rem;
     }
 
     .clock-face {
-      width: 2.5rem;
+      width: 3.4rem;
     }
   }
 </style>
