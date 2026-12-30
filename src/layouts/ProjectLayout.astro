@@ -26,9 +26,10 @@ const { title, description, canonicalPath, compact = false } = Astro.props;
 
 <style>
   .project-layout {
+    --layout-background: rgba(251, 252, 251, 0.38);
     width: min(100%, var(--content-max));
     margin-inline: auto;
-    background: rgba(251, 252, 251, 0.38);
+    background: var(--layout-background);
   }
 
   .project-layout--compact {
