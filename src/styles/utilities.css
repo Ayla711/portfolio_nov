@@ -91,6 +91,8 @@
 /* A shallow wash ends above the reading area, even on media-heavy pages. */
 [data-grain="wash"] {
   --wash-shape: ellipse 50% 90% at 50% 9%;
+  --wash-center: #e3eaf7;
+  --wash-edge: #f1f5fb;
   --grain-opacity: 0.72;
 }
 
@@ -102,8 +104,8 @@
 [data-grain="wash"]::before {
   background: radial-gradient(
       var(--wash-shape),
-      #e3eaf7,
-      #f1f5fb 57%,
+      var(--wash-center),
+      var(--wash-edge) 57%,
       transparent
     )
     var(--wash-base, var(--color-background));
