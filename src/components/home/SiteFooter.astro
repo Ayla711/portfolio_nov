@@ -135,8 +135,10 @@ import { siteData } from "../../data/site";
     text-decoration: underline;
   }
 
-  .site-footer-cta:focus-visible :global(svg) {
-    transform: translate(0.08em, -0.08em);
+  @media (prefers-reduced-motion: no-preference) {
+    .site-footer-cta:focus-visible :global(svg) {
+      transform: translate(0.08em, -0.08em);
+    }
   }
 
   @media (hover: hover) {
@@ -147,7 +149,9 @@ import { siteData } from "../../data/site";
     .site-footer-cta:hover {
       text-decoration: underline;
     }
+  }
 
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .site-footer-cta:hover :global(svg) {
       transform: translate(0.08em, -0.08em);
     }
