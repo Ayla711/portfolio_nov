@@ -163,15 +163,10 @@ const { items } = Astro.props;
     transition: opacity var(--duration-fast) ease;
   }
 
-  a:hover,
   a:focus-visible,
   a[aria-current="true"] {
     filter: none;
     opacity: 1;
-  }
-
-  a:hover {
-    color: var(--color-text);
   }
 
   a[aria-current="true"] {
@@ -181,6 +176,14 @@ const { items } = Astro.props;
 
   a[aria-current="true"]::before {
     opacity: 1;
+  }
+
+  @media (hover: hover) {
+    a:not([aria-current="true"]):hover {
+      color: var(--color-text);
+      filter: none;
+      opacity: 1;
+    }
   }
 
   @media (min-width: 74rem) {
