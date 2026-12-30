@@ -107,7 +107,7 @@
 /* Treatment approaches (arrow to the right) meet the challenges (arrow to
    the left) in an article of 32.4rem or more; below that they are two plain
    boxes, one above the other */
-.pdf-case--tutela #research > .pdf-row > figure:first-child {
+.pdf-case--tutela .tutela-research-chapter > .pdf-row > figure:first-child {
   align-self: end;
   max-width: 22rem;
 }
@@ -787,11 +787,11 @@
 
 /* The sketch panel and the summary band are one block in the PDF */
 /* As in the PDF, the SKETCH heading sits inside the panel's top-left corner */
-.pdf-case--tutela #sketch {
+.pdf-case--tutela .tutela-sketch-chapter {
   position: relative;
 }
 
-.pdf-case--tutela #sketch > h2 {
+.pdf-case--tutela .tutela-sketch-chapter > h2 {
   position: absolute;
   top: calc(3rem - 0.6rem);
   left: 1.5rem;
@@ -815,7 +815,12 @@
 
 /* Images whose PDF version has rounded corners */
 .pdf-case--tutela
-  :is(.tutela-proto-strip, #prototyping, #final-rendering, #testing)
+  :is(
+    .tutela-proto-strip,
+    .tutela-prototyping-chapter,
+    .tutela-final-rendering-chapter,
+    .tutela-testing-chapter
+  )
   img.project-image {
   border-radius: 1rem;
 }
@@ -885,7 +890,7 @@
 /* The article is 50.4rem wide or more (see .pdf-case in shared.css): the
    two columns of a row fit side by side. */
 @container pdf-case (min-width: 50.4rem) {
-  .pdf-case--tutela #research > .pdf-row > figure:first-child,
+  .pdf-case--tutela .tutela-research-chapter > .pdf-row > figure:first-child,
   .pdf-case--tutela .tutela-interview-photos {
     max-width: none;
   }
