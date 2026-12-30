@@ -13,7 +13,12 @@ const initials = profileData.name
 ---
 
 <aside id="profile" class="identity-rail" aria-label="Portfolio introduction">
-  <div class:list={["portrait", { "portrait--monogram": !about.portrait }]}>
+  <div
+    class:list={[
+      "identity-rail-portrait",
+      { "identity-rail-portrait--monogram": !about.portrait },
+    ]}
+  >
     {
       about.portrait ? (
         <Image
@@ -25,17 +30,17 @@ const initials = profileData.name
           style={{ objectPosition: about.portraitPosition }}
         />
       ) : (
-        <span class="monogram" aria-hidden="true">
+        <span class="identity-rail-monogram" aria-hidden="true">
           {initials}
         </span>
       )
     }
   </div>
 
-  <div class="brand-row">
+  <div class="identity-rail-brand-row">
     <h1>
       <a
-        class="wordmark"
+        class="identity-rail-wordmark"
         data-short-name={about.preferredName}
         href={withBase()}
         aria-label={`${profileData.name}, home`}
@@ -45,7 +50,7 @@ const initials = profileData.name
     </h1>
   </div>
 
-  <p class="education">
+  <p class="identity-rail-education">
     <span>{about.field}</span>
     <a href={about.program.url} target="_blank" rel="noopener"
       >{about.program.label}</a
@@ -53,7 +58,7 @@ const initials = profileData.name
   </p>
 
   <Image
-    class="personal-signature"
+    class="identity-rail-signature"
     src={signature}
     alt=""
     format="png"
@@ -80,7 +85,7 @@ const initials = profileData.name
     --profile-space: clamp(0.875rem, 1.6vw, 1.5rem);
   }
 
-  .portrait {
+  .identity-rail-portrait {
     width: 100%;
     aspect-ratio: 1;
     overflow: hidden;
@@ -88,26 +93,26 @@ const initials = profileData.name
     background: var(--color-background-deep);
   }
 
-  .portrait :global(img) {
+  .identity-rail-portrait :global(img) {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
 
-  .portrait--monogram {
+  .identity-rail-portrait--monogram {
     display: grid;
     place-items: center;
     color: var(--color-accent);
   }
 
-  .monogram {
+  .identity-rail-monogram {
     font-family: var(--font-display);
     font-size: 3.5rem;
     letter-spacing: -0.06em;
   }
 
-  .brand-row {
+  .identity-rail-brand-row {
     display: flex;
     width: 100%;
     margin-top: var(--profile-space);
@@ -128,21 +133,21 @@ const initials = profileData.name
     letter-spacing: -0.035em;
   }
 
-  .wordmark {
+  .identity-rail-wordmark {
     overflow-wrap: anywhere;
     text-decoration: none;
   }
 
   /* The collapsed rail has room for the short name only. */
-  .wordmark span {
+  .identity-rail-wordmark span {
     display: none;
   }
 
-  .wordmark::before {
+  .identity-rail-wordmark::before {
     content: attr(data-short-name);
   }
 
-  .education {
+  .identity-rail-education {
     display: none;
     margin-top: 0.375rem;
     font-size: 0.75rem;
@@ -152,16 +157,16 @@ const initials = profileData.name
     line-height: 1.55;
   }
 
-  .education span {
+  .identity-rail-education span {
     display: none;
   }
 
-  .education a {
+  .identity-rail-education a {
     color: var(--color-accent);
     text-decoration: none;
   }
 
-  .personal-signature {
+  .identity-rail-signature {
     display: none;
     margin-top: var(--profile-space);
     width: min(50%, 3rem);
@@ -172,11 +177,11 @@ const initials = profileData.name
   }
 
   @media (hover: hover) {
-    .wordmark:hover {
+    .identity-rail-wordmark:hover {
       color: var(--color-accent);
     }
 
-    .education a:hover {
+    .identity-rail-education a:hover {
       text-decoration: underline;
     }
   }
@@ -185,31 +190,31 @@ const initials = profileData.name
      name, the school and the signature fit, and the portrait is held to 80%
      of the rail. */
   @container (min-width: 4rem) {
-    .portrait {
+    .identity-rail-portrait {
       max-width: 80%;
     }
 
-    .wordmark span {
+    .identity-rail-wordmark span {
       display: inline;
     }
 
-    .wordmark::before {
+    .identity-rail-wordmark::before {
       content: none;
     }
 
-    .education,
-    .personal-signature {
+    .identity-rail-education,
+    .identity-rail-signature {
       display: block;
     }
   }
 
   /* From 7rem the field of study fits on a line of its own above the school. */
   @container (min-width: 7rem) {
-    .education {
+    .identity-rail-education {
       font-size: 0.8125rem;
     }
 
-    .education span {
+    .identity-rail-education span {
       display: block;
     }
   }
@@ -217,11 +222,11 @@ const initials = profileData.name
   /* From 13rem the portrait fits at its full size, and the two lines under
      the name fit at their full size and no longer need balancing. */
   @container (min-width: 13rem) {
-    .portrait {
+    .identity-rail-portrait {
       max-width: var(--portrait-size);
     }
 
-    .education {
+    .identity-rail-education {
       font-size: 0.9rem;
       text-wrap: wrap;
     }
@@ -229,7 +234,7 @@ const initials = profileData.name
 
   /* On wide screens ProfileToggle sits in this same cell, beside the portrait. */
   @media (min-width: 60rem) {
-    .portrait {
+    .identity-rail-portrait {
       grid-area: 1 / 1;
     }
   }
