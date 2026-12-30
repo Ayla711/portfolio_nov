@@ -96,7 +96,7 @@ test("identity uses a portrait and exact name instead of the oversized career he
   assert.doesNotMatch(rail, /UX Designer|&amp; Design Engineer/);
   assert.match(
     rail,
-    /href="https:[^"]+"[^>]*target="_blank"[^>]*>[\s\S]*?Resume/,
+    /<a\b[^>]*title="Resume"[^>]*href="https:[^"]+"[^>]*target="_blank"[^>]*>(?:(?!<\/a>)[\s\S])*<span[^>]*>Resume</,
   );
   assert.match(rail, /href="https:\/\/www\.linkedin\.com\/in\//);
   assert.match(rail, /href="https:\/\/github\.com\/Ayla711"/);
