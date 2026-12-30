@@ -62,4 +62,5 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --z-sticky: 20;
   --z-header: 40;
+  --z-skip-link: 100;
 }

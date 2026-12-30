@@ -37,7 +37,7 @@
 
 .skip-link {
   position: fixed;
-  z-index: 100;
+  z-index: var(--z-skip-link);
   top: var(--space-3);
   left: var(--space-3);
   padding: var(--space-3) var(--space-4);
