@@ -66,9 +66,11 @@
 <style>
   .rail-controls {
     display: flex;
-    /* The buttons are 2.75rem tall so they are easy to tap. Take the extra
-       height back so they do not stretch the heading's row, and the space
-       beside the last icon so it reaches the edge of the column. */
+    /* The buttons are 2.75rem square so they are easy to tap. Take back some
+       of the height so they stretch the heading's row less, and part of the
+       space beside the last icon so it sits closer to the edge of the column.
+       Taking back all of that space would make the narrowest pages scroll
+       sideways. */
     margin: -0.25rem -0.5rem -0.25rem 0;
   }
 
@@ -76,7 +78,7 @@
   .rail-playback {
     display: grid;
     place-items: center;
-    width: clamp(2.5rem, 6cqi, 2.75rem);
+    width: 2.75rem;
     height: 2.75rem;
     padding: 0;
     border: 0;
