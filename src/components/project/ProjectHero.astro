@@ -249,9 +249,14 @@ const chapters = isCoursework
     margin-top: var(--space-2);
   }
 
-  @media (min-width: 48rem) {
+  @media (min-width: 60rem) {
     .project-hero {
       padding-top: clamp(4rem, 8vw, 8rem);
+    }
+
+    .hero-heading {
+      grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 0.65fr);
+      gap: var(--space-12);
     }
 
     h1 {
@@ -270,13 +275,6 @@ const chapters = isCoursework
 
     .project-facts div:nth-child(n + 3) {
       border-top: 0;
-    }
-  }
-
-  @media (min-width: 60rem) {
-    .hero-heading {
-      grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 0.65fr);
-      gap: var(--space-12);
     }
   }
 </style>
