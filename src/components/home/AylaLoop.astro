@@ -274,11 +274,12 @@ const dot = letters[4];
 
 <style>
   .ayla-loop {
+    --loop-color: #3d527c;
     /* The original typeset name sets the width and baseline in every frame. */
     position: relative;
     display: inline-block;
     margin-inline-start: 0.04em;
-    color: #3d527c;
+    color: var(--loop-color);
     font-size: 1.78em;
     font-weight: 450;
     letter-spacing: -0.045em;
@@ -308,7 +309,7 @@ const dot = letters[4];
     border: 0;
     background: transparent;
     cursor: pointer;
-    color: #3d527c;
+    color: var(--loop-color);
   }
   button::after {
     content: "";
