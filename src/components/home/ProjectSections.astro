@@ -53,6 +53,8 @@ const { selectedProjects, otherProjects } = Astro.props;
 
 <style>
   .projects-section {
+    position: relative;
+    min-width: 0;
     padding-block: clamp(1.5rem, 3.6cqi, 2.25rem)
       calc(1.5 * var(--section-padding));
   }
@@ -63,13 +65,9 @@ const { selectedProjects, otherProjects } = Astro.props;
     padding-block: var(--section-padding) 2rem;
   }
 
-  .projects-section,
   .background-section {
     position: relative;
     min-width: 0;
-  }
-
-  .background-section {
     scroll-margin-top: var(--section-padding);
   }
 
