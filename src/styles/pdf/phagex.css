@@ -1,4 +1,3 @@
-/* ---------- PhageX ---------- */
 .pdf-case--phagex {
   --pdf-panel: linear-gradient(180deg, #e8f4fe 0%, #d7e9fa 100%);
 }
@@ -365,8 +364,6 @@
   grid-auto-rows: 1fr;
 }
 
-/* Three phones in one row, so the column is wide enough for its heading
-   and the phones start level with the glasses panel */
 /* Two phones over one beside the large glasses panel, as in the PDF */
 .pdf-case--phagex .phagex-hifi .pdf-col {
   justify-content: flex-start;
