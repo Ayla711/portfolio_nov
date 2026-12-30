@@ -330,8 +330,13 @@ const dot = letters[4];
     border-right: 0;
     opacity: 1;
   }
-  button:is(:hover, :focus-visible)::after {
+  button:focus-visible::after {
     opacity: 1;
+  }
+  @media (hover: hover) {
+    button:hover::after {
+      opacity: 1;
+    }
   }
 </style>
 
