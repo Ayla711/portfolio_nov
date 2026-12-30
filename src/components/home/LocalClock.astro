@@ -17,19 +17,22 @@ import { siteData } from "../../data/site";
         <path
           d={i % 3 === 0 ? "M30 4V8" : "M30 4V6"}
           transform={`rotate(${i * 30} 30 30)`}
-          stroke="#fff"
+          stroke="var(--color-surface)"
           stroke-opacity={i % 3 === 0 ? 1 : 0.6}
           stroke-width="1.5"
         />
       ))
     }
-    <g stroke="#fff" stroke-linecap="round">
+    <g stroke="var(--color-surface)" stroke-linecap="round">
       <path data-hour-hand d="M30 30V18" stroke-width="3"></path>
       <path data-minute-hand d="M30 30V11" stroke-width="2"></path>
     </g>
-    <path data-second-hand d="M30 36V7" stroke="#efbf89" stroke-width="1.5"
-    ></path>
-    <circle cx="30" cy="30" r="2.4" fill="#efbf89"></circle>
+    <path
+      data-second-hand
+      d="M30 36V7"
+      stroke="var(--color-amber)"
+      stroke-width="1.5"></path>
+    <circle cx="30" cy="30" r="2.4" fill="var(--color-amber)"></circle>
   </svg>
   <div>
     <div class="site-footer-clock">
@@ -111,7 +114,7 @@ import { siteData } from "../../data/site";
   .clock-face {
     width: 2.5rem;
     flex: none;
-    color: #27262c;
+    color: var(--color-ink);
   }
 
   .clock-face[data-pending] {
