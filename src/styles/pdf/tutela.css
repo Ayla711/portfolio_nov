@@ -777,10 +777,10 @@
   color: var(--tutela-violet);
 }
 
-/* The sketch panel and the summary band are one block in the PDF */
 /* As in the PDF, the SKETCH heading sits inside the panel's top-left corner */
 .pdf-case--tutela .tutela-sketch-chapter {
   position: relative;
+  padding-top: 0.5rem;
 }
 
 .pdf-case--tutela .tutela-sketch-chapter > h2 {
@@ -790,9 +790,9 @@
   z-index: 1;
 }
 
+/* The sketch panel and the summary band are one block in the PDF */
 .pdf-case--tutela .tutela-sketch-panel {
   display: grid;
-  margin-top: -2.5rem;
   overflow: hidden;
   border-radius: 1rem;
 }
