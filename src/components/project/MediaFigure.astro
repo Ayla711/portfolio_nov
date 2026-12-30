@@ -10,10 +10,12 @@ const { caption, label, size = "wide", maxWidth } = Astro.props;
 ---
 
 <figure
-  class:list={["media-figure", `media-figure--${size}`]}
-  style={maxWidth
-    ? { "max-width": `${maxWidth}px`, "margin-inline": "auto" }
-    : undefined}
+  class:list={[
+    "media-figure",
+    `media-figure--${size}`,
+    { "media-figure--capped": maxWidth },
+  ]}
+  style={maxWidth ? `--figure-max-width: ${maxWidth}px` : undefined}
 >
   <div class="media-frame"><slot /></div>
   {
@@ -33,6 +35,12 @@ const { caption, label, size = "wide", maxWidth } = Astro.props;
 
   .media-figure--reading {
     max-width: var(--reading-width);
+  }
+
+  /* The maxWidth prop: no wider than this, and centred. */
+  .media-figure--capped {
+    max-width: var(--figure-max-width);
+    margin-inline: auto;
   }
 
   .media-frame {
