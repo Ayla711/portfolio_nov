@@ -64,6 +64,8 @@ const { about, statement, focus } = profileData;
   }
 
   .intro .introduction {
+    /* Large letters start with a sliver of space; pull it back so the text
+       lines up with the column's edge. */
     margin-inline-start: -0.055em;
     color: var(--color-muted);
     font-size: calc(var(--intro-size) * 1.08);
@@ -167,6 +169,7 @@ const { about, statement, focus } = profileData;
 
     .focus {
       display: block;
+      /* The same edge alignment as .introduction. */
       margin: 0.3125rem 0 0 -0.035em;
       font-size: clamp(1.1875rem, 3cqi, 1.8125rem);
     }
