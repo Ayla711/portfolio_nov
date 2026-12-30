@@ -7,12 +7,12 @@
  *    h2 chapter, every bar title (| …) or chevron title (» …) is an h3, and
  *    smaller labels are h4. Text, cards, grids and images all start at the
  *    column's left edge; nothing floats centered in empty space.
- * 3. Content is arranged in columns the way the PDF arranges it, from 56rem
- *    up: .pdf-row puts two columns side by side (widths in --split), both
- *    columns share one top and one bottom edge, and a text column (.pdf-col)
- *    spreads its groups to meet the media column. Repeated items use
- *    .pdf-grid. Narrower screens stack a row's columns, and a grid has two
- *    columns from 36rem and one below that.
+ * 3. Content is arranged in columns the way the PDF arranges it, once the
+ *    article is 50.4rem wide: .pdf-row puts two columns side by side (widths
+ *    in --split), both columns share one top and one bottom edge, and a text
+ *    column (.pdf-col) spreads its groups to meet the media column. Repeated
+ *    items use .pdf-grid. A narrower article stacks a row's columns, and a
+ *    grid has two columns from 32.4rem and one below that.
  * 4. Images fill the cell they sit in; a cell's width sets the image size.
  * 5. One vertical rhythm: --pdf-space between blocks, --pdf-space-lg before
  *    a new subsection, a hairline between chapters.
@@ -34,6 +34,13 @@
 }
 
 .pdf-case {
+  /* The article is the container its layout answers to, in all four files:
+     32.4rem  room for two cards in a row, or a label beside its sentence
+     50.4rem  room for the two columns of a .pdf-row
+     These are the article's widths in a 36rem and a 56rem window; the two
+     gutters take 5vw each. */
+  container: pdf-case / inline-size;
+
   --pdf-ink: #14203a;
   --pdf-muted: #5b677b;
   --pdf-heading: #3a5785;
@@ -98,8 +105,8 @@
   border-top: 0;
 }
 
-/* Two short chapters, side by side from 56rem; each keeps its own h2 and
-   anchor */
+/* Two short chapters, side by side in an article of 50.4rem or more; each
+   keeps its own h2 and anchor */
 .pdf-case .pdf-chapter-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -324,7 +331,7 @@
 }
 
 /* "At a glance" summary panel. Not part of a PDF: add it only with the user's approval.
-   One row per item: a small-caps label above one sentence, beside it from 36rem. Keep each
+   One row per item: a small-caps label above one sentence, beside it in an article of 32.4rem or more. Keep each
    sentence under about 95 characters so it stays on one line in the 64rem column. */
 .pdf-case .pdf-glance {
   display: grid;
@@ -451,7 +458,9 @@
   border-radius: 0.5rem;
 }
 
-@media (min-width: 36rem) {
+/* The article is 32.4rem wide or more (see .pdf-case above): two cards fit in a
+   row. */
+@container pdf-case (min-width: 32.4rem) {
   .pdf-case .pdf-grid,
   .pdf-case ul.pdf-two-col {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -464,7 +473,9 @@
   }
 }
 
-@media (min-width: 56rem) {
+/* The article is 50.4rem wide or more (see .pdf-case above): the two columns of
+   a row fit side by side. */
+@container pdf-case (min-width: 50.4rem) {
   .pdf-case .pdf-chapter-row {
     grid-template-columns: var(--split, repeat(2, minmax(0, 1fr)));
     gap: var(--pdf-gap);

@@ -115,7 +115,7 @@
 }
 
 /* Focus-group findings as a band under the interview row: intro line, then
-   the two figures, side by side from 36rem */
+   the two figures, side by side in an article of 32.4rem or more */
 .pdf-case--phagex .phagex-stats--band {
   grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem var(--pdf-gap);
@@ -402,8 +402,8 @@
   background: var(--pdf-panel);
 }
 
-/* Avatar text above its 2x2 image; from 56rem side by side, closer together
-   than the Status/Logo group */
+/* Avatar text above its 2x2 image; in an article of 50.4rem or more side by
+   side, closer together than the Status/Logo group */
 .pdf-case--phagex .phagex-guide-avatar {
   display: flex;
   flex-direction: column;
@@ -492,16 +492,18 @@
   max-width: 22rem;
 }
 
-@media (min-width: 36rem) {
+/* The article is 32.4rem wide or more (see .pdf-case in shared.css): two
+   cards fit in a row. */
+@container pdf-case (min-width: 32.4rem) {
   .pdf-case--phagex .phagex-stats--band,
   .pdf-case--phagex .phagex-takeaways {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* Only between the two breakpoints: the persona chapter is full width there,
+/* Only between the two thresholds: the persona chapter is full width there,
    and wide enough for its cards to share one row. */
-@media (36rem <= width < 56rem) {
+@container pdf-case (32.4rem <= width < 50.4rem) {
   .pdf-case--phagex .phagex-personas {
     flex-direction: row;
   }
@@ -511,7 +513,9 @@
   }
 }
 
-@media (min-width: 56rem) {
+/* The article is 50.4rem wide or more (see .pdf-case in shared.css): the
+   two columns of a row fit side by side. */
+@container pdf-case (min-width: 50.4rem) {
   .pdf-case--phagex .phagex-people {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
