@@ -57,9 +57,11 @@ const { capabilities, chapters } = Astro.props;
       color var(--duration-fast) ease;
   }
 
-  .chapter-nav a:hover {
-    border-color: var(--color-line-strong);
-    color: var(--color-text-strong);
+  @media (hover: hover) {
+    .chapter-nav a:hover {
+      border-color: var(--color-line-strong);
+      color: var(--color-text-strong);
+    }
   }
 
   @media (min-width: 60rem) {
