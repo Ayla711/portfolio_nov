@@ -119,12 +119,6 @@ import { siteData } from "../../data/site";
     display: none;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    [data-second-hand] {
-      display: none;
-    }
-  }
-
   .local-clock-time {
     display: flex;
     align-items: baseline;
@@ -138,6 +132,12 @@ import { siteData } from "../../data/site";
   .local-clock-time time {
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-second-hand] {
+      display: none;
+    }
   }
 
   /* From 38rem the footer is a row (see SiteFooter), and the clock fits at
