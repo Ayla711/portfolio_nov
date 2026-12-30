@@ -11,7 +11,7 @@ const pageHtml = await readFile(pagePath, "utf8");
 
 test("PhageX detail hero renders the requested YouTube video instead of its cover image", () => {
   const heroMedia = pageHtml.match(
-    /<figure class="hero-media"[^>]*>([\s\S]*?)<\/figure>/,
+    /<figure class="project-hero-media"[^>]*>([\s\S]*?)<\/figure>/,
   );
 
   assert.ok(

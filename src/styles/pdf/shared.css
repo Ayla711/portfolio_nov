@@ -532,7 +532,7 @@
       var(--rail-margin);
   }
 
-  .pdf-page.has-rail .project-hero--pdf .hero-heading {
+  .pdf-page.has-rail .project-hero--pdf .project-hero-heading {
     width: min(100%, var(--rail-col));
   }
 
