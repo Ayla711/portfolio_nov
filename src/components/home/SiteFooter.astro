@@ -10,7 +10,7 @@ import { siteData } from "../../data/site";
       Say hello <ArrowUpRight />
     </a>
     <div class="contact-address">
-      <span id="contact-email">{siteData.email}</span>
+      <span id="contact-email" class="site-footer-email">{siteData.email}</span>
       <button
         type="button"
         data-copy-email
@@ -87,7 +87,7 @@ import { siteData } from "../../data/site";
     margin-top: 0.75rem;
   }
 
-  #contact-email {
+  .site-footer-email {
     user-select: all;
   }
 
@@ -130,7 +130,7 @@ import { siteData } from "../../data/site";
     transition: transform var(--duration-fast) ease;
   }
 
-  .site-footer-cta:target + .contact-address #contact-email,
+  .site-footer-cta:target + .contact-address .site-footer-email,
   .site-footer-cta:focus-visible {
     text-decoration: underline;
   }
