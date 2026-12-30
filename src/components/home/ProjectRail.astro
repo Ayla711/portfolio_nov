@@ -172,7 +172,7 @@ const { otherProjects } = Astro.props;
     position: relative;
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: calc(100% / 3);
+    grid-auto-columns: 100%;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     /* without this the cards scrolled out of view still widen the page */
@@ -248,15 +248,17 @@ const { otherProjects } = Astro.props;
     }
   }
 
-  @container (max-width: 51rem) {
+  /* From 32rem two projects fit in the row at a time. */
+  @container (min-width: 32rem) {
     .project-rail {
       grid-auto-columns: 50%;
     }
   }
 
-  @container (max-width: 32rem) {
+  /* From 51rem, three. */
+  @container (min-width: 51rem) {
     .project-rail {
-      grid-auto-columns: 100%;
+      grid-auto-columns: calc(100% / 3);
     }
   }
 </style>
