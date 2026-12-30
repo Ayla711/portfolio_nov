@@ -91,14 +91,16 @@
     fill: var(--color-background);
   }
 
-  .rail-skip:hover,
-  .rail-playback:hover {
-    color: var(--color-accent);
-  }
-
   .rail-playback:not(.paused) .play,
   .rail-playback.paused .pause,
   .rail-controls[hidden] {
     display: none;
+  }
+
+  @media (hover: hover) {
+    .rail-skip:hover,
+    .rail-playback:hover {
+      color: var(--color-accent);
+    }
   }
 </style>
