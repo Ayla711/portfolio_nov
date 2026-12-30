@@ -32,6 +32,9 @@ const { about, statement, focus } = profileData;
 
 <style>
   .intro {
+    --intro-emphasis-color: #19293c;
+    --intro-link-color: #414f82;
+    --intro-link-active-color: #172a50;
     --intro-size: clamp(1.0625rem, 7cqi, 1.375rem);
     --grain-inset: calc(
         -1 * (var(--header-height, 4rem) + var(--intro-offset, 3rem) + 2px)
@@ -71,7 +74,7 @@ const { about, statement, focus } = profileData;
   }
 
   .focus {
-    color: #19293c;
+    color: var(--intro-emphasis-color);
     font-weight: 540;
     letter-spacing: -0.022em;
   }
@@ -85,7 +88,7 @@ const { about, statement, focus } = profileData;
     align-items: center;
     min-height: 2.75rem;
     margin-top: 0.25rem;
-    color: #414f82;
+    color: var(--intro-link-color);
     font-size: clamp(0.875rem, 1.7cqi, 1rem);
     line-height: 1.4;
     font-weight: 500;
@@ -113,7 +116,7 @@ const { about, statement, focus } = profileData;
   }
 
   .availability:focus-visible {
-    color: #172a50;
+    color: var(--intro-link-active-color);
   }
 
   .availability:focus-visible span {
@@ -128,7 +131,7 @@ const { about, statement, focus } = profileData;
 
   @media (hover: hover) {
     .availability:hover {
-      color: #172a50;
+      color: var(--intro-link-active-color);
     }
 
     .availability:hover span {
