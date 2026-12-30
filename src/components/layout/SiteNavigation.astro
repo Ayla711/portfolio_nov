@@ -151,14 +151,6 @@ const sections = [
     transform: translate(var(--active-x, 0px), var(--active-y, 0px));
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    :global(.home) .site-navigation[data-moving]::after {
-      transition:
-        transform 240ms var(--ease-out),
-        width 240ms var(--ease-out);
-    }
-  }
-
   :global(.home) a {
     font-weight: 500;
     border-bottom: 0;
@@ -166,6 +158,14 @@ const sections = [
 
   :global(.home) a[aria-current="location"] {
     color: var(--color-accent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.home) .site-navigation[data-moving]::after {
+      transition:
+        transform 240ms var(--ease-out),
+        width 240ms var(--ease-out);
+    }
   }
 
   @media (hover: hover) {
