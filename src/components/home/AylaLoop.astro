@@ -1,21 +1,21 @@
 ---
-import {
+import { aylaLoop } from "../../data/ayla-loop";
+import { bowlKeys, loopTracks } from "../../utils/ayla-loop-keyframes";
+
+const {
+  bowlTurns,
   catFrame,
   catStroke,
   cheeks,
   detailStroke,
   eyes,
-  letters,
-  wordFrame,
-} from "../../data/ayla-loop";
-import {
-  bowlKeys,
   flow,
   gentle,
+  letters,
   settle,
-  tilt,
-  track,
-} from "../../utils/ayla-loop-keyframes";
+  wordFrame,
+} = aylaLoop;
+const { track, tilt } = loopTracks(aylaLoop.duration, gentle);
 
 // The ears fold back briefly, then follow the tilt a fraction late.
 const ears = [
@@ -157,7 +157,7 @@ const dot = letters[4];
                           {...track(
                             from,
                             i === 3 && j === 1
-                              ? bowlKeys(from, to, start, back)
+                              ? bowlKeys(from, bowlTurns, to, start, back)
                               : [
                                   [start, from],
                                   [start + 1.03, to, flow],

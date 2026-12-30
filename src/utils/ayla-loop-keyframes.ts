@@ -1,14 +1,8 @@
 // Turns the timed poses of the name loop in
 // src/components/home/AylaLoop.astro into SVG animation attributes.
 
-import { bowlTurns } from "../data/ayla-loop";
-
 // Each key gives the arrival time in seconds, pose and easing into that pose.
 // The first and last poses are identical, including when the browser loops.
-const duration = 8;
-export const gentle = ".42 0 .48 1";
-export const flow = ".38 0 .32 1";
-export const settle = ".24 0 .26 1";
 type Key = [time: number, value: string | number, spline?: string];
 
 // Smooth the tip's change of direction between the hand-drawn poses.
@@ -16,14 +10,13 @@ type Key = [time: number, value: string | number, spline?: string];
 // Reflect the neighbours at either end for zero speed on the two holds.
 export function bowlKeys(
   from: string,
+  turns: readonly string[],
   to: string,
   start: number,
   back: number,
 ): Key[] {
   const number = /-?[\d.]+/g;
-  const poses = [from, ...bowlTurns, to].map((d) =>
-    d.match(number)!.map(Number),
-  );
+  const poses = [from, ...turns, to].map((d) => d.match(number)!.map(Number));
   const steps = 6;
   const frames = [from];
   for (let i = 0; i < poses.length - 1; i++) {
@@ -57,24 +50,29 @@ export function bowlKeys(
   return [...run(start, 1.03, frames), ...run(back, 0.96, frames.reverse())];
 }
 
-export function track(rest: string | number, keys: Key[]) {
-  const frames: Key[] = [[0, rest], ...keys, [duration, rest]];
-  return {
-    dur: `${duration}s`,
-    repeatCount: "indefinite",
-    calcMode: "spline",
-    values: frames.map(([, value]) => value).join(";"),
-    keyTimes: frames.map(([t]) => +(t / duration).toFixed(5)).join(";"),
-    keySplines: frames
-      .slice(1)
-      .map(([, , curve]) => curve ?? gentle)
-      .join(";"),
-  };
-}
+// `duration` is one cycle in seconds; `easing` is used by the keys that name none.
+export function loopTracks(duration: number, easing: string) {
+  function track(rest: string | number, keys: Key[]) {
+    const frames: Key[] = [[0, rest], ...keys, [duration, rest]];
+    return {
+      dur: `${duration}s`,
+      repeatCount: "indefinite",
+      calcMode: "spline",
+      values: frames.map(([, value]) => value).join(";"),
+      keyTimes: frames.map(([t]) => +(t / duration).toFixed(5)).join(";"),
+      keySplines: frames
+        .slice(1)
+        .map(([, , curve]) => curve ?? easing)
+        .join(";"),
+    };
+  }
 
-export function tilt(centre: string, keys: [number, number][]) {
-  return track(
-    "0 " + centre,
-    keys.map(([t, deg]) => [t, deg + " " + centre]),
-  );
+  function tilt(centre: string, keys: [number, number][]) {
+    return track(
+      "0 " + centre,
+      keys.map(([t, deg]) => [t, deg + " " + centre]),
+    );
+  }
+
+  return { track, tilt };
 }
