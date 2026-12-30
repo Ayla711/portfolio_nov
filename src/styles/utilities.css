@@ -35,11 +35,6 @@
     border-color var(--duration-fast) ease;
 }
 
-.text-link:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-}
-
 .skip-link {
   position: fixed;
   z-index: 100;
@@ -116,4 +111,11 @@
 
 [data-grain="wash"]::after {
   mask-image: radial-gradient(var(--wash-shape), #0005, #000 60%);
+}
+
+@media (hover: hover) {
+  .text-link:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
 }

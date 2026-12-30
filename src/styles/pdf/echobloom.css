@@ -158,10 +158,6 @@
   color: inherit;
 }
 
-.pdf-case--echobloom .eb-links a:hover {
-  background: var(--pdf-line);
-}
-
 /* App concept: the poster's three-screen panel, centred */
 .pdf-case--echobloom .eb-app {
   width: min(100%, 34rem);
@@ -238,8 +234,14 @@
   text-decoration: none;
 }
 
-.pdf-case--echobloom .eb-button:hover {
-  background: var(--pdf-blue);
+@media (hover: hover) {
+  .pdf-case--echobloom .eb-links a:hover {
+    background: var(--pdf-line);
+  }
+
+  .pdf-case--echobloom .eb-button:hover {
+    background: var(--pdf-blue);
+  }
 }
 
 /* The article is 32.4rem wide or more (see .pdf-case in shared.css): two

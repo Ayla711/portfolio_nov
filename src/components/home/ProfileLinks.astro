@@ -130,11 +130,11 @@ import { siteData } from "../../data/site";
     clip-path: inset(50%);
   }
 
-  .profile-links a:is(:hover, :focus-visible) {
+  .profile-links a:focus-visible {
     color: var(--color-accent);
   }
 
-  .profile-links a:is(:hover, :focus-visible) span {
+  .profile-links a:focus-visible span {
     text-decoration: underline;
     text-underline-offset: 0.25em;
     text-decoration-thickness: 1px;
@@ -145,6 +145,18 @@ import { siteData } from "../../data/site";
     height: 1.125rem;
     flex-shrink: 0;
     color: var(--color-accent);
+  }
+
+  @media (hover: hover) {
+    .profile-links a:hover {
+      color: var(--color-accent);
+    }
+
+    .profile-links a:hover span {
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+      text-decoration-thickness: 1px;
+    }
   }
 
   /* The collapsed rail is 3rem wide. From 4rem the rail is open and each

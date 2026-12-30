@@ -41,14 +41,16 @@ const isOther = homeSection === "others";
     transition: color var(--duration-fast) ease;
   }
 
-  .project-bar a:hover {
-    color: var(--color-accent);
-  }
-
   .project-brand {
     font-family: var(--font-display);
     letter-spacing: 0.08em;
     text-transform: uppercase;
+  }
+
+  @media (hover: hover) {
+    .project-bar a:hover {
+      color: var(--color-accent);
+    }
   }
 
   @media (min-width: 38rem) {

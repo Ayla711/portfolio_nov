@@ -106,10 +106,6 @@ import { siteData } from "../../data/site";
     text-underline-offset: 0.2em;
   }
 
-  [data-copy-email]:hover {
-    color: var(--color-text-strong);
-  }
-
   .copy-status {
     font-size: 0.8125rem;
   }
@@ -133,12 +129,26 @@ import { siteData } from "../../data/site";
   }
 
   .site-footer-cta:target + .contact-address #contact-email,
-  .site-footer-cta:is(:hover, :focus-visible) {
+  .site-footer-cta:focus-visible {
     text-decoration: underline;
   }
 
-  .site-footer-cta:is(:hover, :focus-visible) :global(svg) {
+  .site-footer-cta:focus-visible :global(svg) {
     transform: translate(0.08em, -0.08em);
+  }
+
+  @media (hover: hover) {
+    [data-copy-email]:hover {
+      color: var(--color-text-strong);
+    }
+
+    .site-footer-cta:hover {
+      text-decoration: underline;
+    }
+
+    .site-footer-cta:hover :global(svg) {
+      transform: translate(0.08em, -0.08em);
+    }
   }
 
   /* From 38rem the contact details and the clock fit side by side. */

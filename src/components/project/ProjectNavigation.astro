@@ -90,7 +90,7 @@ const { previousProject, nextProject, homeSection = "projects" } = Astro.props;
     text-decoration: none;
   }
 
-  a:is(:hover, :focus-visible) {
+  a:focus-visible {
     text-decoration: underline;
     text-underline-offset: 0.22em;
     text-decoration-thickness: 1px;
@@ -151,6 +151,14 @@ const { previousProject, nextProject, homeSection = "projects" } = Astro.props;
   .direct-links .back-link {
     gap: 0.6em;
     margin-right: auto;
+  }
+
+  @media (hover: hover) {
+    a:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.22em;
+      text-decoration-thickness: 1px;
+    }
   }
 
   @media (min-width: 38rem) {

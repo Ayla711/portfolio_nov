@@ -134,11 +134,6 @@ const sections = [
     transition: color var(--duration-fast) ease;
   }
 
-  a:hover {
-    color: var(--color-text-strong);
-    border-bottom-color: var(--color-accent);
-  }
-
   :global(.home) .site-navigation {
     position: relative;
     justify-content: flex-end;
@@ -171,6 +166,13 @@ const sections = [
 
   :global(.home) a[aria-current="location"] {
     color: var(--color-accent);
+  }
+
+  @media (hover: hover) {
+    a:hover {
+      color: var(--color-text-strong);
+      border-bottom-color: var(--color-accent);
+    }
   }
 
   @media (min-width: 38rem) {

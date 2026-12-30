@@ -67,26 +67,31 @@
       background-color var(--duration-fast) ease;
   }
 
-  .profile-toggle:is(:hover, :focus-visible) svg {
-    background-color: var(--color-surface-soft);
-    box-shadow: 0 0 0 6px var(--color-surface-soft);
-  }
-
   .profile-toggle:focus-visible {
     outline: none;
+    color: var(--color-text-strong);
   }
 
   .profile-toggle:focus-visible svg {
     outline: 2px solid var(--color-accent);
     outline-offset: 7px;
+    background-color: var(--color-surface-soft);
+    box-shadow: 0 0 0 6px var(--color-surface-soft);
   }
 
   .profile-toggle[aria-expanded="false"] svg {
     transform: scaleX(-1);
   }
 
-  .profile-toggle:is(:hover, :focus-visible) {
-    color: var(--color-text-strong);
+  @media (hover: hover) {
+    .profile-toggle:hover {
+      color: var(--color-text-strong);
+    }
+
+    .profile-toggle:hover svg {
+      background-color: var(--color-surface-soft);
+      box-shadow: 0 0 0 6px var(--color-surface-soft);
+    }
   }
 
   /* The wide column gap leaves room for a control beside the portrait. */

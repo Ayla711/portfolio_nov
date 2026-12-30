@@ -397,11 +397,6 @@
   border-radius: 0.5rem;
 }
 
-.pdf-case a.pdf-zoom:hover img {
-  outline: 2px solid var(--pdf-line);
-  outline-offset: 3px;
-}
-
 .pdf-case figcaption {
   color: var(--pdf-muted);
   font-size: 0.8125rem;
@@ -456,6 +451,13 @@
   width: 100%;
   height: auto;
   border-radius: 0.5rem;
+}
+
+@media (hover: hover) {
+  .pdf-case a.pdf-zoom:hover img {
+    outline: 2px solid var(--pdf-line);
+    outline-offset: 3px;
+  }
 }
 
 /* The article is 32.4rem wide or more (see .pdf-case above): two cards fit in a

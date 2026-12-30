@@ -142,10 +142,6 @@ const initials = profileData.name
     content: attr(data-short-name);
   }
 
-  .wordmark:hover {
-    color: var(--color-accent);
-  }
-
   .education {
     display: none;
     margin-top: 0.375rem;
@@ -165,10 +161,6 @@ const initials = profileData.name
     text-decoration: none;
   }
 
-  .education a:hover {
-    text-decoration: underline;
-  }
-
   .personal-signature {
     display: none;
     margin-top: var(--profile-space);
@@ -177,6 +169,16 @@ const initials = profileData.name
       brightness(0.85);
     height: auto;
     justify-self: center;
+  }
+
+  @media (hover: hover) {
+    .wordmark:hover {
+      color: var(--color-accent);
+    }
+
+    .education a:hover {
+      text-decoration: underline;
+    }
   }
 
   /* The collapsed rail is 3rem wide. From 4rem the rail is open: the full
