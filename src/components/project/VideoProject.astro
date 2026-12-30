@@ -89,6 +89,7 @@ const isOther = data.homeSection === "others";
 
 <style>
   .video-project {
+    --play-button-shadow-color: rgb(0 0 0 / 20%);
     display: grid;
     gap: 1.25rem;
     width: min(100%, 70rem);
@@ -153,11 +154,11 @@ const isOther = data.homeSection === "others";
     place-items: center;
     width: clamp(3rem, 6vw, 4.5rem);
     aspect-ratio: 1;
-    border: 2px solid #fff;
+    border: 2px solid var(--color-surface);
     border-radius: 50%;
     background: var(--color-accent);
-    color: #fff;
-    box-shadow: 0 4px 20px rgb(0 0 0 / 20%);
+    color: var(--color-surface);
+    box-shadow: 0 4px 20px var(--play-button-shadow-color);
   }
 
   .play-button svg {

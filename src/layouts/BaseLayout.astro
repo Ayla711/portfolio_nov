@@ -19,6 +19,9 @@ const personalMarkPath = getPersonalMarkPath(resolve("public"));
 const socialImage = siteData.socialImagePath
   ? absoluteUrl(siteData.socialImagePath, Astro.site)
   : undefined;
+// A meta tag cannot use CSS variables, so these repeat the values of
+// --color-surface (the homepage background) and --color-background.
+const themeColor = home ? "#ffffff" : "#fafbfd";
 ---
 
 <!doctype html>
@@ -27,7 +30,7 @@ const socialImage = siteData.socialImagePath
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content={home ? "#ffffff" : "#fafbfd"} />
+    <meta name="theme-color" content={themeColor} />
     {
       personalMarkPath && (
         <link

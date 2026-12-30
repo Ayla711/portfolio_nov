@@ -210,6 +210,7 @@ const { otherProjects } = Astro.props;
 
   /* Keep the position control below the captions, clear of the transport. */
   .rail-dots {
+    --rail-dot-color: #81889a;
     display: flex;
     justify-content: center;
     margin: clamp(1rem, 3cqi, 2rem) auto 0;
@@ -229,13 +230,13 @@ const { otherProjects } = Astro.props;
   .rail-dots :global(.rail-dot)::before {
     content: "";
     height: 2px;
-    background: var(--color-line-strong);
+    background: var(--rail-dot-color);
     transition: background-color var(--duration-fast) ease;
   }
 
   .rail-dots :global(.rail-dot.is-active)::before {
     height: 3px;
-    background: #27262c;
+    background: var(--color-ink);
   }
 
   @media (prefers-reduced-motion: no-preference) {
