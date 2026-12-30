@@ -98,7 +98,7 @@
 
 .pdf-case .pdf-chapter {
   padding-block: 3rem;
-  border-top: 1px solid var(--color-line);
+  border-top: var(--line);
 }
 
 .pdf-case .pdf-chapter:first-child {
@@ -113,7 +113,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
   padding-block: 3rem;
-  border-top: 1px solid var(--color-line);
+  border-top: var(--line);
 }
 
 .pdf-case .pdf-chapter-row > .pdf-chapter {
@@ -126,7 +126,7 @@
 .pdf-case .pdf-chapter-row > .pdf-chapter + .pdf-chapter {
   margin-top: 3rem;
   padding-top: 3rem;
-  border-top: 1px solid var(--color-line);
+  border-top: var(--line);
 }
 
 /* Headings sit closer to the text they introduce than the gap between blocks. */
