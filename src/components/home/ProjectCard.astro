@@ -29,7 +29,6 @@ const action = external
 
 <article
   class="project-card"
-  data-project-summary
   data-project-card
   data-project-id={project.id}
   aria-labelledby={titleId}
@@ -42,7 +41,12 @@ const action = external
     aria-labelledby={hasLink ? titleId : undefined}
     aria-describedby={hasLink ? `action-${project.id}` : undefined}
   >
-    <div class:list={["cover", { "film-frame": filmFrame !== undefined }]}>
+    <div
+      class:list={[
+        "project-card-cover",
+        { "project-card-cover--film": filmFrame !== undefined },
+      ]}
+    >
       <div class="project-card-media">
         <Image
           src={data.cover}
@@ -55,7 +59,7 @@ const action = external
 
       {
         filmFrame !== undefined && (
-          <div class="film-code">
+          <div class="project-card-film-code">
             <span aria-hidden="true">{String(filmFrame).padStart(2, "0")}</span>
             <span>{data.year}</span>
           </div>
@@ -68,7 +72,7 @@ const action = external
         <h3 id={titleId}>{data.title}</h3>
         {
           hasLink && (
-            <span class="case-link" id={`action-${project.id}`}>
+            <span class="project-card-link" id={`action-${project.id}`}>
               <span>{action}</span> <ArrowUpRight />
             </span>
           )
@@ -122,7 +126,7 @@ const action = external
     object-fit: cover;
   }
 
-  .film-frame {
+  .project-card-cover--film {
     --film-margin: clamp(0.5rem, 3cqi, 0.875rem);
     position: relative;
     isolation: isolate;
@@ -130,8 +134,8 @@ const action = external
     color: var(--color-amber);
   }
 
-  .film-frame::before,
-  .film-frame::after {
+  .project-card-cover--film::before,
+  .project-card-cover--film::after {
     content: "";
     display: block;
     height: clamp(1.125rem, 7.5cqi, 1.625rem);
@@ -140,12 +144,12 @@ const action = external
       repeat-x;
   }
 
-  .film-frame .project-card-media {
+  .project-card-cover--film .project-card-media {
     margin-inline: var(--film-margin);
     border-radius: 0.15rem;
   }
 
-  .film-code {
+  .project-card-film-code {
     display: flex;
     justify-content: space-between;
     padding: 0.32rem var(--film-margin) 0;
@@ -155,7 +159,7 @@ const action = external
 
   /* Both frame pseudo-elements draw perforations. Put the grain behind
      the frame contents, using the frame as the containing block. */
-  .film-code::before {
+  .project-card-film-code::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -166,7 +170,7 @@ const action = external
     opacity: 0.22;
   }
 
-  .film-code span:first-child::after {
+  .project-card-film-code span:first-child::after {
     content: "";
     display: inline-block;
     border-block: 0.28em solid transparent;
@@ -174,12 +178,12 @@ const action = external
     margin-left: 0.45em;
   }
 
-  .film-frame + .project-card-body {
+  .project-card-cover--film + .project-card-body {
     padding-inline: clamp(0.5rem, 3cqi, 0.875rem);
     grid-template-rows: auto 1fr;
   }
 
-  a.project-card-content:has(.film-frame):focus-visible {
+  a.project-card-content:has(.project-card-cover--film):focus-visible {
     outline-offset: -2px;
   }
 
@@ -228,7 +232,7 @@ const action = external
     line-height: 1.5;
   }
 
-  .case-link {
+  .project-card-link {
     display: inline-flex;
     flex: none;
     gap: 0.4rem;
@@ -238,13 +242,13 @@ const action = external
     font-weight: 500;
   }
 
-  .case-link :global(svg) {
+  .project-card-link :global(svg) {
     width: 1.1em;
     height: 1.1em;
     transition: transform var(--duration-medium) var(--ease-out);
   }
 
-  .case-link span {
+  .project-card-link span {
     /* Cards under 24rem have room for the arrow only. The label stays in the
        page for screen readers. */
     position: absolute;
@@ -252,6 +256,7 @@ const action = external
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
+    white-space: nowrap;
 
     text-decoration: underline;
     text-underline-offset: 0.25em;
@@ -259,22 +264,22 @@ const action = external
     transition: text-decoration-color var(--duration-fast) ease;
   }
 
-  a.project-card-content:focus-visible .case-link span {
+  a.project-card-content:focus-visible .project-card-link span {
     text-decoration-color: currentColor;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    a.project-card-content:focus-visible .case-link :global(svg) {
-      transform: translate(0.16em, -0.16em);
-    }
   }
 
   a.project-card-content:focus-visible h3 {
     color: var(--color-accent);
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    a.project-card-content:focus-visible .project-card-link :global(svg) {
+      transform: translate(0.16em, -0.16em);
+    }
+  }
+
   @media (hover: hover) {
-    a.project-card-content:hover .case-link span {
+    a.project-card-content:hover .project-card-link span {
       text-decoration-color: currentColor;
     }
 
@@ -284,15 +289,17 @@ const action = external
   }
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    a.project-card-content:hover .case-link :global(svg) {
+    a.project-card-content:hover .project-card-link :global(svg) {
       transform: translate(0.16em, -0.16em);
     }
 
-    .cover:not(.film-frame) :global(img) {
+    .project-card-cover:not(.project-card-cover--film) :global(img) {
       transition: transform 420ms var(--ease-out);
     }
 
-    a.project-card-content:hover .cover:not(.film-frame) :global(img) {
+    a.project-card-content:hover
+      .project-card-cover:not(.project-card-cover--film)
+      :global(img) {
       transform: scale(1.025);
     }
   }
@@ -325,12 +332,13 @@ const action = external
       font-size: 1rem;
     }
 
-    .case-link span {
+    .project-card-link span {
       position: static;
       width: auto;
       height: auto;
       overflow: visible;
       clip-path: none;
+      white-space: normal;
     }
   }
 </style>

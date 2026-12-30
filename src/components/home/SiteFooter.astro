@@ -10,7 +10,7 @@ import { siteData } from "../../data/site";
       Say hello <ArrowUpRight />
     </a>
     <div class="contact-address">
-      <span id="contact-email">{siteData.email}</span>
+      <span id="contact-email" class="site-footer-email">{siteData.email}</span>
       <button
         type="button"
         data-copy-email
@@ -87,13 +87,15 @@ import { siteData } from "../../data/site";
     margin-top: 0.75rem;
   }
 
-  #contact-email {
+  .site-footer-email {
     user-select: all;
   }
 
   [data-copy-email] {
     min-width: 3.25rem;
     min-height: 2.75rem;
+    /* The button is 2.75rem tall so it is easy to tap. Take the extra height
+       back so it does not stretch the line the address is on. */
     margin-block: -0.65rem;
     padding: 0;
     border: 0;
@@ -128,7 +130,7 @@ import { siteData } from "../../data/site";
     transition: transform var(--duration-fast) ease;
   }
 
-  .site-footer-cta:target + .contact-address #contact-email,
+  .site-footer-cta:target + .contact-address .site-footer-email,
   .site-footer-cta:focus-visible {
     text-decoration: underline;
   }

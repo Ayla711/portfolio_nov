@@ -1,21 +1,21 @@
 ---
-import {
+import { aylaLoop } from "../../data/ayla-loop";
+import { bowlKeys, loopTracks } from "../../utils/ayla-loop-keyframes";
+
+const {
+  bowlTurns,
   catFrame,
   catStroke,
   cheeks,
   detailStroke,
   eyes,
-  letters,
-  wordFrame,
-} from "../../data/ayla-loop";
-import {
-  bowlKeys,
   flow,
   gentle,
+  letters,
   settle,
-  tilt,
-  track,
-} from "../../utils/ayla-loop-keyframes";
+  wordFrame,
+} = aylaLoop;
+const { track, tilt } = loopTracks(aylaLoop.duration, gentle);
 
 // The ears fold back briefly, then follow the tilt a fraction late.
 const ears = [
@@ -157,7 +157,7 @@ const dot = letters[4];
                           {...track(
                             from,
                             i === 3 && j === 1
-                              ? bowlKeys(from, to, start, back)
+                              ? bowlKeys(from, bowlTurns, to, start, back)
                               : [
                                   [start, from],
                                   [start + 1.03, to, flow],
@@ -294,14 +294,6 @@ const dot = letters[4];
     height: 100%;
     overflow: visible;
   }
-  @media (prefers-reduced-motion: reduce) {
-    .name-text {
-      opacity: 1;
-    }
-    svg {
-      display: none;
-    }
-  }
   button {
     position: absolute;
     inset: 0;
@@ -309,16 +301,15 @@ const dot = letters[4];
     border: 0;
     background: transparent;
     cursor: pointer;
-    color: var(--loop-color);
   }
   button::after {
     content: "";
     position: absolute;
     right: 1%;
     bottom: 4%;
-    width: 3px;
-    height: 10px;
-    border-inline: 2px solid;
+    width: 0.1875rem;
+    height: 0.625rem;
+    border-inline: 0.125rem solid;
     box-sizing: content-box;
     opacity: 0;
     transition: opacity var(--duration-fast);
@@ -326,13 +317,21 @@ const dot = letters[4];
   button[data-paused]::after {
     width: 0;
     height: 0;
-    border: 5px solid transparent;
-    border-left: 8px solid;
+    border: 0.3125rem solid transparent;
+    border-left: 0.5rem solid;
     border-right: 0;
     opacity: 1;
   }
   button:focus-visible::after {
     opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .name-text {
+      opacity: 1;
+    }
+    svg {
+      display: none;
+    }
   }
   @media (hover: hover) {
     button:hover::after {

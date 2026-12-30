@@ -3,7 +3,7 @@
  * Sticky left-hand rail for PDF-based detail pages (plan §7.2.8).
  * Lists a handful of reading stops (pdfPage.rail); sections that are not
  * listed keep the previous stop highlighted, so the rail always shows where
- * the reader is. Hidden below 72rem, where the hero's chapter chips serve.
+ * the reader is. Hidden below 74rem.
  */
 interface Props {
   items: { id: string; label: string }[];
@@ -117,7 +117,7 @@ const { items } = Astro.props;
 <style>
   .chapter-rail {
     width: 8rem;
-    /* hidden until the page grid places it (see src/styles/pdf/shared.css) */
+    /* From 74rem src/styles/pdf/shared.css places it in the left margin. */
     display: none;
   }
 

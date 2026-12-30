@@ -47,17 +47,13 @@ const { capabilities, chapters } = Astro.props;
     text-decoration: none;
   }
 
-  .chapter-nav {
-    justify-content: flex-start;
-  }
-
-  .chapter-nav a {
-    transition:
-      border-color var(--duration-fast) ease,
-      color var(--duration-fast) ease;
-  }
-
   @media (hover: hover) {
+    .chapter-nav a {
+      transition:
+        border-color var(--duration-fast) ease,
+        color var(--duration-fast) ease;
+    }
+
     .chapter-nav a:hover {
       border-color: var(--color-line-strong);
       color: var(--color-text-strong);

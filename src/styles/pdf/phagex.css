@@ -1,4 +1,3 @@
-/* ---------- PhageX ---------- */
 .pdf-case--phagex {
   --pdf-panel: linear-gradient(180deg, #e8f4fe 0%, #d7e9fa 100%);
 }
@@ -115,7 +114,8 @@
 }
 
 /* Focus-group findings as a band under the interview row: intro line, then
-   the two figures, side by side in an article of 32.4rem or more */
+   the two figures, side by side in an article of 32.4rem or more.
+   Closer to the note above it than the gap between blocks. */
 .pdf-case--phagex .phagex-stats--band {
   grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem var(--pdf-gap);
@@ -150,11 +150,11 @@
   color: var(--pdf-muted);
 }
 
-.pdf-case--phagex #persona {
+.pdf-case--phagex .phagex-persona-chapter {
   grid-template-rows: auto 1fr;
 }
 
-.pdf-case--phagex #stakeholder-map {
+.pdf-case--phagex .phagex-stakeholder-map-chapter {
   align-content: space-between;
 }
 
@@ -340,21 +340,31 @@
 
 /* The left grid and the right column share one height; the right column's
    two items each take one row so they line up with the left rows */
-.pdf-case--phagex #how-it-works > .pdf-row:first-of-type .pdf-col,
-.pdf-case--phagex #how-it-works > .pdf-row:first-of-type .pdf-block {
+.pdf-case--phagex
+  .phagex-how-it-works-chapter
+  > .pdf-row:first-of-type
+  .pdf-col,
+.pdf-case--phagex
+  .phagex-how-it-works-chapter
+  > .pdf-row:first-of-type
+  .pdf-block {
   height: 100%;
 }
 
-.pdf-case--phagex #how-it-works > .pdf-row:first-of-type .pdf-block {
+.pdf-case--phagex
+  .phagex-how-it-works-chapter
+  > .pdf-row:first-of-type
+  .pdf-block {
   grid-template-rows: auto 1fr;
 }
 
-.pdf-case--phagex #how-it-works > .pdf-row:first-of-type .phagex-shots {
+.pdf-case--phagex
+  .phagex-how-it-works-chapter
+  > .pdf-row:first-of-type
+  .phagex-shots {
   grid-auto-rows: 1fr;
 }
 
-/* Three phones in one row, so the column is wide enough for its heading
-   and the phones start level with the glasses panel */
 /* Two phones over one beside the large glasses panel, as in the PDF */
 .pdf-case--phagex .phagex-hifi .pdf-col {
   justify-content: flex-start;

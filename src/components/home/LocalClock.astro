@@ -35,13 +35,11 @@ import { siteData } from "../../data/site";
     <circle cx="30" cy="30" r="2.4" fill="var(--color-amber)"></circle>
   </svg>
   <div>
-    <div class="site-footer-clock">
+    <div class="local-clock-time">
       <span>Ann Arbor, MI</span>
       <time data-local-clock data-time-zone={siteData.footerTimeZone}></time>
     </div>
-    <span
-      class="site-footer-status"
-      data-footer-status={JSON.stringify(siteData.footerStatuses)}
+    <span data-footer-status={JSON.stringify(siteData.footerStatuses)}
       >{siteData.footerStatuses[0].text}</span
     >
   </div>
@@ -121,13 +119,7 @@ import { siteData } from "../../data/site";
     display: none;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    [data-second-hand] {
-      display: none;
-    }
-  }
-
-  .site-footer-clock {
+  .local-clock-time {
     display: flex;
     align-items: baseline;
     flex-wrap: wrap;
@@ -137,9 +129,15 @@ import { siteData } from "../../data/site";
     font-weight: 550;
   }
 
-  .site-footer-clock time {
+  .local-clock-time time {
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-second-hand] {
+      display: none;
+    }
   }
 
   /* From 38rem the footer is a row (see SiteFooter), and the clock fits at

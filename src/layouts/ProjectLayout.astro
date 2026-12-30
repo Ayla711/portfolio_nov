@@ -41,7 +41,7 @@ const { title, description, canonicalPath, compact = false } = Astro.props;
     padding-top: clamp(2rem, 4vw, 3.5rem);
   }
 
-  .project-layout--compact :global(.hero-heading) {
+  .project-layout--compact :global(.project-hero-heading) {
     width: min(100%, 64rem);
     justify-self: center;
     gap: 1rem;
@@ -49,11 +49,11 @@ const { title, description, canonicalPath, compact = false } = Astro.props;
     align-items: center;
   }
 
-  .project-layout--compact :global(.hero-heading > div) {
+  .project-layout--compact :global(.project-hero-heading > div) {
     display: contents;
   }
 
-  .project-layout--compact :global(.hero-heading .eyebrow) {
+  .project-layout--compact :global(.project-hero-heading .eyebrow) {
     grid-column: 1 / -1;
   }
 
@@ -73,14 +73,14 @@ const { title, description, canonicalPath, compact = false } = Astro.props;
     overflow-wrap: anywhere;
   }
 
-  .project-layout--compact :global(.hero-summary) {
+  .project-layout--compact :global(.project-hero-summary) {
     max-width: none;
     margin: 0;
     text-align: left;
     font-size: clamp(1.125rem, 1.5vw, 1.5rem);
   }
 
-  .project-layout--compact :global(.hero-media) {
+  .project-layout--compact :global(.project-hero-media) {
     position: relative;
     width: min(100%, 64rem);
     justify-self: center;
@@ -90,15 +90,15 @@ const { title, description, canonicalPath, compact = false } = Astro.props;
 
   /* An image hero keeps the image's own 16:10 frame; the 16:9 frame above is
      for YouTube embeds. */
-  .project-layout--compact :global(.hero-media:has(img)) {
+  .project-layout--compact :global(.project-hero-media:has(img)) {
     aspect-ratio: 16 / 10;
   }
 
-  .project-layout--compact :global(.hero-media img) {
+  .project-layout--compact :global(.project-hero-media img) {
     height: 100%;
   }
 
-  .project-layout--compact :global(.hero-media iframe) {
+  .project-layout--compact :global(.project-hero-media iframe) {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -129,14 +129,7 @@ const { title, description, canonicalPath, compact = false } = Astro.props;
   }
 
   .project-layout--compact
-    :global(
-      .media-figure,
-      .process-figure,
-      .comparison,
-      .insight,
-      .role-breakdown,
-      .reflection-block
-    ) {
+    :global(.media-figure, .insight, .role-breakdown, .reflection-block) {
     margin-block: 1.5rem;
   }
 
@@ -169,7 +162,7 @@ const { title, description, canonicalPath, compact = false } = Astro.props;
       border-left: var(--line);
     }
 
-    .project-layout--compact :global(.hero-heading) {
+    .project-layout--compact :global(.project-hero-heading) {
       gap: 1rem 1.5rem;
       grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     }

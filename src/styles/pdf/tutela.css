@@ -1,4 +1,3 @@
-/* ---------- Tutela ---------- */
 .pdf-case--tutela {
   --pdf-ink: #3f4473;
   --pdf-muted: #676b90;
@@ -107,7 +106,7 @@
 /* Treatment approaches (arrow to the right) meet the challenges (arrow to
    the left) in an article of 32.4rem or more; below that they are two plain
    boxes, one above the other */
-.pdf-case--tutela #research > .pdf-row > figure:first-child {
+.pdf-case--tutela .tutela-research-chapter > .pdf-row > figure:first-child {
   align-self: end;
   max-width: 22rem;
 }
@@ -169,10 +168,6 @@
   display: inline;
 }
 
-.pdf-case--tutela .tutela-approaches strong {
-  display: inline;
-}
-
 .pdf-case--tutela .tutela-axis {
   display: flex;
   justify-content: space-between;
@@ -199,16 +194,13 @@
   line-height: 1.45;
 }
 
+/* Images and text centre on one line; captions hang below the images so
+   they do not shift them. */
 .pdf-case--tutela .tutela-data {
   display: grid;
   grid-template-columns: 6.5rem minmax(0, 1fr);
   gap: var(--pdf-space) var(--pdf-gap);
   align-items: center;
-}
-
-/* Images and text centre on one line; captions hang below the images so
-   they do not shift them. */
-.pdf-case--tutela .tutela-data {
   padding-bottom: 4.5rem; /* room for the 3-line chart caption */
 }
 
@@ -314,6 +306,8 @@
   content: "";
 }
 
+/* The note on names and the findings sit closer to the interviews than the
+   gap between blocks. */
 .pdf-case--tutela .tutela-interviews + .pdf-source {
   margin-top: -0.75rem;
 }
@@ -785,22 +779,22 @@
   color: var(--tutela-violet);
 }
 
-/* The sketch panel and the summary band are one block in the PDF */
 /* As in the PDF, the SKETCH heading sits inside the panel's top-left corner */
-.pdf-case--tutela #sketch {
+.pdf-case--tutela .tutela-sketch-chapter {
   position: relative;
+  padding-top: 0.5rem;
 }
 
-.pdf-case--tutela #sketch > h2 {
+.pdf-case--tutela .tutela-sketch-chapter > h2 {
   position: absolute;
   top: calc(3rem - 0.6rem);
   left: 1.5rem;
   z-index: 1;
 }
 
+/* The sketch panel and the summary band are one block in the PDF */
 .pdf-case--tutela .tutela-sketch-panel {
   display: grid;
-  margin-top: -2.5rem;
   overflow: hidden;
   border-radius: 1rem;
 }
@@ -815,7 +809,12 @@
 
 /* Images whose PDF version has rounded corners */
 .pdf-case--tutela
-  :is(.tutela-proto-strip, #prototyping, #final-rendering, #testing)
+  :is(
+    .tutela-proto-strip,
+    .tutela-prototyping-chapter,
+    .tutela-final-rendering-chapter,
+    .tutela-testing-chapter
+  )
   img.project-image {
   border-radius: 1rem;
 }
@@ -885,7 +884,7 @@
 /* The article is 50.4rem wide or more (see .pdf-case in shared.css): the
    two columns of a row fit side by side. */
 @container pdf-case (min-width: 50.4rem) {
-  .pdf-case--tutela #research > .pdf-row > figure:first-child,
+  .pdf-case--tutela .tutela-research-chapter > .pdf-row > figure:first-child,
   .pdf-case--tutela .tutela-interview-photos {
     max-width: none;
   }

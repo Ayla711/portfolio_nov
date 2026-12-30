@@ -96,7 +96,7 @@ test("identity uses a portrait and exact name instead of the oversized career he
   assert.doesNotMatch(rail, /UX Designer|&amp; Design Engineer/);
   assert.match(
     rail,
-    /href="https:[^"]+"[^>]*target="_blank"[^>]*>[\s\S]*?Resume/,
+    /<a\b[^>]*title="Resume"[^>]*href="https:[^"]+"[^>]*target="_blank"[^>]*>(?:(?!<\/a>)[\s\S])*<span[^>]*>Resume</,
   );
   assert.match(rail, /href="https:\/\/www\.linkedin\.com\/in\//);
   assert.match(rail, /href="https:\/\/github\.com\/Ayla711"/);
@@ -351,7 +351,7 @@ test("film frames and playback controls only appear in Others", () => {
   assert.ok(others);
   const captions = [
     ...others.matchAll(
-      /<div\b[^>]*class="film-code"[^>]*>\s*<span[^>]*>(\d+)<\/span>\s*<span[^>]*>(\d{4})<\/span>/g,
+      /<div\b[^>]*class="project-card-film-code"[^>]*>\s*<span[^>]*>(\d+)<\/span>\s*<span[^>]*>(\d{4})<\/span>/g,
     ),
   ];
   const projectsInRail = featured.filter(
@@ -359,7 +359,8 @@ test("film frames and playback controls only appear in Others", () => {
   );
   assert.equal(captions.length, projectsInRail.length);
   assert.equal(
-    [...home.matchAll(/class="cover film-frame"/g)].length,
+    [...home.matchAll(/class="project-card-cover project-card-cover--film"/g)]
+      .length,
     captions.length,
   );
   for (const [i, caption] of captions.entries())

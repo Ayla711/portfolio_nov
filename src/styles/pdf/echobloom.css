@@ -1,4 +1,3 @@
-/* ---------- EchoBloom ---------- */
 /* Rose palette from the poster: mauve headings, soft pink surfaces, one
    orange-tinted callout. All text colours are checked at ≥ 4.5:1. */
 .pdf-case--echobloom {
@@ -141,7 +140,7 @@
 .pdf-case--echobloom .eb-links a {
   display: inline-block;
   padding: 0.3rem 0.75rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--pdf-surface);
   color: var(--pdf-blue);
   font-size: 0.875rem;
@@ -227,7 +226,7 @@
 .pdf-case--echobloom .eb-button {
   display: inline-block;
   padding: 0.65rem 1.25rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--pdf-bright);
   color: #fff;
   font-weight: 600;
