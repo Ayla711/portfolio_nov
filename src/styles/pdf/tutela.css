@@ -46,8 +46,8 @@
   line-height: 1.45;
 }
 
-/* Background: from 56rem each card sits beside its own figures, rows aligned
-   to the card */
+/* Background: in an article of 50.4rem or more each card sits beside its own
+   figures, rows aligned to the card */
 .pdf-case--tutela .tutela-bg-row {
   align-items: center;
 }
@@ -105,8 +105,8 @@
 }
 
 /* Treatment approaches (arrow to the right) meet the challenges (arrow to
-   the left) from 36rem; below that they are two plain boxes, one above the
-   other */
+   the left) in an article of 32.4rem or more; below that they are two plain
+   boxes, one above the other */
 .pdf-case--tutela #research > .pdf-row > figure:first-child {
   align-self: end;
   max-width: 22rem;
@@ -232,8 +232,8 @@
   line-height: 1.5;
 }
 
-/* Interview: from 56rem the user, the expert and the photos share one row;
-   findings below */
+/* Interview: in an article of 50.4rem or more the user, the expert and the
+   photos share one row; findings below */
 .pdf-case--tutela .tutela-interviews {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -820,7 +820,9 @@
   border-radius: 1rem;
 }
 
-@media (min-width: 36rem) {
+/* The article is 32.4rem wide or more (see .pdf-case in shared.css): two
+   cards fit in a row. */
+@container pdf-case (min-width: 32.4rem) {
   .pdf-case--tutela .tutela-bg-bottom,
   .pdf-case--tutela .tutela-summary {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -880,7 +882,9 @@
   }
 }
 
-@media (min-width: 56rem) {
+/* The article is 50.4rem wide or more (see .pdf-case in shared.css): the
+   two columns of a row fit side by side. */
+@container pdf-case (min-width: 50.4rem) {
   .pdf-case--tutela #research > .pdf-row > figure:first-child,
   .pdf-case--tutela .tutela-interview-photos {
     max-width: none;

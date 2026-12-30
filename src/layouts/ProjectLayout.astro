@@ -162,17 +162,15 @@ const { title, description, canonicalPath, compact = false } = Astro.props;
     }
   }
 
-  @media (min-width: 48rem) {
-    .project-layout--compact :global(.hero-heading) {
-      gap: 1rem 1.5rem;
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    }
-  }
-
   @media (min-width: 60rem) {
     .project-layout {
       border-right: var(--line);
       border-left: var(--line);
+    }
+
+    .project-layout--compact :global(.hero-heading) {
+      gap: 1rem 1.5rem;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     }
   }
 </style>

@@ -17,8 +17,8 @@
   --pdf-highlight: #b9542b;
 }
 
-/* Background: from 56rem one sentence sits beside one poster figure,
-   vertically centred */
+/* Background: in an article of 50.4rem or more one sentence sits beside one
+   poster figure, vertically centred */
 .pdf-case--echobloom .eb-bg-row {
   align-items: center;
 }
@@ -42,8 +42,8 @@
 }
 
 /* Prototyping process: numbered steps, each with its text above its
-   figure(s). From 56rem steps 1–2 sit side by side and the others run text
-   beside their figure(s). */
+   figure(s). In an article of 50.4rem or more steps 1–2 sit side by side and
+   the others run text beside their figure(s). */
 .pdf-case--echobloom .eb-steps {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -242,7 +242,9 @@
   background: var(--pdf-blue);
 }
 
-@media (min-width: 36rem) {
+/* The article is 32.4rem wide or more (see .pdf-case in shared.css): two
+   cards fit in a row. */
+@container pdf-case (min-width: 32.4rem) {
   .pdf-case--echobloom .eb-step-strip {
     flex-wrap: nowrap;
   }
@@ -254,7 +256,9 @@
   }
 }
 
-@media (min-width: 56rem) {
+/* The article is 50.4rem wide or more (see .pdf-case in shared.css): the
+   two columns of a row fit side by side. */
+@container pdf-case (min-width: 50.4rem) {
   .pdf-case--echobloom .eb-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

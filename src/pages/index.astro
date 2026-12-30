@@ -50,7 +50,7 @@ const otherProjects = featuredProjects.filter(
 
   /* Phones get a tighter gutter than the site-wide --page-gutter. It is set
      on <body> so that `inherit` can hand the site-wide value back from
-     42rem. */
+     38rem. */
   :global(html.home body) {
     --page-gutter: clamp(0.75rem, 3.6vw, 1.25rem);
   }
@@ -82,7 +82,7 @@ const otherProjects = featuredProjects.filter(
     min-width: 0;
   }
 
-  @media (min-width: 42rem) {
+  @media (min-width: 38rem) {
     /* :not() so that the collapsed width above still wins. */
     :global(html.home:not(.compact-profile)) {
       --identity-width: clamp(9rem, 20vw, 14rem);
