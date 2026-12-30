@@ -58,10 +58,8 @@ const otherProjects = featuredProjects.filter(
   }
 
   /* A container as wide as the page, so that 100cqi in --band-right below
-     is the page's width. 100vw would count a scrollbar that takes up room.
-     <body> is not used: as a container it stops handing its `overflow` to
-     the window, and in older browsers it becomes the containing block of the
-     fixed skip link. */
+     is the page's width. <body> is not used: in older browsers a container
+     is the containing block of its fixed descendants, here the skip link. */
   .site-frame {
     container-type: inline-size;
   }
@@ -84,8 +82,9 @@ const otherProjects = featuredProjects.filter(
     --section-padding: 1.75rem;
     --intro-offset: 1.25rem;
     /* Extend tinted sections one page gutter to the left and out to the
-       edge of the page on the right. The page is measured with 100cqi, not
-       100vw: the tint would run half a scrollbar's width past the edge. */
+       edge of the page on the right. The page is measured with 100cqi: with
+       100vw, which counts a scrollbar that takes up room, the tint would run
+       half the scrollbar's width past the edge. */
     --band-left: calc(-1 * var(--page-gutter));
     --band-right: calc(
       -1 * var(--page-gutter) - max(0px, (100cqi - var(--home-max)) / 2)
