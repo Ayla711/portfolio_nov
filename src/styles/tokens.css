@@ -19,6 +19,9 @@
   --color-haze: #d2dcef;
   --color-silver: #f2f5f9;
   --color-selection: #ccdff6;
+  /* The filmstrip, its controls and the footer clock: charcoal, with amber marks. */
+  --color-ink: #27262c;
+  --color-amber: #efbf89;
 
   --font-sans: "Geist", "Helvetica Neue", Arial, system-ui, sans-serif;
   --font-display: "Figtree", var(--font-sans);
