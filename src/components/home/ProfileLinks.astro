@@ -99,21 +99,35 @@ import { siteData } from "../../data/site";
     width: max-content;
     max-width: 100%;
     justify-self: center;
-    justify-items: start;
+    justify-items: center;
+    gap: 0.25rem;
     margin-top: calc(var(--profile-space) - 0.5rem);
   }
 
   .profile-links a {
     display: inline-flex;
+    flex-direction: column;
+    min-width: 44px;
     min-height: 44px;
     align-items: center;
-    gap: 0.75rem;
+    justify-content: center;
+    gap: 0.25rem;
     color: var(--color-text);
-    font-size: 0.9375rem;
+    font-size: 0.8125rem;
     font-weight: 475;
     line-height: 1.4;
     text-decoration: none;
     transition: color var(--duration-fast) ease;
+  }
+
+  /* The collapsed rail has room for the icons only. The labels stay in the
+     page for screen readers. */
+  .profile-links a span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
   .profile-links a:is(:hover, :focus-visible) {
@@ -133,39 +147,43 @@ import { siteData } from "../../data/site";
     color: var(--color-accent);
   }
 
-  @container (max-width: 13rem) {
+  /* The collapsed rail is 3rem wide. From 4rem the rail is open and each
+     label fits under its icon. */
+  @container (min-width: 4rem) {
+    .profile-links {
+      gap: 0.5rem;
+    }
+
+    .profile-links a span {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+    }
+  }
+
+  /* From 7rem each label fits beside its icon. */
+  @container (min-width: 7rem) {
+    .profile-links {
+      justify-items: start;
+      gap: 0;
+    }
+
     .profile-links a {
+      flex-direction: row;
+      justify-content: flex-start;
       gap: 0.4rem;
+      min-width: auto;
       font-size: 0.875rem;
     }
   }
 
-  @container (max-width: 7rem) {
-    .profile-links {
-      justify-items: center;
-      gap: 0.5rem;
-    }
-
+  /* From 13rem the links fit at their full size and spacing. */
+  @container (min-width: 13rem) {
     .profile-links a {
-      flex-direction: column;
-      justify-content: center;
-      gap: 0.25rem;
-      min-width: 44px;
-      font-size: 0.8125rem;
-    }
-  }
-
-  @container (max-width: 4rem) {
-    .profile-links {
-      gap: 0.25rem;
-    }
-
-    .profile-links a span {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
+      gap: 0.75rem;
+      font-size: 0.9375rem;
     }
   }
 </style>
