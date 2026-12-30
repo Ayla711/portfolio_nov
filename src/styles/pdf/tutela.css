@@ -169,10 +169,6 @@
   display: inline;
 }
 
-.pdf-case--tutela .tutela-approaches strong {
-  display: inline;
-}
-
 .pdf-case--tutela .tutela-axis {
   display: flex;
   justify-content: space-between;
@@ -199,16 +195,13 @@
   line-height: 1.45;
 }
 
+/* Images and text centre on one line; captions hang below the images so
+   they do not shift them. */
 .pdf-case--tutela .tutela-data {
   display: grid;
   grid-template-columns: 6.5rem minmax(0, 1fr);
   gap: var(--pdf-space) var(--pdf-gap);
   align-items: center;
-}
-
-/* Images and text centre on one line; captions hang below the images so
-   they do not shift them. */
-.pdf-case--tutela .tutela-data {
   padding-bottom: 4.5rem; /* room for the 3-line chart caption */
 }
 
