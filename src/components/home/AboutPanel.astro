@@ -112,16 +112,32 @@ const { about, statement, focus } = profileData;
     transition: transform var(--duration-medium) var(--ease-out);
   }
 
-  .availability:is(:hover, :focus-visible) {
+  .availability:focus-visible {
     color: #172a50;
   }
 
-  .availability:is(:hover, :focus-visible) span {
+  .availability:focus-visible span {
     text-decoration-color: currentColor;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .availability:is(:hover, :focus-visible) :global(svg) {
+    .availability:focus-visible :global(svg) {
+      transform: translate(0.12em, -0.12em);
+    }
+  }
+
+  @media (hover: hover) {
+    .availability:hover {
+      color: #172a50;
+    }
+
+    .availability:hover span {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .availability:hover :global(svg) {
       transform: translate(0.12em, -0.12em);
     }
   }
