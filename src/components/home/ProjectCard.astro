@@ -259,17 +259,35 @@ const action = external
     transition: text-decoration-color var(--duration-fast) ease;
   }
 
-  a.project-card-content:is(:hover, :focus-visible) .case-link span {
+  a.project-card-content:focus-visible .case-link span {
     text-decoration-color: currentColor;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    a.project-card-content:is(:hover, :focus-visible) .case-link :global(svg) {
+    a.project-card-content:focus-visible .case-link :global(svg) {
       transform: translate(0.16em, -0.16em);
     }
   }
 
+  a.project-card-content:focus-visible h3 {
+    color: var(--color-accent);
+  }
+
+  @media (hover: hover) {
+    a.project-card-content:hover .case-link span {
+      text-decoration-color: currentColor;
+    }
+
+    a.project-card-content:hover h3 {
+      color: var(--color-accent);
+    }
+  }
+
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    a.project-card-content:hover .case-link :global(svg) {
+      transform: translate(0.16em, -0.16em);
+    }
+
     .cover:not(.film-frame) :global(img) {
       transition: transform 420ms var(--ease-out);
     }
@@ -277,10 +295,6 @@ const action = external
     a.project-card-content:hover .cover:not(.film-frame) :global(img) {
       transform: scale(1.025);
     }
-  }
-
-  a.project-card-content:is(:hover, :focus-visible) h3 {
-    color: var(--color-accent);
   }
 
   /* From 16rem the year and the role fit on one line, with a slash between. */
