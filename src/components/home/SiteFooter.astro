@@ -56,10 +56,10 @@ import { siteData } from "../../data/site";
     --grain-inset: 0 var(--band-right) 0 calc(var(--column-gap) / -2);
     --grain-opacity: var(--footer-grain);
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1.5rem;
-    padding-block: clamp(2.25rem, 5cqi, 3.75rem);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.75rem;
+    padding-block: 2rem;
     color: var(--color-text);
     font-size: 0.9375rem;
     line-height: 1.5;
@@ -141,12 +141,14 @@ import { siteData } from "../../data/site";
     transform: translate(0.08em, -0.08em);
   }
 
-  @container (max-width: 38rem) {
+  /* From 38rem the contact details and the clock fit side by side. */
+  @container (min-width: 38rem) {
     .site-footer {
-      flex-direction: column;
-      align-items: flex-start;
-      padding-block: 2rem;
-      gap: 1.75rem;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      padding-block: clamp(2.25rem, 5cqi, 3.75rem);
     }
   }
 </style>

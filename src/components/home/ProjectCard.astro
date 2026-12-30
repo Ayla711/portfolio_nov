@@ -212,25 +212,20 @@ const action = external
     max-width: 49ch;
     letter-spacing: -0.005em;
     overflow-wrap: anywhere;
-    font-size: 1rem;
+    font-size: 0.9375rem;
     line-height: 1.6;
     text-wrap: pretty;
   }
 
   .project-meta {
+    display: grid;
+    gap: 0.2rem;
     margin-top: 0.25rem;
     font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
     color: var(--color-muted);
-    font-size: 0.84375rem;
+    font-size: 0.8125rem;
     line-height: 1.5;
-  }
-
-  .project-meta span + span::before {
-    content: " / ";
-    white-space: pre;
-    margin-inline: 0.3rem;
-    color: var(--color-line-strong);
   }
 
   .case-link {
@@ -250,6 +245,14 @@ const action = external
   }
 
   .case-link span {
+    /* Cards under 24rem have room for the arrow only. The label stays in the
+       page for screen readers. */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+
     text-decoration: underline;
     text-underline-offset: 0.25em;
     text-decoration-color: transparent;
@@ -280,34 +283,40 @@ const action = external
     color: var(--color-accent);
   }
 
-  @container (max-width: 24rem) {
-    .case-link span {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      clip-path: inset(50%);
-      overflow: hidden;
-    }
-
-    .project-summary {
-      font-size: 0.9375rem;
-    }
-  }
-
-  @container (max-width: 20rem) {
+  /* From 16rem the year and the role fit on one line, with a slash between. */
+  @container (min-width: 16rem) {
     .project-meta {
-      font-size: 0.8125rem;
-    }
-  }
-
-  @container (max-width: 16rem) {
-    .project-meta {
-      display: grid;
-      gap: 0.2rem;
+      display: block;
     }
 
     .project-meta span + span::before {
-      content: none;
+      content: " / ";
+      white-space: pre;
+      margin-inline: 0.3rem;
+      color: var(--color-line-strong);
+    }
+  }
+
+  /* From 20rem that line fits at its full size. */
+  @container (min-width: 20rem) {
+    .project-meta {
+      font-size: 0.84375rem;
+    }
+  }
+
+  /* From 24rem the link's label fits beside the title, and the summary fits
+     at its full size. */
+  @container (min-width: 24rem) {
+    .project-summary {
+      font-size: 1rem;
+    }
+
+    .case-link span {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
     }
   }
 </style>

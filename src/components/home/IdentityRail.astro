@@ -82,7 +82,6 @@ const initials = profileData.name
 
   .portrait {
     width: 100%;
-    max-width: var(--portrait-size);
     aspect-ratio: 1;
     overflow: hidden;
     border-radius: 50%;
@@ -123,7 +122,7 @@ const initials = profileData.name
     text-align: center;
     text-wrap: balance;
     font-family: var(--font-sans);
-    font-size: 1.3125rem;
+    font-size: clamp(0.875rem, 12cqi, 1.3125rem);
     font-weight: 590;
     line-height: 1.24;
     letter-spacing: -0.035em;
@@ -134,20 +133,31 @@ const initials = profileData.name
     text-decoration: none;
   }
 
+  /* The collapsed rail has room for the short name only. */
+  .wordmark span {
+    display: none;
+  }
+
+  .wordmark::before {
+    content: attr(data-short-name);
+  }
+
   .wordmark:hover {
     color: var(--color-accent);
   }
 
   .education {
+    display: none;
     margin-top: 0.375rem;
-    font-size: 0.9rem;
+    font-size: 0.75rem;
     color: var(--color-muted);
     text-align: center;
+    text-wrap: balance;
     line-height: 1.55;
   }
 
   .education span {
-    display: block;
+    display: none;
   }
 
   .education a {
@@ -160,7 +170,7 @@ const initials = profileData.name
   }
 
   .personal-signature {
-    display: block;
+    display: none;
     margin-top: var(--profile-space);
     width: min(50%, 3rem);
     filter: grayscale(1) sepia(0.6) hue-rotate(185deg) saturate(2)
@@ -169,44 +179,49 @@ const initials = profileData.name
     justify-self: center;
   }
 
-  @container (max-width: 13rem) {
+  /* The collapsed rail is 3rem wide. From 4rem the rail is open: the full
+     name, the school and the signature fit, and the portrait is held to 80%
+     of the rail. */
+  @container (min-width: 4rem) {
     .portrait {
       max-width: 80%;
     }
 
-    h1 {
-      font-size: clamp(0.875rem, 12cqi, 1.3125rem);
-    }
-
-    .education {
-      font-size: 0.8125rem;
-      text-wrap: balance;
-    }
-  }
-
-  @container (max-width: 7rem) {
-    .education span {
-      display: none;
-    }
-
-    .education {
-      font-size: 0.75rem;
-    }
-  }
-
-  @container (max-width: 4rem) {
-    .portrait {
-      max-width: 100%;
-    }
-
-    .education,
-    .wordmark span,
-    .personal-signature {
-      display: none;
+    .wordmark span {
+      display: inline;
     }
 
     .wordmark::before {
-      content: attr(data-short-name);
+      content: none;
+    }
+
+    .education,
+    .personal-signature {
+      display: block;
+    }
+  }
+
+  /* From 7rem the field of study fits on a line of its own above the school. */
+  @container (min-width: 7rem) {
+    .education {
+      font-size: 0.8125rem;
+    }
+
+    .education span {
+      display: block;
+    }
+  }
+
+  /* From 13rem the portrait fits at its full size, and the two lines under
+     the name fit at their full size and no longer need balancing. */
+  @container (min-width: 13rem) {
+    .portrait {
+      max-width: var(--portrait-size);
+    }
+
+    .education {
+      font-size: 0.9rem;
+      text-wrap: wrap;
     }
   }
 
