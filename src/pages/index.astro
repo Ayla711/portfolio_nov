@@ -22,17 +22,19 @@ const otherProjects = featuredProjects.filter(
 ---
 
 <BaseLayout home title={siteData.title} description={siteData.description}>
-  <main id="main-content" class="site-shell">
-    <IdentityRail />
-    <div class="content-stream">
-      <AboutPanel />
-      <ProjectSections
-        selectedProjects={selectedProjects}
-        otherProjects={otherProjects}
-      />
-      <SiteFooter />
-    </div>
-  </main>
+  <div class="site-frame">
+    <main id="main-content" class="site-shell">
+      <IdentityRail />
+      <div class="content-stream">
+        <AboutPanel />
+        <ProjectSections
+          selectedProjects={selectedProjects}
+          otherProjects={otherProjects}
+        />
+        <SiteFooter />
+      </div>
+    </main>
+  </div>
 </BaseLayout>
 
 <style>
@@ -55,6 +57,25 @@ const otherProjects = featuredProjects.filter(
     --page-gutter: clamp(0.75rem, 3.6vw, 1.25rem);
   }
 
+  /* A container as wide as the page, so that 100cqi in --band-right below
+     is the page's width. 100vw would count a scrollbar that takes up room.
+     <body> is not used: as a container it stops handing its `overflow` to
+     the window, and in older browsers it becomes the containing block of the
+     fixed skip link. */
+  .site-frame {
+    container-type: inline-size;
+  }
+
+  /* Registered as a length so that it is worked out once, on .site-shell,
+     where 100cqi is the width of .site-frame. Left unregistered, its cqi
+     would be resolved where the value is used, inside .content-stream, which
+     is a container itself. */
+  @property --band-right {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 0px;
+  }
+
   .site-shell {
     display: grid;
     grid-template-columns: var(--identity-width) minmax(0, 1fr);
@@ -63,10 +84,11 @@ const otherProjects = featuredProjects.filter(
     --section-padding: 1.75rem;
     --intro-offset: 1.25rem;
     /* Extend tinted sections one page gutter to the left and out to the
-       viewport edge on the right. */
+       edge of the page on the right. The page is measured with 100cqi, not
+       100vw: the tint would run half a scrollbar's width past the edge. */
     --band-left: calc(-1 * var(--page-gutter));
     --band-right: calc(
-      -1 * var(--page-gutter) - max(0px, (100vw - var(--home-max)) / 2)
+      -1 * var(--page-gutter) - max(0px, (100cqi - var(--home-max)) / 2)
     );
     gap: var(--column-gap);
     width: min(100%, var(--home-max));
