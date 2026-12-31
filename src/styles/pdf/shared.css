@@ -544,7 +544,7 @@
      and the rail itself sticks inside it, level with the title. */
   .pdf-page.has-rail > .chapter-rail {
     position: absolute;
-    z-index: 1;
+    z-index: var(--z-sticky);
     top: 9.4rem; /* level with the hero title */
     /* Stop the sticky list well above the project footer so the last stop
        never sits on its edge. */
