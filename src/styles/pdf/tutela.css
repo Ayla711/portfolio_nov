@@ -55,6 +55,11 @@
   --tutela-acupoint: #8f5c86;
   --tutela-flow-ink: #5c6aa0;
   --tutela-feedback-arrow: #b3a3ea;
+
+  /* On the summary band */
+  --tutela-band-muted: #dcdaeb;
+  --tutela-band-dot: #84bad2;
+  --tutela-band-value: #b0dcf0;
 }
 
 /* PDF style: chapter titles carry a bar, section titles are plain dark text */
@@ -696,7 +701,7 @@
 
 .pdf-case--tutela .tutela-summary-material {
   grid-column: 1 / -1;
-  color: #dcdaeb;
+  color: var(--tutela-band-muted);
   font-size: 0.95rem;
   line-height: 1.45;
 }
@@ -717,7 +722,7 @@
   width: 0.8em;
   height: 0.8em;
   border-radius: 50%;
-  background: #84bad2;
+  background: var(--tutela-band-dot);
 }
 
 .pdf-case--tutela .tutela-summary dl {
@@ -740,11 +745,11 @@
 }
 
 .pdf-case--tutela .tutela-summary dt {
-  color: #dcdaeb;
+  color: var(--tutela-band-muted);
 }
 
 .pdf-case--tutela .tutela-summary dd {
-  color: #b0dcf0;
+  color: var(--tutela-band-value);
 }
 
 .pdf-case--tutela .tutela-summary figcaption {
