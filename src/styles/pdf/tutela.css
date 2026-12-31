@@ -44,6 +44,17 @@
   --tutela-table-verdict-line: #cbbff2;
   --tutela-table-verdict-surface: #e1f3fb;
   --tutela-table-verdict-ink: #2b4fb5;
+
+  /* Strategy, prototyping, form, user flow, testing */
+  --tutela-note-surface: #dfe5fc;
+  --tutela-card-line: #e3e6f5;
+  --tutela-video-surface: #111;
+  --tutela-massage-ink: #5e6080;
+  --tutela-clockwise: #4a67a8;
+  --tutela-counterclockwise: #a0574b;
+  --tutela-acupoint: #8f5c86;
+  --tutela-flow-ink: #5c6aa0;
+  --tutela-feedback-arrow: #b3a3ea;
 }
 
 /* PDF style: chapter titles carry a bar, section titles are plain dark text */
@@ -540,7 +551,7 @@
 .pdf-case--tutela .tutela-note,
 .pdf-case--tutela .tutela-options > li {
   padding: 0.9rem 1.1rem;
-  background: #dfe5fc;
+  background: var(--tutela-note-surface);
   color: var(--tutela-title);
   font-size: 0.95rem;
   line-height: 1.45;
@@ -567,7 +578,7 @@
   padding: 1.25rem clamp(1rem, 3vw, 2rem);
   border-radius: 1.25rem;
   background: var(--tutela-card);
-  box-shadow: inset 0 0 0 1px #e3e6f5;
+  box-shadow: inset 0 0 0 1px var(--tutela-card-line);
 }
 
 .pdf-case--tutela .tutela-panel--survey img.project-image {
@@ -613,7 +624,7 @@
   overflow: hidden;
   aspect-ratio: 16 / 9;
   border-radius: 0.5rem;
-  background: #111;
+  background: var(--tutela-video-surface);
 }
 
 .pdf-case--tutela .tutela-video iframe {
@@ -643,7 +654,7 @@
 .pdf-case--tutela .tutela-massage-text {
   display: grid;
   gap: 0.6rem;
-  color: #5e6080;
+  color: var(--tutela-massage-ink);
 }
 
 .pdf-case--tutela .tutela-massage-key {
@@ -660,15 +671,15 @@
 }
 
 .pdf-case--tutela .tutela-legend .is-clockwise {
-  color: #4a67a8;
+  color: var(--tutela-clockwise);
 }
 
 .pdf-case--tutela .tutela-legend .is-counter {
-  color: #a0574b;
+  color: var(--tutela-counterclockwise);
 }
 
 .pdf-case--tutela .tutela-legend .is-acupoint {
-  color: #8f5c86;
+  color: var(--tutela-acupoint);
 }
 
 /* The PDF's dark summary band */
@@ -752,7 +763,7 @@
   align-content: start;
   gap: 0.6rem;
   padding: 0.75rem 0.8rem 0.9rem;
-  border: 1px solid #e3e6f5;
+  border: 1px solid var(--tutela-card-line);
   border-radius: 1.25rem;
   background: var(--tutela-card);
 }
@@ -767,7 +778,7 @@
 }
 
 .pdf-case--tutela .tutela-flow > li > div {
-  color: #5c6aa0;
+  color: var(--tutela-flow-ink);
   font-size: 0.8125rem;
   line-height: 1.4;
 }
@@ -797,7 +808,7 @@
   top: 50%;
   right: -1.3rem;
   width: 1.1rem;
-  border-top: 3px dotted #b3a3ea;
+  border-top: 3px dotted var(--tutela-feedback-arrow);
   content: "";
 }
 
