@@ -262,7 +262,7 @@
   padding: 0.3rem 0.9rem;
   border-radius: 0.75rem;
   background: var(--pdf-tag);
-  color: #fff;
+  color: var(--pdf-on-dark);
   font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.25;
@@ -329,7 +329,7 @@
   padding: 1.1rem 1.2rem 1.25rem;
   border: 1.5px solid var(--pdf-line);
   border-radius: 1.25rem;
-  background: #fff;
+  background: var(--pdf-paper);
   counter-increment: tutela-finding;
 }
 
@@ -347,7 +347,7 @@
   place-items: center;
   border-radius: 50%;
   background: var(--pdf-bright);
-  color: #fff;
+  color: var(--pdf-on-dark);
   content: counter(tutela-finding);
   font-size: 0.75rem;
   font-weight: 700;
@@ -471,14 +471,14 @@
   padding: 0.2rem 0.6rem;
   border-radius: 0.6rem 0.6rem 0 0.6rem;
   background: #6f5fbd;
-  color: #fff;
+  color: var(--pdf-on-dark);
   font-size: 0.8125rem;
   line-height: 1.2;
 }
 
 .pdf-case--tutela .tutela-products thead tr:last-child th {
   background: #5c6896;
-  color: #fff;
+  color: var(--pdf-on-dark);
   font-weight: 500;
   text-align: left;
 }
@@ -654,7 +654,7 @@
   padding: 1.75rem clamp(1.25rem, 3vw, 2.25rem);
   border-radius: 1rem;
   background: var(--tutela-band);
-  color: #fff;
+  color: var(--pdf-on-dark);
 }
 
 .pdf-case--tutela .tutela-summary-material {
@@ -711,7 +711,7 @@
 }
 
 .pdf-case--tutela .tutela-summary figcaption {
-  color: #fff;
+  color: var(--pdf-on-dark);
   font-size: 1rem;
   text-align: center;
 }
