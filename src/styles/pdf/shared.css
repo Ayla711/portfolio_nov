@@ -18,20 +18,27 @@
  *    a new subsection, a hairline between chapters.
  * Colors from a PDF that fail WCAG AA as text are darkened.
  */
+
+/* White paper: the background of the hero, the body and the white cards.
+   Defined here because the hero and .pdf-body are outside .pdf-case. */
+.pdf-page {
+  --pdf-paper: #fff;
+}
+
 .pdf-page .project-hero.project-hero--pdf,
 .pdf-case {
   --pdf-col: 64rem;
   --pdf-gutter: clamp(1.25rem, 5vw, 4rem);
 
   padding-inline: max(var(--pdf-gutter), calc((100% - var(--pdf-col)) / 2));
-  background: #fff;
+  background: var(--pdf-paper);
 }
 
 /* The coursework pages use this wrapper too. */
 .pdf-body {
   position: relative;
   padding-bottom: 1.5rem; /* space before the project footer */
-  background: #fff;
+  background: var(--pdf-paper);
 }
 
 .pdf-case {
@@ -43,6 +50,7 @@
   container: pdf-case / inline-size;
 
   --pdf-ink: #14203a;
+  --pdf-on-dark: #fff; /* text on a dark or saturated fill */
   --pdf-muted: #5b677b;
   --pdf-heading: #3a5785;
   --pdf-blue: #3962c0;
@@ -54,6 +62,7 @@
   --pdf-highlight-large: #d0625a;
   --pdf-surface: #ebf8ff;
   --pdf-surface-alt: #e1f9fd;
+  --pdf-surface-dashed: #effbfd;
   --pdf-panel: var(--pdf-surface);
   --pdf-line: #a9c8ee;
   --pdf-callout-ink: #2f62a8;
@@ -270,7 +279,7 @@
 
 .pdf-case .pdf-card--dashed {
   border: 1.5px dashed var(--pdf-line);
-  background: #effbfd;
+  background: var(--pdf-surface-dashed);
 }
 
 .pdf-case .pdf-card--callout {
@@ -287,7 +296,7 @@
   padding: 0.1rem 0.5rem;
   border-radius: 0.4rem;
   background: var(--pdf-tag);
-  color: #fff;
+  color: var(--pdf-on-dark);
   font-size: 0.75rem;
   font-style: normal;
   font-weight: 600;
@@ -318,7 +327,7 @@
   place-items: center;
   border-radius: 50%;
   background: var(--pdf-bright);
-  color: #fff;
+  color: var(--pdf-on-dark);
   content: counter(pdf-point);
   font-size: 0.8rem;
   font-weight: 700;
@@ -535,7 +544,7 @@
      and the rail itself sticks inside it, level with the title. */
   .pdf-page.has-rail > .chapter-rail {
     position: absolute;
-    z-index: 1;
+    z-index: var(--z-sticky);
     top: 9.4rem; /* level with the hero title */
     /* Stop the sticky list well above the project footer so the last stop
        never sits on its edge. */
