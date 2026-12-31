@@ -18,20 +18,27 @@
  *    a new subsection, a hairline between chapters.
  * Colors from a PDF that fail WCAG AA as text are darkened.
  */
+
+/* White paper: the background of the hero, the body and the white cards.
+   Defined here because the hero and .pdf-body are outside .pdf-case. */
+.pdf-page {
+  --pdf-paper: #fff;
+}
+
 .pdf-page .project-hero.project-hero--pdf,
 .pdf-case {
   --pdf-col: 64rem;
   --pdf-gutter: clamp(1.25rem, 5vw, 4rem);
 
   padding-inline: max(var(--pdf-gutter), calc((100% - var(--pdf-col)) / 2));
-  background: #fff;
+  background: var(--pdf-paper);
 }
 
 /* The coursework pages use this wrapper too. */
 .pdf-body {
   position: relative;
   padding-bottom: 1.5rem; /* space before the project footer */
-  background: #fff;
+  background: var(--pdf-paper);
 }
 
 .pdf-case {
