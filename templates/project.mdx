@@ -13,15 +13,16 @@ capabilities:
   - Prototyping
 technologies:
   - Figma
-# V2: publish only when ready. Add a unique featuredOrder to show on the homepage.
+# Publish only when ready. Add a unique featuredOrder to show on the homepage.
 # featuredOrder must be unique across Selected Projects and Others.
 # Example: featuredOrder: 10 (lower numbers appear first).
 # Remove featuredOrder when returning to draft or archiving.
 # Optional: caseStudyType: pdf for a page rebuilt from a PDF (needs pdfPage).
 # Optional: homeSection: others (default: projects).
 # Optional: caseStudyType: research (default: design).
-# For research, copy an existing research MDX to retain its custom section titles
-# and labels; changing caseStudyType changes hero labels, not the MDX body.
+# For research, keep the five CaseSections below with their id and kind, and add
+# a title and label to each, e.g. title="Findings" label="What the data shows".
+# caseStudyType changes the hero labels, not the MDX body.
 # For past assignments use caseStudyType: coursework and copy an existing
 # coursework MDX: keep Overview, then CourseworkContent with id="original".
 status: draft
