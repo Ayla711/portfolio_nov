@@ -1,4 +1,4 @@
-# Yuanqian(Ayla) Liu 个人作品集网站技术实现规划
+# Yuanqian (Ayla) Liu 个人作品集网站技术实现规划
 
 > 版本：V2.0 · 更新于 2026-12-31  
 > 文档状态：网站已部署于 https://yuanqianayla.com/，推送到 `main` 后自动发布。  
@@ -7,7 +7,7 @@
 
 ## 1. 版本边界与优先级
 
-（这是 2026-11 的记录，不代表现状；现在的结构从第 3 节开始。）
+（这是 2026-11 的记录，不代表现状；现在的做法从第 2 节开始。）
 
 本版记录本地已实现的 V2 首页，取代旧的“前两个完整案例 + 其余紧凑项目”布局。
 本地实现不等于已上线；Others 的两项既往课程作业保留首页卡片与现有 Overview，其后改为原 PDF 正文展示，不再改写为研究项目叙事。第三项 Where Is My Body?（2023）使用同站极简视频详情，不设 Overview 或案例章节。Education 已按 2026-11-02 的要求退出首页和导航。
@@ -51,7 +51,7 @@ Others 的两项课程作业忠实展示用户提供的既往作业 PDF，不新
 - 必要时使用少量原生 JavaScript，不引入 SPA 生命周期。
 - npm 锁文件、GitHub Actions、GitHub Pages：可复现检查与发布。
 
-不为本轮布局增加 React、CMS、数据库、登录、搜索、筛选或全站状态管理。
+不增加 React、CMS、数据库、登录、搜索、筛选或全站状态管理。
 静态内容与普通锚点导航无需额外框架。
 
 ## 3. 页面结构与导航
@@ -72,6 +72,7 @@ Others 的两项课程作业忠实展示用户提供的既往作业 PDF，不新
 1. About Me
 2. Selected Projects
 3. Others
+4. 页脚
 
 “项目两列”指右侧 Projects 的网格每行并排两个项目；Others 是一行横向滚动的胶片。两者的卡片都是 `ProjectCard`。
 不能误实现为每个项目各自使用“左文字、右图片”的旧式双栏。
@@ -90,7 +91,7 @@ Others 的两项课程作业忠实展示用户提供的既往作业 PDF，不新
 旧 ID 以同一区域顶部的 `anchor-alias` 保留，不增加路由或跳转脚本。
 详情页三导航经 `withBase()` 指向对应的首页锚点；返回链接按项目 `homeSection` 指向首页 `#projects` 或 `#others`，不写成详情页内的本地锚点。
 顶栏已使用 sticky，全局 `scroll-padding-top` 为锚点预留顶栏空间。
-导航脚本只增强当前章节 `aria-current` 状态，基本链接不依赖 JavaScript。
+导航脚本只标出当前章节（`aria-current` 和下划线），并在页面滚动后给顶栏加底色；基本链接不依赖 JavaScript。
 Others 链接指向两项课程作业、Tutela、LingGou EduBot 与定格动画卡片所在章节，不再显示旧的 Draft section 提示。将来若全部 Others 项目被隐藏，仍保留明确空状态与章节目标。导航不再产生 `#education` 链接。
 
 ### 3.4 响应式与阅读顺序
@@ -105,7 +106,7 @@ Others 链接指向两项课程作业、Tutela、LingGou EduBot 与定格动画�
 | 60rem | 960px      | 首页两栏间距变宽，收起按钮移到照片旁边；详情页头部和章节的内容并排 |
 | 74rem | 1184px     | PDF 详情页左侧出现章节导航                                         |
 
-组件要适应的是自己所在栏的宽度时，用 container query，同样从窄到宽写，每个阈值旁有注释说明从这里起什么放得下：
+组件要适应的是自己所在栏的宽度时，用 container query，也尽量从窄到宽写，每个阈值旁有注释说明从这里起什么放得下：
 
 - 首页侧栏 `.identity-rail`：可以收起，所以里面的姓名、学历和链接按侧栏宽度变化。
 - 首页内容栏 `.content-stream`：项目网格 32rem 起两列；Others 一行 32rem 起同时显示两张、51rem 起三张；页脚 38rem 起左右排。
@@ -116,7 +117,7 @@ Others 链接指向两项课程作业、Tutela、LingGou EduBot 与定格动画�
 卡片 DOM 顺序遵循排序后的逐行顺序，不做会改变阅读顺序的瀑布流。
 导航使用可换行 Flex。侧栏在任何宽度都 sticky，只有窗口高度不超过 38rem 时回到正常文档流。
 悬停样式放在 `@media (hover: hover)` 里，触屏点按后不会残留；键盘焦点的样式单独写。
-遮挡、放大文字和横向溢出仍需最终浏览器验收，不能仅凭 CSS 存在判定通过。
+遮挡、放大文字和横向溢出要在浏览器里实际看过才算通过；横向溢出可以用截图对比工具查。
 
 ## 4. 真实目录与文件职责
 
@@ -185,7 +186,7 @@ portfolio/
 首页读取：`status === "published"` 且存在 `featuredOrder`，按 `homeSection` 分到 Projects / Others 后各自按排序值升序排列。排序值仍在所有项目间全局唯一，不因分区而允许重复。
 详情读取：`status === "published"` 且 `detailPage === true`。
 移除 `featuredOrder` 只退出首页，不自动删除公开详情页。
-设为 draft 或 archived 时，同时移除首页排序；生产环境不生成该项目页面。
+设为 draft 或 archived 时，同时移除首页排序；这样的项目不生成页面。
 草稿或归档仍可保留 `detailPage: true` 作为日后恢复意图。
 `homeSection` 与 `caseStudyType` 独立：详情类型不隐式决定分区。Selected Projects 顺序为 The Reader’s Atlas、PhageX、EchoBloom、The Reading Pensieve；Others 的顺序见 6.2。PhageX、EchoBloom、Tutela 使用 `pdf`，两项作业使用 `coursework`，定格动画使用 `video`。The Reader’s Atlas、The Reading Pensieve 和 LingGou EduBot 设置 `detailPage: false` 与 `externalUrl`，没有站内详情页。`design` 和 `research` 模式仍可用，当前没有已发布的详情页使用它们。
 
@@ -226,7 +227,7 @@ portfolio/
 - 必填字段、有效年份、合法 status、非空标题和摘要；capabilities 仍要求 3–5 项。
 - 图片使用 Schema 的 `image()` 验证，替代文字非空。
 - 排序在 Projects / Others 间全局不得重复；非 published 项目不进入任何首页网格。
-- published 且既无首页入口又无详情的不可达状态报错。
+- published 且没有首页入口、详情和 `externalUrl` 的不可达状态报错。
 - YouTube provider、11 位视频 ID 与无障碍 title 校验。
 - `externalUrl` 不能和 `detailPage: true` 同时设置。
 - design / research 详情正文须具备五类章节和对应锚点；research 可使用独立可见章节名称，不要求捏造设计原型。
@@ -278,7 +279,7 @@ research 模式继续支持 Overview、Research approach、Analysis、Findings�
 
 当前 Document date 分别为 December 2025（From Following to Discovery）、January 2026（The Evolution of Commemoration），依据 PDF 导出元数据，不代表已确认的项目持续时间、完成日期或论文发表日期。
 
-Where Is My Body? 使用 `heroVideo` 的 YouTube ID `uyxzaYrkF1g`，首页与详情播放器初始封面复用 `src/assets/projects/where-is-my-body/cover.jpg`，与用户提供的封面一致。播放器提供无障碍 Play 按钮，激活后才加载既有 `youtube-nocookie.com` iframe。用户已确认播放正常，此次补充缺失预览，不将早前本地浏览器结果作为普遍播放阻塞的结论。卡片进入 `/project/where-is-my-body/`，不直接跳转 YouTube；详情只呈现影片标题、简介、播放器、返回 Others 的入口与 Watch on YouTube 备用链接，不增加 Overview、案例章节或章节导航。首页卡片的 `summary` 是一句短简介，用户提供的完整文本写在 MDX 正文里，显示在详情页标题下方：
+Where Is My Body? 使用 `heroVideo` 的 YouTube ID `uyxzaYrkF1g`，首页与详情播放器初始封面复用 `src/assets/projects/where-is-my-body/cover.jpg`，与用户提供的封面一致。播放器提供无障碍 Play 按钮，激活后才加载既有 `youtube-nocookie.com` iframe。卡片进入 `/project/where-is-my-body/`，不直接跳转 YouTube；详情只呈现影片标题、简介、播放器、返回 Others 的入口与 Watch on YouTube 备用链接，不增加 Overview、案例章节或章节导航。首页卡片的 `summary` 是一句短简介，用户提供的完整文本写在 MDX 正文里，显示在详情页标题下方：
 
 > A collaborative stop-motion animation created in London in summer 2023, following a bodyless dragon's whimsical journey through the city in search of his missing parts, only to discover he had been whole all along.
 
@@ -324,7 +325,7 @@ Where Is My Body? 使用 `heroVideo` 的 YouTube ID `uyxzaYrkF1g`，首页与详
 ## 8. 媒体与详情内容
 
 首页卡片图使用 16:9 比例，源图仍保存在 `src/assets/projects/<id>/`，由 Astro Assets 优化。
-卡片 widths / sizes 已按单列、双列和侧栏布局更新，卡片图片使用 lazy loading。
+卡片图片提供多个尺寸，并使用 lazy loading。
 身份照片使用 eager loading 和独立 sizes，不继续沿用旧 About 大图的加载估算。
 
 现有 `image-service.ts` 与 `dev-image-version.ts` 解决同名替换的本地缓存问题。
@@ -341,18 +342,18 @@ PhageX 的头图视频（YouTube `rArbDeBju0M`）和 Tutela 正文里的视频�
 不把原始作品集 PDF、未压缩视频、设计工程和整套拆页放进发布仓库。
 图片体积目标不是硬性删除条件，优先保留可读性并检查优化后的输出。
 
-### 8.1 本次课程作业原文与素材边界
+### 8.1 课程作业原文与素材边界
 
 - `src/assets/projects/following-to-discovery/`：`cover.webp`、`explore-2015.jpg`、`explore-comparison.jpg`；两张截图来自第一份 PDF 的原图。
 - `src/assets/projects/evolution-of-commemoration/`：保留 `cover.svg`、`cooccurrence.jpg`（原图 6）、`crosstab.jpg`（原图 8）；补充 figure-1 至 figure-5、figure-7、figure-9、figure-10、figure-11-1 至 figure-11-7、figure-12、figure-13 对应素材，按原作业顺序展示全部 19 张图。
 - 两份封面（`cover.webp`、`cover.svg`）均为原图的 16:9 展示组合，不生成虚构研究结果。保留源图可读性，排除 PDF 页眉和学生学号。
-- 现有 Overview 不变，其后是完整原文。第一篇约 2,050 词、11 条参考文献、2 张图；第二篇对应原 13 页、19 张图、2 条参考文献。保留原始标题层级、段落、图片顺序与引用，不用改写叙事替代原文。
+- 现有 Overview 不变，其后是完整原文。From Following to Discovery 约 2,050 词、11 条参考文献、2 张图；The Evolution of Commemoration 对应原 13 页、19 张图、2 条参考文献。保留原始标题层级、段落、图片顺序与引用，不用改写叙事替代原文。
 - 原 PDF 不复制进公开站点、不提供下载链接。只清理 PDF 提取造成的空格与段落断行，并移除页眉、学号；不做编辑性改写、纠正或删减原论点。
-- 按用户最新要求恢复原文的统计数字及 Formulaicity Index / H2 等结论，替代此前不重新发布 FI 数值的处理规则。页面明确是既往课程作业原文；忠实呈现不等于独立验证数值有效性或因果推论，不新增已发表、原创用户测试或新验证声明。
+- 原文的统计数字及 Formulaicity Index / H2 等结论按原样保留。页面明确是既往课程作业原文；忠实呈现不等于独立验证数值有效性或因果推论，不新增已发表、原创用户测试或新验证声明。
 
-## 9. URL、SEO 与两阶段发布
+## 9. URL、SEO 与发布
 
-`astro.config.mjs` 是域名与 base 的唯一来源：
+`astro.config.mjs` 决定页面 URL 的域名与 base；只有 `public/robots.txt` 里的 Sitemap 地址是另外写死的：
 
 - `withBase(path)`：站内路由、资源与首页锚点。
 - `absoluteUrl(path, Astro.site)`：Canonical 与社交分享绝对 URL。
@@ -365,7 +366,7 @@ PhageX 的头图视频（YouTube `rArbDeBju0M`）和 Tutela 正文里的视频�
 部署方式：推送到 `main` 后由 `.github/workflows/deploy.yml` 构建并发布到 GitHub Pages（仓库 `Ayla711/portfolio_nov`）。
 
 1. 自定义域名由 Pages 设置（Settings → Pages → Custom domain，启用 Enforce HTTPS）与 DNS 决定；仓库根目录的 `CNAME` 文件不参与 Actions 部署。
-2. 更换域名时，同步修改 `site`、Pages 设置与 DNS，然后重新构建。
+2. 更换域名时，同步修改 `site`、`public/robots.txt` 里的 Sitemap 地址、Pages 设置与 DNS，然后重新构建。
 3. 每次 URL 变更重新构建，核查 Canonical、OG URL、Sitemap、图片与导航。
 4. 页面链接测试从生成首页的 Canonical 读取 base，不固定断言 `/portfolio/`；`tests/dev-image-version.test.ts` 中的 `/portfolio/...` 仅为路径示例数据，不代表站点 base。
    首页标题读取姓名与 `focus`，详情标题读取项目名 + 姓名。
@@ -393,7 +394,7 @@ Node 版本继续由 `.nvmrc` 与工作流统一，提交 `package-lock.json`。
 2. 填基础信息、一张卡片图、可选详情正文。
 3. 通过 status、featuredOrder、detailPage 管理可见性、全局唯一排序及详情；homeSection 选择 Projects 或 Others。
 4. caseStudyType 选择 design、research、coursework、video 或 pdf 详情语义（pdf 为按项目 PDF 重建的详情，结构、样式与验收方法见设计规划 7.2）；课程作业复制现有 coursework MDX 以保留 Overview + CourseworkContent 结构，类型字段不会自动改写正文。视频可复制 where-is-my-body.mdx，只需有效 heroVideo，不要求 MDX 章节。只想让卡片打开外部链接时，用 `detailPage: false` 加 `externalUrl`。
-5. 运行完整检查，预览手机与桌面，再由用户决定提交发布。
+5. 运行完整检查，预览手机与桌面，再提交发布。
 
 替换照片时覆盖现有文件；改文件名才修改 import，不重复保留两套维护教程。
 修改详情文件名会改变 URL，已有公开链接需另行评估兼容。
@@ -403,7 +404,7 @@ Node 版本继续由 `.nvmrc` 与工作流统一，提交 `package-lock.json`。
 当前 ci.yml 与 deploy.yml 都监听 main 推送，重复安装、校验和构建。
 部署流程未明确等待另一流程里的完整测试结果。
 建议后续整理为检查成功后再部署，尽可能复用一次构建产物；PR 只检查不发布。
-本次布局实施没有合并工作流或改变发布触发行为。
+2026-12-07 把 deploy.yml 拆成 build 和 deploy 两个任务，触发条件没有变，两个工作流也没有合并。
 
 ## 11. V2 验证状态与发布前待办
 
@@ -463,7 +464,7 @@ Others 研究改写版当时的浏览器专项结果：
 
 ## 12. 自查清单与历史记录
 
-（下面的表格和按日期写的段落是 2026-11 的记录，不代表现状；“文档职责”是现在的分工。）
+（下面的清理项和按日期写的段落是 2026-11 的记录，不代表现状；“文档职责”是现在的分工。）
 
 文档重复和首页布局已整理；下列清理项仍需按状态分别处理：
 
@@ -510,7 +511,7 @@ Others 研究改写版当时的浏览器专项结果：
 
 - 首页按区块拆成 `src/components/home/` 里的小组件，`index.astro` 只保留数据、页面骨架和它自己的样式。`ProjectSummary` 改名为 `ProjectCard`。
 - PDF 详情页的样式从 `[id].astro` 移到 `src/styles/pdf/`，共用的和每个项目的分开。
-- 样式改为 mobile-first，只用 `min-width`；窗口断点统一为 38、60、74rem。
+- 样式改为 mobile-first，按窗口宽度切换只用 `min-width`；窗口断点统一为 38、60、74rem。
 - 组件需要适应自己所在的栏时改用 container query，也从窄到宽写。
 - 重复的颜色、层级、间距和时长改用变量；悬停样式放进 `@media (hover: hover)`，与键盘焦点分开写。
 - 新增截图对比工具（`tests/visual/`），用来确认整理前后的页面外观一致。
