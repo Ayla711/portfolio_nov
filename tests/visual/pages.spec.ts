@@ -197,7 +197,7 @@ function screenshotTest(
   });
 }
 
-// The two width sets share 768, 950 and 970; a shared width is one test in both.
+// The two width sets share 950 and 970; a shared width is one test in both.
 for (const route of builtRoutes()) {
   for (const width of new Set([...REGULAR_WIDTHS, ...DENSE_WIDTHS])) {
     screenshotTest(route, { width, height: WINDOW_HEIGHT }, [
