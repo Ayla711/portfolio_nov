@@ -168,7 +168,8 @@
   margin-inline: auto;
 }
 
-/* Live demo: the four states on the demo's own background colours */
+/* Live demo: the four states on the demo's own background colours, which each
+   <li> passes in as --bg */
 .pdf-case--echobloom .eb-states {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -186,7 +187,7 @@
   gap: 0;
   overflow: hidden;
   border-radius: 0.75rem;
-  background: var(--bg, #222);
+  background: var(--bg);
 }
 
 .pdf-case--echobloom .eb-states img.project-image {
