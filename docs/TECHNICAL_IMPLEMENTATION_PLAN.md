@@ -1,7 +1,7 @@
 # Yuanqian(Ayla) Liu 个人作品集网站技术实现规划
 
-> 版本：V2.0 · 更新于 2026-11-02  
-> 文档状态：Others 包含两项 coursework、一项 video 与末尾的 LingGou EduBot 设计案例；发布前验收仍待完成，尚未部署。  
+> 版本：V2.0 · 更新于 2026-12-31  
+> 文档状态：网站已部署于 https://yuanqianayla.com/，推送到 `main` 后自动发布。  
 > 设计依据：[PORTFOLIO_WEBSITE_PLAN.md](PORTFOLIO_WEBSITE_PLAN.md)  
 > 核心要求：易维护、项目可替换、结构清晰、适合 GitHub 管理与静态发布。
 
@@ -175,6 +175,9 @@ portfolio/
 | `homeSection`                               | `projects` / `others`，默认 `projects`，决定首页分区及详情返回位置                                                            |
 | `caseStudyType`                             | `design` / `research` / `coursework` / `video` / `pdf`，默认 `design`，决定详情章节契约与元信息标签；`pdf` 见设计规划 7.1–7.2 |
 | `detailPage`                                | 是否生成详情页                                                                                                                |
+| `externalUrl`                               | 卡片改为打开的外部链接；只能和 `detailPage: false` 一起用                                                                     |
+| `heroCover`                                 | 可选，只用于详情页头部的图片；卡片仍用 `cover`                                                                                |
+| `pdfPage`                                   | `pdf` 类型必填：`rail` 是左侧章节导航的站点（必填），`tagline`、`facts`、`hideHeroMedia` 可选                                 |
 | `heroVideo`                                 | 详情页 YouTube 视频，和首页媒体独立；`video` 类型必填，其他类型可选                                                           |
 
 首页读取：`status === "published"` 且存在 `featuredOrder`，按 `homeSection` 分到 Projects / Others 后各自按排序值升序排列。排序值仍在所有项目间全局唯一，不因分区而允许重复。
@@ -182,21 +185,21 @@ portfolio/
 移除 `featuredOrder` 只退出首页，不自动删除公开详情页。
 设为 draft 或 archived 时，同时移除首页排序；生产环境不生成该项目页面。
 草稿或归档仍可保留 `detailPage: true` 作为日后恢复意图。
-`homeSection` 与 `caseStudyType` 独立：详情类型不隐式决定分区。Selected Projects 顺序为 PhageX、EchoBloom、The Reading Pensieve、Tutela，保留 design 详情语义。LingGou EduBot 设置 `homeSection: others` 与 `featuredOrder: 90`，保留 design 详情语义和完整正文。Others 的两项作业使用 coursework，定格动画使用 video；research 模式仍可用，但不是当前两项作业的类型。
+`homeSection` 与 `caseStudyType` 独立：详情类型不隐式决定分区。Selected Projects 顺序为 The Reader’s Atlas、PhageX、EchoBloom、The Reading Pensieve；Others 的顺序见 6.2。PhageX、EchoBloom、Tutela 使用 `pdf`，两项作业使用 `coursework`，定格动画使用 `video`。The Reader’s Atlas、The Reading Pensieve 和 LingGou EduBot 设置 `detailPage: false` 与 `externalUrl`，没有站内详情页。`design` 和 `research` 模式仍可用，当前没有已发布的详情页使用它们。
 
 ### 5.2 当前卡片内容
 
 卡片直接复用基础字段，不新增重复的 cardTitle / cardSummary：
 
 - 一张 `cover` 横图与准确的 `coverAlt`。
-- `title`、`year`、`summary` 和个人 `role`。
-- `capabilities` 中的前两个标签。
-- 有详情时显示 View project，整张卡片为一个明确命名的链接。
-- 无详情时使用非链接容器，不生成假入口。
+- `title`、`year`、`summary`；个人 `role` 只在 Selected Projects 显示。
+- 有详情时显示 View project；有 `externalUrl` 时，Google Drive 链接显示 View PDF，其他显示 Visit site，并在新标签打开。整张卡片为一个明确命名的链接。
+- 两者都没有时使用非链接容器，不生成假入口。
+- Others 的卡片在胶片边框上显示编号和年份。
 
 首页不渲染 Challenge / My contribution / Outcome、四格事实表、第二张图或视频。
 详情正文和媒体保留；卡片正文不靠 Hover 才出现，也不自动截断摘要。
-标题使用 h3，Selected Projects 与 Others 章节使用 h2，姓名使用 h1；两个分区共用相同 16:9 封面、摘要、角色、前两个能力标签和详情入口布局。
+标题使用 h3，Selected Projects 与 Others 章节使用 h2，姓名使用 h1；两个分区共用相同的 16:9 封面、标题、入口提示和摘要布局。`capabilities` 不在卡片上显示，只出现在 `coursework`、`design` 和 `research` 详情页的头部。
 
 ### 5.3 已完成的旧字段兼容迁移
 
@@ -216,19 +219,19 @@ portfolio/
 
 继续保留以下验证，不因首页变简单而取消：
 
-- 必填字段、有效年份、合法 status、非空标题和摘要；capabilities 仍要求 3–5 项，卡片只显示前两项。
+- 必填字段、有效年份、合法 status、非空标题和摘要；capabilities 仍要求 3–5 项。
 - 图片使用 Schema 的 `image()` 验证，替代文字非空。
 - 排序在 Projects / Others 间全局不得重复；非 published 项目不进入任何首页网格。
 - published 且既无首页入口又无详情的不可达状态报错。
 - YouTube provider、11 位视频 ID 与无障碍 title 校验。
-- 如保留本地预览视频，必须有 Poster，路径相对 public 且文件真实存在。
-- 路径不得逃逸 public；图片和视频 URL 不以临时绝对本地路径发布。
+- `externalUrl` 不能和 `detailPage: true` 同时设置。
 - design / research 详情正文须具备五类章节和对应锚点；research 可使用独立可见章节名称，不要求捏造设计原型。
 - coursework 详情不套用五章节要求，改为必须有 `CaseSection` Overview（`id="overview"`）和 `CourseworkContent`（`id="original"`）；原文标题与段落不强拆为设计章节。
-- video 类型必须有通过 provider、视频 ID 与 title 校验的 `heroVideo`，不要求 MDX 正文或章节；视频页不渲染 Overview 和案例章节导航。
+- pdf 详情不套用五章节要求，改为 `pdfPage.rail` 至少一项，每一项的 `id` 都要在正文中有对应的 `<section id>`。
+- video 类型必须有通过 provider、视频 ID 与 title 校验的 `heroVideo`，不要求 MDX 正文或章节，有正文时显示在标题下方；视频页不渲染 Overview 和案例章节导航。
 
 `src/content.config.ts` 负责字段和条件校验；
-`scripts/validate-content.ts` 负责重复顺序、可达性、章节和媒体文件检查。
+`scripts/validate-content.ts` 负责重复 ID 与顺序、可达性、章节和视频字段检查。
 脚本已导出 `validateProjectRecords()` 供测试传入记录，导入时不自动读取工作区。
 两者分工互补，新测试覆盖不同项目数量和重排序，不建设新的大型通用内容框架。
 
@@ -236,46 +239,42 @@ portfolio/
 
 ### 6.1 统一身份信息
 
-`profile.ts` 集中维护姓名、介绍和照片。
-当前姓名为 `Yuanqian(Ayla) Liu`，身份栏、首页标题、详情署名与页脚统一读取。
-左栏已无巨型职业标题；求职方向仍由 About 原有介绍表达。
-未显示的 role、approach 等历史数据未在本轮擅自删除。
+`profile.ts` 集中维护姓名、介绍、学历和照片。
+当前姓名为 `Yuanqian (Ayla) Liu`，身份栏、首页标题、详情页标题与详情页顶部统一读取；`about.preferredName`（Ayla）用于问候语和收起后的侧栏。
 
-介绍区首段读取 `about.heading` 与 `statement`：前者以 `<strong>` 显示 `Hi, I’m Yuanqian(Ayla).`，后者保持原文不变。第二段只读取 `about.body`，当前全文为：My interests span human–computer interaction (HCI), design engineering, and data visualization, with a focus on helping people understand complex information and make informed decisions.
-旧 `about.introduction` 已因不再使用而删除，不再拼接旧第二段。`AboutPanel` 保留 `aria-labelledby="about-title"` 和仅供屏幕阅读器读取的 `h2#about-title`，去掉可见标题不会移除章节语义或改变导航目标；不联动修改其他布局。
+介绍区依次读取 `about.greeting` 与 `about.preferredName`、`statement` 与 `focus`、`availability`，显示为问候语、一句专长和跳到页脚的 Open to Work 链接。学历读取 `about.field` 与 `about.program`，显示在侧栏。
+`AboutPanel` 保留 `aria-labelledby="about-title"` 和仅供屏幕阅读器读取的 `h2#about-title`，没有可见标题不影响章节语义或导航目标。
 
-当前照片为 `src/assets/projects/profile/headshot.png`，由 `profile.ts` 导入后通过 `profileData.about.portrait` 提供给侧栏；原 `ayla.jpg` 文件保留，不再作为当前头像显示。
-容器采用 `aspect-ratio: 1 / 1` 与 `border-radius: 50%`，图片继续居中 `object-fit: cover`，无需新增圆形裁切文件或复制资产。
-头像显示宽度为桌面最大 11.25rem（默认 180 px），中等屏幕 7.5rem（120 px），手机 5rem（80 px）。
-桌面照片、姓名和按内容宽度排列的辅助链接组共用居中轴，姓名居中并允许自然换行。窄屏保留左图右文的原结构，链接组在姓名下方的文字列内整体居中，不将整块身份区强行改为单列。
-`portraitAlt` 与 `portraitPosition` 继续在原数据对象维护，无照片时使用姓名缩写降级。
-右侧 About 已是纯文字，不再重复显示照片。
+当前照片为 `src/assets/projects/profile/headshot.png`，由 `profile.ts` 导入后通过 `profileData.about.portrait` 提供给侧栏。
+容器采用 1:1 比例与 `border-radius: 50%`，图片居中 `object-fit: cover`，无需新增圆形裁切文件或复制资产。
+`portraitAlt` 与 `portraitPosition` 在同一数据对象维护，无照片时使用姓名缩写降级。侧栏的尺寸和各宽度下的样子见设计规划 3.2。
 
-`site.ts` 集中保存 Email、LinkedIn、Resume 与 SEO 文案。
-侧栏辅助入口保持 Resume / LinkedIn / Email 顺序与原链接目标，始终纵向三行；组内图标列和文字起点左对齐，链接组按内容宽度整体居中，而非每条链接各自居中。文字前分别显示文档、LinkedIn 和信封图标，颜色共用 `--color-accent` 蓝紫色。不新增 Google Scholar，也不修改链接目的地；外部链接不经过 `withBase()`。
+`site.ts` 集中保存 Email、LinkedIn、GitHub、Resume、页脚时区与状态句、SEO 文案和分享图路径。
+侧栏辅助入口顺序为 Resume / LinkedIn / GitHub / Email；外部链接不经过 `withBase()`。
 顶部只有 About Me、Projects、Others 三个主栏目，不混入其他目录。
 
 ### 6.2 Others：共用项目集合
 
-Others 不再读取网站级 `others` 数组，而是读取同一 Astro `projects` 集合中 `homeSection: others` 的已发布首页项目，复用 `ProjectSummary` 和 `/project/[id]/`。
+Others 读取同一 Astro `projects` 集合中 `homeSection: others` 的已发布首页项目，复用 `ProjectCard` 和 `/project/[id]/`。
 
-| MDX 文件                                              | 名称                           | year | featuredOrder | 类型                                                |
-| ----------------------------------------------------- | ------------------------------ | ---- | ------------- | --------------------------------------------------- |
-| `src/content/projects/following-to-discovery.mdx`     | From Following to Discovery    | 2025 | 60            | `homeSection: others` / `caseStudyType: coursework` |
-| `src/content/projects/evolution-of-commemoration.mdx` | The Evolution of Commemoration | 2026 | 70            | `homeSection: others` / `caseStudyType: coursework` |
-| `src/content/projects/where-is-my-body.mdx`           | Where Is My Body?              | 2023 | 80            | `homeSection: others` / `caseStudyType: video`      |
-| `src/content/projects/linggou-edubot.mdx`             | LingGou EduBot                 | 2024 | 90            | `homeSection: others` / 默认 design 详情语义        |
+| MDX 文件                                              | 名称                           | year | featuredOrder | 类型                                        |
+| ----------------------------------------------------- | ------------------------------ | ---- | ------------- | ------------------------------------------- |
+| `src/content/projects/evolution-of-commemoration.mdx` | The Evolution of Commemoration | 2026 | 50            | `caseStudyType: coursework`                 |
+| `src/content/projects/tutela.mdx`                     | Tutela                         | 2025 | 60            | `caseStudyType: pdf`                        |
+| `src/content/projects/following-to-discovery.mdx`     | From Following to Discovery    | 2025 | 70            | `caseStudyType: coursework`                 |
+| `src/content/projects/linggou-edubot.mdx`             | LingGou EduBot                 | 2024 | 80            | `detailPage: false`，`externalUrl` 指向 PDF |
+| `src/content/projects/where-is-my-body.mdx`           | Where Is My Body?              | 2023 | 90            | `caseStudyType: video`                      |
 
-`experience.ts` 中已无空 `others` 数组与 `OtherEntry` 类型，仅保留原有空 experience / awards 数据；不创建第二套作业清单或内容集合。当前四项已提供，不显示 Draft section；全部隐藏时保留中性空状态。
+五项都设置 `homeSection: others`。全部隐藏时保留中性空状态。
 
 两项 coursework 详情保留现有 Overview；其后通过 `CourseworkContent.astro` 以居中单栏展示原作业完整题目、标题、段落、原图及参考文献。页面章节导航仅保留 Overview（`#overview`）和 Original coursework（`#original`），Hero badge 为 Coursework。
-coursework 与 research 的 Hero 元信息继续将 Team、Duration、Platform 分别显示为 Format、Document date、Methods/tools，复用 team、duration、platforms 等基础字段。Others 四项（含 LingGou）的返回入口指向 Others，Selected Projects 四项返回 Projects。
+coursework 与 research 的 Hero 元信息继续将 Team、Duration、Platform 分别显示为 Format、Document date、Methods/tools，复用 team、duration、platforms 等基础字段。详情页的返回入口按 `homeSection` 决定：PhageX、EchoBloom 返回 Projects，Tutela、两项作业和定格动画返回 Others。
 
 research 模式继续支持 Overview、Research approach、Analysis、Findings、Reflection 五个可见标题和 overview、insight、decisions、prototype、reflection 锚点；当前两项作业不再使用该模式。`caseStudyType` 不会改写 MDX 正文，维护时需同时采用对应结构，而不是仅切换字段。
 
-当前 Document date 分别为 December 2025、January 2026，依据 PDF 导出元数据，不代表已确认的项目持续时间、完成日期或论文发表日期。
+当前 Document date 分别为 December 2025（From Following to Discovery）、January 2026（The Evolution of Commemoration），依据 PDF 导出元数据，不代表已确认的项目持续时间、完成日期或论文发表日期。
 
-Where Is My Body? 使用 `heroVideo` 的 YouTube ID `uyxzaYrkF1g`，首页与详情播放器初始封面复用 `src/assets/projects/where-is-my-body/cover.jpg`，与用户提供的封面一致。播放器提供无障碍 Play 按钮，激活后才加载既有 `youtube-nocookie.com` iframe。用户已确认播放正常，此次补充缺失预览，不将早前本地浏览器结果作为普遍播放阻塞的结论。卡片进入带站点 base 的 `/project/where-is-my-body/`，不直接跳转 YouTube；详情只呈现影片标题、播放器、返回 Others 的入口与 Watch on YouTube 备用链接。年份和简介只在首页卡片展示；详情不增加 Overview、案例正文或章节导航。`summary` 保留用户提供的完整文本：
+Where Is My Body? 使用 `heroVideo` 的 YouTube ID `uyxzaYrkF1g`，首页与详情播放器初始封面复用 `src/assets/projects/where-is-my-body/cover.jpg`，与用户提供的封面一致。播放器提供无障碍 Play 按钮，激活后才加载既有 `youtube-nocookie.com` iframe。用户已确认播放正常，此次补充缺失预览，不将早前本地浏览器结果作为普遍播放阻塞的结论。卡片进入 `/project/where-is-my-body/`，不直接跳转 YouTube；详情只呈现影片标题、简介、播放器、返回 Others 的入口与 Watch on YouTube 备用链接，不增加 Overview、案例章节或章节导航。首页卡片的 `summary` 是一句短简介，用户提供的完整文本写在 MDX 正文里，显示在详情页标题下方：
 
 > A collaborative stop-motion animation created in London in summer 2023, following a bodyless dragon's whimsical journey through the city in search of his missing parts, only to discover he had been whole all along.
 
@@ -326,13 +325,13 @@ Where Is My Body? 使用 `heroVideo` 的 YouTube ID `uyxzaYrkF1g`，首页与详
 它们有实际用途，不作为“文件过多”直接删除；线上更新仍需重新构建。
 保留文件内容版本、图片 alt、纵横比和非首屏 lazy loading 保护。
 
-项目详情仍使用统一 `[id].astro`；案例正文通过 `render(entry)` 与共享 MDX 组件呈现，video 分支不要求或展示案例正文。
-design / research 既有锚点为 overview、insight、decisions、prototype、reflection，研究项目可以改变可见标题而保留这些稳定 ID。coursework 使用 overview 与 original 两个章节目标，完整原文不再强行拆成五个设计阶段。video 使用有效的 `heroVideo`，不设 Overview 或章节导航。
-原五份案例正文和详情路由保留；两项课程作业与一项视频继续使用同一集合和路由，不创建第三层或专门的页面体系。
-PhageX 的 YouTube 视频 ID `rArbDeBju0M` 保持不变，使用现有隐私增强域嵌入和响应式容器。
+项目详情仍使用统一 `[id].astro`；正文通过 `render()` 与共享 MDX 组件呈现，video 分支把正文作为标题下的简介。
+design / research 既有锚点为 overview、insight、decisions、prototype、reflection，研究项目可以改变可见标题而保留这些稳定 ID。coursework 使用 overview 与 original 两个章节目标，完整原文不再强行拆成五个设计阶段。pdf 的章节以 PDF 自身结构为准，左侧导航由 `pdfPage.rail` 决定。video 使用有效的 `heroVideo`，不设 Overview 或章节导航。
+所有类型使用同一集合和路由，不创建第三层或专门的页面体系。
+PhageX 的头图视频（YouTube `rArbDeBju0M`）和 Tutela 正文里的视频（`JR25iHxkywU`）用隐私增强域直接嵌入，带 `loading="lazy"`；只有 video 类型的页面在点击 Play 后才加载播放器。
 详情视频不因首页卡片改为静态图片而被恢复成封面。
 
-本地视频只按实际需要保存在 public；长视频优先沿用外部嵌入。
+目前没有本地视频；长视频优先沿用外部嵌入。
 不把原始作品集 PDF、未压缩视频、设计工程和整套拆页放进发布仓库。
 图片体积目标不是硬性删除条件，优先保留可读性并检查优化后的输出。
 
@@ -341,7 +340,7 @@ PhageX 的 YouTube 视频 ID `rArbDeBju0M` 保持不变，使用现有隐私增�
 - `src/assets/projects/following-to-discovery/`：`cover.webp`、`explore-2015.jpg`、`explore-comparison.jpg`；两张截图来自第一份 PDF 的原图。
 - `src/assets/projects/evolution-of-commemoration/`：保留 `cover.svg`、`cooccurrence.jpg`（原图 6）、`crosstab.jpg`（原图 8）；补充 figure-1 至 figure-5、figure-7、figure-9、figure-10、figure-11-1 至 figure-11-7、figure-12、figure-13 对应素材，按原作业顺序展示全部 19 张图。
 - 两份封面（`cover.webp`、`cover.svg`）均为原图的 16:9 展示组合，不生成虚构研究结果。保留源图可读性，排除 PDF 页眉和学生学号。
-- 首页卡片和现有 Overview 均不变；后续完整恢复原文。第一篇约 2,050 词、11 条参考文献、2 张图；第二篇对应原 13 页、19 张图、2 条参考文献。保留原始标题层级、段落、图片顺序与引用，不用改写叙事替代原文。
+- 现有 Overview 不变，其后是完整原文。第一篇约 2,050 词、11 条参考文献、2 张图；第二篇对应原 13 页、19 张图、2 条参考文献。保留原始标题层级、段落、图片顺序与引用，不用改写叙事替代原文。
 - 原 PDF 不复制进公开站点、不提供下载链接。只清理 PDF 提取造成的空格与段落断行，并移除页眉、学号；不做编辑性改写、纠正或删减原论点。
 - 按用户最新要求恢复原文的统计数字及 Formulaicity Index / H2 等结论，替代此前不重新发布 FI 数值的处理规则。页面明确是既往课程作业原文；忠实呈现不等于独立验证数值有效性或因果推论，不新增已发表、原创用户测试或新验证声明。
 
@@ -363,8 +362,8 @@ PhageX 的 YouTube 视频 ID `rArbDeBju0M` 保持不变，使用现有隐私增�
 2. 更换域名时，同步修改 `site`、Pages 设置与 DNS，然后重新构建。
 3. 每次 URL 变更重新构建，核查 Canonical、OG URL、Sitemap、图片与导航。
 4. 页面链接测试从生成首页的 Canonical 读取 base，不固定断言 `/portfolio/`；`tests/dev-image-version.test.ts` 中的 `/portfolio/...` 仅为路径示例数据，不代表站点 base。
-   首页标题已读取姓名 + Portfolio，详情标题读取项目名 + 姓名，可访问名称同步。
-   分享图片仍需真实配置；Sitemap 不包含 draft、archived 或无详情页的项目路由。
+   首页标题读取姓名与 `focus`，详情标题读取项目名 + 姓名。
+   分享图片是 `public/images/og.jpg`，路径在 `site.ts` 的 `socialImagePath`；Sitemap 不包含 draft、archived 或无详情页的项目路由。
 
 ## 10. 日常维护与自动检查
 
@@ -378,18 +377,18 @@ npm run ci
 
 本地入口为根路径 `http://localhost:4321/`。
 `npm run ci` 当前依次执行 Astro 检查、内容验证、格式检查、构建和测试。
+改动样式时另用截图对比检查外观：改动前 `npm run visual:baseline`，改动后 `npm run visual`；说明见 README 的 “Visual check”。它不在 `npm run ci` 里。
 测试包含读取 dist 的页面断言，因此不能在未构建的全新目录里只跑测试并期待完整通过。
-Node 版本继续由 `.nvmrc` 与工作流统一，提交 `package-lock.json`，不随本轮布局升级依赖。
+Node 版本继续由 `.nvmrc` 与工作流统一，提交 `package-lock.json`。
 
 ### 10.2 当前项目维护方式
 
 1. 从更新后的 MDX 模板建立项目和同 ID 图片目录。
 2. 填基础信息、一张卡片图、可选详情正文。
 3. 通过 status、featuredOrder、detailPage 管理可见性、全局唯一排序及详情；homeSection 选择 Projects 或 Others。
-4. caseStudyType 选择 design、research、coursework、video 或 pdf 详情语义（pdf 为按项目 PDF 重建的详情，结构、样式与验收方法见设计规划 7.2）；课程作业复制现有 coursework MDX 以保留 Overview + CourseworkContent 结构，类型字段不会自动改写正文。视频可复制 where-is-my-body.mdx，只需有效 heroVideo，不要求 MDX 章节。不再手动同步 hero / standard / compact 层级来适配位置。
+4. caseStudyType 选择 design、research、coursework、video 或 pdf 详情语义（pdf 为按项目 PDF 重建的详情，结构、样式与验收方法见设计规划 7.2）；课程作业复制现有 coursework MDX 以保留 Overview + CourseworkContent 结构，类型字段不会自动改写正文。视频可复制 where-is-my-body.mdx，只需有效 heroVideo，不要求 MDX 章节。只想让卡片打开外部链接时，用 `detailPage: false` 加 `externalUrl`。
 5. 运行完整检查，预览手机与桌面，再由用户决定提交发布。
 
-首页已不受旧展示类型限制；兼容字段可暂留，清理原则见第 5.3 节。
 替换照片时覆盖现有文件；改文件名才修改 import，不重复保留两套维护教程。
 修改详情文件名会改变 URL，已有公开链接需另行评估兼容。
 
