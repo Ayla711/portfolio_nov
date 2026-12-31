@@ -1,9 +1,9 @@
 # Yuanqian(Ayla) Liu 个人作品集网站设计规划
 
-> 版本：V2.0 · 更新于 2026-11-05  
-> 状态：已部署于 https://yuanqianayla.com/；五个设计项目详情页正按第 7.1 节逐个改为基于 PDF 的版本  
+> 版本：V2.0 · 更新于 2026-12-31  
+> 状态：已部署于 https://yuanqianayla.com/；PhageX、EchoBloom、Tutela 的详情页已按第 7.1 节改为基于 PDF 的版本  
 > 方向：Software Product、UX Design、Design Engineering  
-> 核心结构：顶部导航 + 左侧照片与姓名 + 右侧个人介绍与双列项目卡片
+> 核心结构：顶部导航 + 左侧可收起的照片与姓名 + 右侧个人介绍、双列项目卡片与一行横向滚动的 Others
 
 ## 0. 文档职责与状态
 
@@ -75,26 +75,25 @@
 │                       About Me   Projects   Others             │
 ├──────────────────┬─────────────────────────────────────────────┤
 │                  │ 开篇个人介绍（不显示 About Me 标题）         │
-│  个人图片        │ 简短个人介绍、关注方向、工作方式              │
-│                  │                                             │
-│  Yuanqian(Ayla)   ├─────────────────────────────────────────────┤
-│  Liu             │ Selected Projects                           │
+│  个人图片        │ 一句专长 + Open to Work 链接                 │
+│  姓名            │                                             │
+│  学历            ├─────────────────────────────────────────────┤
+│  猫咪签名        │ Selected Projects                           │
 │                  │ ┌──────────────────┐ ┌──────────────────┐   │
-│  简历 / 联系入口 │ │ 项目 A · 横图    │ │ 项目 B · 横图    │   │
-│  简洁辅助链接    │ │ 标题 + 简短说明  │ │ 标题 + 简短说明  │   │
-│                  │ └──────────────────┘ └──────────────────┘   │
-│                  │ ┌──────────────────┐ ┌──────────────────┐   │
+│  Resume          │ │ 项目 A · 横图    │ │ 项目 B · 横图    │   │
+│  LinkedIn        │ │ 标题 + 简短说明  │ │ 标题 + 简短说明  │   │
+│  GitHub          │ └──────────────────┘ └──────────────────┘   │
+│  Email           │ ┌──────────────────┐ ┌──────────────────┐   │
 │                  │ │ 项目 C          │ │ 项目 D          │   │
 │                  │ └──────────────────┘ └──────────────────┘   │
 │                  ├─────────────────────────────────────────────┤
-│                  │ Others                                      │
-│                  │ ┌──────────────────┐ ┌──────────────────┐   │
-│                  │ │ 课程作业 F       │ │ 课程作业 G       │   │
-│                  │ │ 同款横图与卡片   │ │ 同款横图与卡片   │   │
-│                  │ └──────────────────┘ └──────────────────┘   │
-│                  │ ┌──────────────────┐ ┌──────────────────┐   │
-│                  │ │ 定格动画 H       │ │ LingGou EduBot   │   │
-│                  │ └──────────────────┘ └──────────────────┘   │
+│                  │ Others                          ⏮  ⏸  ⏭    │
+│                  │ ┌────────────┬────────────┬────────────┐    │
+│                  │ │ 01         │ 02         │ 03         │ →  │
+│                  │ └────────────┴────────────┴────────────┘    │
+│                  │                 ━  ─  ─                     │
+│                  ├─────────────────────────────────────────────┤
+│                  │ 页脚：Say hello、邮箱        安娜堡时间      │
 └──────────────────┴─────────────────────────────────────────────┘
 ```
 
@@ -102,7 +101,7 @@
 - 左侧是身份区域，右侧才是正文；不要形成“侧栏 + 单项目左文 + 单项目右图”的三窄栏。
 - 页面统一纵向滚动，不建立左右各自滚动的窗口。
 - 照片、介绍、卡片都不设置整屏最小高度，不用巨大留白撑满首屏。
-- Selected Projects 按 PhageX、EchoBloom、The Reading Pensieve、Tutela 排列；Others 按两项课程作业、定格动画、LingGou EduBot 排列，所有卡片保持正常宽度，不横跨两列。
+- Selected Projects 按 The Reader’s Atlas、PhageX、EchoBloom、The Reading Pensieve 排列，卡片保持正常宽度，不横跨两列。Others 按 The Evolution of Commemoration、Tutela、From Following to Discovery、LingGou EduBot、Where Is My Body? 排列，放在一行横向滚动的胶片里。
 
 ### 2.2 顶部导航
 
@@ -114,11 +113,11 @@ About Me     Projects     Others
 
 当前已实现的锚点：
 
-| 导航     | 首页目标    | 说明                                             |
-| -------- | ----------- | ------------------------------------------------ |
-| About Me | `#about-me` | 右侧首段个人介绍                                 |
-| Projects | `#projects` | 标题可显示为 Selected Projects                   |
-| Others   | `#others`   | 两项既往课程作业、定格动画与 LingGou EduBot 卡片 |
+| 导航     | 首页目标    | 说明                                                |
+| -------- | ----------- | --------------------------------------------------- |
+| About Me | `#about-me` | 右侧首段个人介绍                                    |
+| Projects | `#projects` | 标题可显示为 Selected Projects                      |
+| Others   | `#others`   | 两项既往课程作业、Tutela、LingGou EduBot 与定格动画 |
 
 - 三项是同一首页的章节入口，不新增三个中间页面。
 - 在项目详情页点击导航，应直接返回首页对应章节。
@@ -131,21 +130,20 @@ About Me     Projects     Others
 
 ### 3.1 已确认内容
 
-- 完整显示名为 **Yuanqian(Ayla) Liu**，括号内外的拼写保持用户提供形式。
+- 完整显示名为 **Yuanqian (Ayla) Liu**（2026-12-07 起括号前有空格）；侧栏收起时只显示 Ayla。
 - 删除原大字号职业标题，不用另一条大字号职业称谓替代。
 - 图片与姓名成为侧栏的主要识别元素。
 - 姓名居中并允许自然换行，但不能截断或省略。
 
 ### 3.2 当前实现
 
-- 个人照片使用用户指定的 `src/assets/projects/profile/headshot.png`，继续从 `profileData.about.portrait` 读取；原 `ayla.jpg` 保留，不再作为当前头像显示。
-- 桌面照片位于姓名上方，使用 1:1 容器与 50% 圆角形成圆形头像，居中 cover 裁切。头像适当缩小为桌面 180 px（11.25rem）、中等屏幕 120 px（7.5rem）、手机 80 px（5rem），不新增单独裁切文件。
-- 桌面照片、姓名与辅助链接组共享同一中心轴；姓名居中并可自然换行，链接组按内容宽度整体居中。窄屏保留照片在左、文字在右的排列，链接组在姓名下方的文字列内整体居中。
+- 个人照片使用用户指定的 `src/assets/projects/profile/headshot.png`，从 `profileData.about.portrait` 读取。
+- 侧栏在任何宽度都在正文左侧，自上而下是照片、姓名、学历、猫咪签名和四个链接，共享同一中心轴。照片使用 1:1 容器与 50% 圆角形成圆形头像，居中 cover 裁切；展开时占侧栏宽度的 80%，侧栏 13rem 起固定为最大 9.75rem，不新增单独裁切文件。
+- 侧栏可以用按钮收起成 3rem 宽，只留照片、短名字和四个图标；宽屏时按钮在照片旁边，窄屏时在侧栏最下面。
 - 右侧 About Me 不再重复展示个人照片。
-- Resume、LinkedIn 和 Email 始终纵向排列为三行，组内图标列与文字起点左对齐，不逐行居中。各自在文字前显示文档、LinkedIn 和信封图标，图标沿用网站 `--color-accent` 蓝紫色。顺序及链接目标保持不变，不新增 Google Scholar；主章节导航由顶栏承担。
-- 原 statement 移入 About Me，旧 Research–Design–Build 侧栏标签不再显示；已有个人信息数据未批量删除。
-- 姓名旁不再显示猫咪 Logo；同一 `public/images/personal-mark.svg` 改作全站浏览器标签页图标（favicon）。方形画布让猫咪纵向视觉占比增加约 16%，保留路径和配色、不裁耳朵；不扩大浏览器自身的图标槽，不恢复旧 CSS 三条信号线。
-- 桌面侧栏在高度足够时 sticky；窗口较矮或宽度不超过 60rem 时恢复正常文档流，避免独立滚动窗口。
+- Resume、LinkedIn、GitHub 和 Email 纵向排列为四行，图标列与文字起点左对齐，链接组整体居中。各自带文档、LinkedIn、GitHub 和信封图标，图标沿用网站 `--color-accent` 颜色。侧栏较窄时文字移到图标下面，收起后只显示图标。主章节导航由顶栏承担。
+- 学历下面有一个静态的猫咪签名；姓名旁不显示猫咪 Logo，`public/images/personal-mark.svg` 用作全站浏览器标签页图标（favicon）。
+- 侧栏在任何宽度都吸顶；只有窗口高度不超过 38rem 时随页面滚动，避免底部的内容看不到，也不产生独立滚动窗口。
 
 ## 4. 右侧首段：About Me
 
@@ -153,14 +151,15 @@ About Me 必须先于项目出现，不再作为页尾内容。
 
 当前不显示独立的“About Me”视觉标题；保留仅供屏幕阅读器读取的同名 `h2`、原章节标识和顶部 About Me 导航，不影响页面语义与锚点跳转。
 
-正文固定为两个短段落，均集中在 `profile.ts`：
+正文都集中在 `profile.ts`，共三部分：
 
-1. 首段以加粗的 **Hi, I’m Yuanqian(Ayla).** 开头（`about.heading`），随后接原有 `statement`，其文字保持不变：I design and prototype research-driven software experiences that make emerging technologies understandable, useful, and human.
-2. 第二段仅使用 `about.body`，整段替换为：My interests span human–computer interaction (HCI), design engineering, and data visualization, with a focus on helping people understand complex information and make informed decisions.
+1. 问候语 **Hi, I’m Ayla.**（`about.greeting` 与 `about.preferredName`）。名字由 `AylaLoop.astro` 做成八秒一轮、从 “Ayla.” 变成猫咪签名再变回来的动画，点击可以暂停；开了“减少动态效果”时名字不动。
+2. 一句专长：I focus on UX design and full-stack development.（`statement` 与 `focus`，后者加粗）。
+3. **Open to Work** 链接（`availability`），跳到页脚的联系方式。
 
-原第二段不再保留或拼接；未使用的 `about.introduction` 字段已删除。介绍不设固定高度，不添加未经提供的院校、学位、身份或工作经历。本次只调整可见标题与文案，其他布局保持不变。
+内容栏 32rem 起问候语与专长左右并排，更窄时上下排。学历放在侧栏，不在这里重复；介绍不设固定高度。
 
-图片移至侧栏后，About Me 以正文为主，使用浅薄荷与淡紫的轻量局部渐变，没有将原大幅页尾背景原样搬到首屏。Email 辅助入口留在侧栏和页尾，不在 About 重复列出全部外链。
+这一区以文字为主，背景是浅蓝的局部渐变加细颗粒，没有将原大幅页尾背景原样搬到首屏。Email 入口在侧栏和页脚，不在 About 重复列出全部外链。
 
 在常见桌面视口中尽量让 About Me 后能看到 Projects 标题或首排卡片的一部分，但不牺牲正文可读性，不承诺所有屏幕固定“完整一屏”。
 
@@ -168,40 +167,41 @@ About Me 必须先于项目出现，不再作为页尾内容。
 
 ### 5.1 已确认结构
 
-- 桌面端在右侧内容区形成两列项目列表。
+- 右侧内容区 32rem 起形成两列项目列表，更窄时单列。
 - 每张卡片代表一个项目，单项面积明显小于 V1 长篇模块。
 - 原“前两项完整、后三项紧凑”的面积分级被本轮要求替代。
-- PhageX 与 EchoBloom 暂保留前两个位置，通过首排位置突出，不再自动跨列或占据超大高度。
+- 靠前的项目只通过位置突出，不再自动跨列或占据超大高度。
 - 所有项目可替换；不按项目名写固定宽度或专属首页模板。
 
 ### 5.2 当前卡片结构
 
-Selected Projects 与 Others 的所有首页项目均使用同一 `ProjectSummary` 卡片结构：
+Selected Projects 与 Others 的所有首页项目均使用同一个 `ProjectCard` 组件：
 
 ```text
 单张横向封面（16:9）
-项目名称 + 年份
+项目名称 + 入口提示（View project / View PDF / Visit site）
 一句核心介绍
-精简个人角色 + 最多两个能力关键词
-项目详情入口（启用详情时）
+年份 / 个人角色
 ```
+
+Others 的卡片多一圈胶片边框，编号和年份写在边框上，不显示角色。
 
 - 项目名称和一句说明优先；年份作为轻量辅助信息。
 - 介绍建议 15–25 个英文单词，尽量控制在 2–3 行，不用截断掩盖关键信息。
-- 每卡只出现一份精简角色信息，避免角色、平台和能力标签重复表达。
+- 每卡最多出现一份精简角色信息；平台和能力标签不放在卡片上。
 - 首页不再展开 Challenge / My contribution / Outcome，也不保留四格事实表和工具长列表。
 - 这些研究、贡献、结果与媒体仍保留在已有项目详情中，不因首页精简而删除。
-- 默认统一使用静态封面；本轮不新增首页自动播放、轮播或悬停切换。
-- 启用详情的项目采用整卡链接，卡内不再嵌套链接或按钮；“View project”为可见入口提示。
+- 统一使用静态封面，卡片里不播放视频。Others 一行每 5 秒自动走一格，鼠标或键盘焦点在上面时暂停，也可以用按钮停掉；开了“减少动态效果”时默认不走。
+- 启用详情的项目采用整卡链接，卡内不再嵌套链接或按钮；“View project”为可见入口提示，卡片窄于 24rem 时只显示箭头，文字留给屏幕阅读器。
 - 详情未启用的项目不能显示通往不存在页面的 View project。
 
 ### 5.3 当前密度与对齐
 
 - 卡片采用上图下文，不继续在每张半宽卡内套左右布局。
 - 两列等宽，行内顶部对齐；统一媒体比例和内边距即可，不要求所有行强行同高。
-- 当前列间距 1.5rem（默认 24 px）、行间距 1.75rem（默认 28 px），正文内边距桌面约 18 px、手机 16 px。
+- 当前两列时列间距 1.5 到 2.75rem、行间距 3 到 4rem，单列时行间距 2.75rem；封面与文字的间距 0.875 到 1.25rem。
 - 长标题允许两行；不为了保持格子高度缩成难读小字。
-- 当前项目标题响应式约 20–24 px，摘要 16 px，辅助信息约 12–14 px。
+- 当前项目标题响应式约 20–27 px，摘要 15–16 px，辅助信息约 13–13.5 px；Others 的标题统一约 18 px。
 - 不保留旧版 45–72 px 项目大标题，也不沿用每项目数十像素的大段上下留白。
 - 不用瀑布流打乱阅读顺序；视觉顺序、键盘顺序与内容排序一致。
 
@@ -211,23 +211,25 @@ Selected Projects 与 Others 的所有首页项目均使用同一 `ProjectSummar
 
 | 当前顺序 | 项目                 | 卡片应让人快速理解的重点                                 |
 | -------- | -------------------- | -------------------------------------------------------- |
-| 1        | PhageX               | 跨智能眼镜与手机的防诈骗交互概念；明确概念与模拟验证边界 |
-| 2        | EchoBloom            | 声音输入到音乐与动态视觉的交互原型，体现构建能力         |
-| 3        | The Reading Pensieve | 为实体阅读补充投影注释与记忆提示的体验概念               |
-| 4        | Tutela               | 隐蔽的可穿戴交互与实体原型研究，作为补充而非主推         |
+| 1        | The Reader’s Atlas   | 把书中段落和它描写的地点放在一起的文学地图，有上线的网站 |
+| 2        | PhageX               | 跨智能眼镜与手机的防诈骗交互概念；明确概念与模拟验证边界 |
+| 3        | EchoBloom            | 声音输入到音乐与动态视觉的交互原型，体现构建能力         |
+| 4        | The Reading Pensieve | 为实体阅读补充投影注释与记忆提示的体验概念               |
 
 本表序号仅用于规划排序，不显示为网站永久编号。新增或下线项目不得要求重新修改导航；首页不是固定五格模板。
 
 ## 6. Others 与已移除栏目
 
-### 6.1 Others：两项既往课程作业、定格动画与 LingGou EduBot
+### 6.1 Others：课程作业、Tutela、LingGou EduBot 与定格动画
 
-Others 的前两项内容是用户提供的两份 PDF 对应的既往课程作业，不是重新包装的研究项目。首页两张作业卡片及现有 Overview 均保持不变；Overview 后展示原 PDF 正文，而不是概括改写的项目叙事。第三项是 Where Is My Body?（2023）定格动画，进入同站极简视频详情页。LingGou EduBot 移至 Others 末尾（`featuredOrder: 90`），保留完整既有设计案例详情。不再显示 `Draft section` 待补提示；Tutela 保留在 Selected Projects。
+Others 现有五项，大致从新到旧排列，Tutela 提前到第二。两项课程作业对应用户提供的两份 PDF，不是重新包装的研究项目：Overview 后展示原 PDF 正文，而不是概括改写的项目叙事。Tutela 于 2026-12-07 从 Selected Projects 移来，保留基于 PDF 的详情页。LingGou EduBot 的卡片外链到 PDF。Where Is My Body?（2023）进入同站极简视频详情页。
 
 | 展示名称                       | 内容 ID                      | 年份 / 文档日期      | 叙事重点                                                                    |
 | ------------------------------ | ---------------------------- | -------------------- | --------------------------------------------------------------------------- |
-| From Following to Discovery    | `following-to-discovery`     | 2025 / December 2025 | 以小红书发现页为例，讨论推荐机制、可见性、社会比较与用户管理受众的策略      |
 | The Evolution of Commemoration | `evolution-of-commemoration` | 2026 / January 2026  | 苏格兰墓碑铭文的文本挖掘与可视化，关注程式化语言、家庭关系及女性文本可见性  |
+| Tutela                         | `tutela`                     | 2025                 | 隐蔽的可穿戴交互与实体原型研究                                              |
+| From Following to Discovery    | `following-to-discovery`     | 2025 / December 2025 | 以小红书发现页为例，讨论推荐机制、可见性、社会比较与用户管理受众的策略      |
+| LingGou EduBot                 | `linggou-edubot`             | 2024                 | 面向 STEAM 学习的模块化机器人，外链 PDF                                     |
 | Where Is My Body?              | `where-is-my-body`           | 2023                 | 2023 年夏在伦敦协作制作的定格动画，以无身体的龙寻找缺失部件的城市旅程为故事 |
 
 两项课程作业的文档日期来自源 PDF 导出元数据，只表示 Document date，不将它们写为研究开展周期、完成时间或发表日期。
@@ -236,17 +238,19 @@ Where Is My Body? 使用用户指定的完整简介，不截短或改写：
 
 > A collaborative stop-motion animation created in London in summer 2023, following a bodyless dragon's whimsical journey through the city in search of his missing parts, only to discover he had been whole all along.
 
+（2026-12-07 更新：首页卡片改用一句短简介，上面这段完整简介移到视频页标题下方。）
+
 ### 6.2 布局、内容与素材边界
 
-- Others 与 Selected Projects 共用同款卡片：一张 16:9 横图、标题、年份、简介、角色、前两个能力标签与详情入口；桌面每行两项，手机单列。
-- 使用同一 Astro projects 内容集合，首页通过 `homeSection` 分区，不另建一份网站级作业清单。两项作业使用 `caseStudyType: coursework`，定格动画使用 `caseStudyType: video`，LingGou 保留 design 详情语义；四项均使用既有 `/project/[id]/` 层级的详情页，不增加第三层。
-- 两项课程作业的首页简介与现有 Overview 不改；其后用居中单栏忠实呈现原文完整题目、标题层级、段落、原图及参考文献。第一篇约 2,050 词、11 条参考文献、2 张图；第二篇对应原 13 页、19 张图、2 条参考文献，图文顺序与原作业一致。
-- 定格动画排在两项作业之后（`featuredOrder: 80`），封面使用视频公开缩略图的本地文件 `src/assets/projects/where-is-my-body/cover.jpg`；点击卡片进入同站视频详情，不直接跳转 YouTube。
+- Others 与 Selected Projects 共用 `ProjectCard`，排成一行横向滚动的胶片：内容栏 51rem 起同时显示三张，32rem 起两张，更窄时一张。可以滑动、用标题旁的播放按钮，或用行下方的位置按钮切换。
+- 使用同一 Astro projects 内容集合，首页通过 `homeSection` 分区，不另建一份网站级作业清单。两项作业使用 `caseStudyType: coursework`，Tutela 使用 `pdf`，定格动画使用 `video`，四项均使用既有 `/project/[id]/` 层级的详情页，不增加第三层；LingGou 没有站内详情页。
+- 两项课程作业的现有 Overview 不改；其后用居中单栏忠实呈现原文完整题目、标题层级、段落、原图及参考文献。第一篇约 2,050 词、11 条参考文献、2 张图；第二篇对应原 13 页、19 张图、2 条参考文献，图文顺序与原作业一致。
+- 定格动画排在最后（`featuredOrder: 90`），封面使用视频公开缩略图的本地文件 `src/assets/projects/where-is-my-body/cover.jpg`；点击卡片进入同站视频详情，不直接跳转 YouTube。
 - 原图从 PDF 中提取，移除页眉和学号，不直接展示整页报告。封面可用原图组合，不生成不存在的实验、界面或结果。
 - 原文措辞、论点、统计数字及 Formulaicity Index / H2 等原有结论按用户要求完整恢复，不做编辑性改写或纠正；只处理 PDF 提取造成的空格、断行与段落换行，并移除页眉和学号。此前省略有疑义 FI 数字的规则不再适用于这两篇原文展示。
 - 页面明确属于既往课程作业；忠实转载不表示本站独立确认了原文的数值、因果关系或验证结果，也不新增发表、用户测试或产品原型声明。
 - 原 PDF 不复制到网站目录，也不提供公开下载链接。
-- 当前四项内容已提供，不再要求用户填 Others 空数组；若将来全部隐藏，保留明确的空状态和有效章节目标，而不是伪造内容。
+- 当前五项内容已提供；若将来全部隐藏，保留明确的空状态和有效章节目标，而不是伪造内容。
 
 ### 6.3 Education 已移除
 
@@ -256,6 +260,7 @@ Where Is My Body? 使用用户指定的完整简介，不截短或改写：
 
 参考 ruocanpeng.com 的页脚结构，但保持本站浅色：
 
+- （2026-12-14 更新：页脚改为左右两部分。左边是 Say hello、邮箱地址和 Copy 按钮；右边是表盘、地点、精确到分钟的时间，下面是状态句。内容栏窄于 38rem 时上下排、靠左。背景是浅蓝灰加细颗粒。下面两处和它不同的以这里为准。）
 - 三段式：左侧一句"现在在做什么"的状态，中间小字 “Say hello ↗”（mailto），右侧安娜堡实时时间 “hh:mm:ss AM / Ann Arbor, MI”（`America/Detroit`，每秒刷新，访客在哪里看都是安娜堡时间）。不再显示版权行，也不重复左栏已有的 Resume / LinkedIn / Email 链接。
 - 状态句按安娜堡当前小时切换，文案和时段都在 `src/data/site.ts` 的 `footerStatuses`（`from` 为起始小时，取最后一个满足 `hour >= from` 的条目）。人设：会很多技能、设计和工程都感兴趣、不断扩展 skillset、夜猫子、点子多。当前文案：
   - 0:00 Night owl mode: shipping one more idea
@@ -272,7 +277,7 @@ Where Is My Body? 使用用户指定的完整简介，不截短或改写：
 
 ## 7. 项目详情页与两层结构
 
-Others 的两项课程作业保留原文展示，第三项定格动画使用极简视频详情；原五个设计项目中，PhageX、EchoBloom、Tutela 的详情正文按第 7.1 节逐个改为基于 PDF 的版本，URL 保持不变；The Reading Pensieve 和 LingGou EduBot 不再有站内详情页，卡片外链到 PDF（见 7.1 外链项目）。
+Others 的两项课程作业保留原文展示，定格动画使用极简视频详情；原五个设计项目中，PhageX、EchoBloom、Tutela 的详情正文按第 7.1 节逐个改为基于 PDF 的版本，URL 保持不变；The Reading Pensieve 和 LingGou EduBot 不再有站内详情页，卡片外链到 PDF（见 7.1 外链项目）。
 
 原五个设计项目在改版前使用以下模板章节（某项目按第 7.1 节改版后，这五章不再约束该项目）：
 
@@ -284,11 +289,11 @@ Others 的两项课程作业保留原文展示，第三项定格动画使用极�
 
 两项作业仍复用详情模板，Hero 标识为 Coursework；章节导航只显示 Overview（`#overview`）和 Original coursework（`#original`）。现有 Overview 后由 `CourseworkContent` 展示完整原文，单栏居中阅读，不再拆成 Research approach / Analysis / Findings / Reflection。元信息标签保留 Format、Document date、Methods/tools，不把文档日期当作 Duration。`research` 仍是可选的五章节详情模式，但当前两项作业不使用它。
 
-Where Is My Body? 的详情路由为 `/project/where-is-my-body/`（带站点配置的 base），仅展示影片标题、YouTube 视频 `uyxzaYrkF1g` 播放器、返回 Others 入口与 Watch on YouTube 备用链接。播放器初始复用与用户提供封面一致的本地 `cover.jpg`，提供可通过键盘操作的 Play 按钮，激活后才加载 `youtube-nocookie.com` iframe。用户已确认可以播放，本轮处理的是缺少预览，不将此前本地浏览器结果视为普遍播放故障。年份和简介只在首页卡片展示；详情不显示 Overview、案例章节或章节导航，也不要求编写 MDX 章节。
+Where Is My Body? 的详情路由为 `/project/where-is-my-body/`（带站点配置的 base），仅展示影片标题、完整简介、YouTube 视频 `uyxzaYrkF1g` 播放器、返回 Others 入口与 Watch on YouTube 备用链接。播放器初始复用与用户提供封面一致的本地 `cover.jpg`，提供可通过键盘操作的 Play 按钮，激活后才加载 `youtube-nocookie.com` iframe。用户已确认可以播放，本轮处理的是缺少预览，不将此前本地浏览器结果视为普遍播放故障。年份只在首页卡片展示；详情不显示 Overview、案例章节或章节导航，也不要求编写 MDX 章节，MDX 正文里的文字显示在标题下方。
 
 PhageX 已有的 YouTube 头部视频（`rArbDeBju0M`）、播放器行为及局部紧凑排版维持现状，不因首页卡片统一而回退为图片。其他项目的详情头图也不受本轮影响。
 
-案例详情页保留上一项 / 下一项、返回所在首页分区、简历或联系入口；视频页保持极简并提供返回 Others 的入口。Selected Projects 四项返回 Projects，Others 四项（含 LingGou）返回 Others。允许未来项目仅在首页展示，但不能为其制造无效详情链接。顶栏仍只有 About Me、Projects、Others 三项。
+案例详情页保留上一项 / 下一项、返回所在首页分区、简历或联系入口；视频页保持极简并提供返回 Others 的入口。现有六个详情页中，PhageX、EchoBloom 返回 Projects，Tutela、两项课程作业和定格动画返回 Others。允许未来项目仅在首页展示，但不能为其制造无效详情链接。顶栏仍只有 About Me、Projects、Others 三项。
 
 ### 7.1 五个设计项目详情页：基于 PDF 重建（2026-11-05 确认）
 
@@ -528,19 +533,21 @@ PhageX 已有的 YouTube 头部视频（`rArbDeBju0M`）、播放器行为及局
 
 ### 8.2 当前宽度
 
-首页最大宽度为 90rem（默认 1440 px），左侧身份栏为 15rem（默认 240 px），左右区域间距为 3rem（默认 48 px）。这些首页数值不强制重排项目详情页。
+首页最大宽度为 87rem（默认 1392 px）。左侧身份栏在窗口 38rem 以下为 5 到 8.5rem，38rem 起为 9 到 14rem，收起时固定 3rem。左右区域间距随窗口从 0.875rem 增加到 6rem。这些首页数值不强制重排项目详情页。
 
-空间不足时先将身份栏移到正文上方，再让项目区切成单列，而不是持续缩小文字维持旧宽侧栏。
+全站按窗口宽度切换的断点只有三个：38rem（离开手机样式）、60rem（宽屏的间距，详情页内容并排）、74rem（PDF 详情页左侧出现章节导航）。组件需要适应自己所在的栏时，用 container query 按栏的宽度切换。
+
+空间不足时侧栏先变窄、精简文字，项目区再切成单列；访客也可以把侧栏收起，把宽度让给正文。
 
 ### 8.3 各屏幕行为
 
-| 场景     | 身份区                     | 内容与导航                                                 |
-| -------- | -------------------------- | ---------------------------------------------------------- |
-| 宽桌面   | 左侧图片与姓名             | 顶部三导航；右侧 About Me + 两列项目 + Others              |
-| 中等屏幕 | 缩窄侧栏或移至正文上方     | 只在卡片仍可读时保留两列，不造成横向溢出                   |
-| 手机     | 图片与姓名在上方，正常滚动 | 三导航可访问；About Me 在项目之前；项目单列，随后为 Others |
+| 场景     | 身份区                             | 内容与导航                                                   |
+| -------- | ---------------------------------- | ------------------------------------------------------------ |
+| 宽桌面   | 左侧图片与姓名，收起按钮在照片旁边 | 顶部三导航；右侧 About Me + 两列项目 + Others 一行三张       |
+| 中等屏幕 | 侧栏变窄，仍在左侧                 | 内容栏 32rem 起保留两列；Others 一行两张                     |
+| 手机     | 窄侧栏仍在左侧，文字在图标下面     | 三导航可访问；About Me 在项目之前；项目单列，Others 一次一张 |
 
-当前在 60rem 以下将身份区移到正文上方，在 38rem 以下将项目区切换为单列。最终浏览器验收仍需覆盖断点附近与长文本；主体文字保持可读，重要信息不依赖 hover。
+侧栏在任何宽度都在正文左侧。项目区的列数看内容栏的宽度，不看窗口：32rem 起两列，更窄时单列。最终浏览器验收仍需覆盖断点附近与长文本；主体文字保持可读，重要信息不依赖 hover。
 
 ### 8.4 图片与可访问性
 
@@ -555,10 +562,10 @@ PhageX 已有的 YouTube 头部视频（`rArbDeBju0M`）、播放器行为及局
 
 - 个人名字、图片、介绍与链接从明确的数据入口维护，不在多个组件各写一份。
 - Selected Projects 与 Others 都由独立项目 MDX 管理，排序和上下线不依赖手动复制网页。
-- `homeSection` 决定进入 projects 或 others，默认 projects；LingGou 设置为 others 并以 `featuredOrder: 90` 排在末尾。`caseStudyType` 决定 design、research、coursework 或 video 详情语义，默认 design，LingGou 保留此默认值和完整详情。Others 的两项作业使用 coursework，定格动画使用 video；video 必须配置有效的 `heroVideo`，不要求 MDX 章节，其他类型字段不会自动改写正文。
+- `homeSection` 决定进入 projects 或 others，默认 projects；`caseStudyType` 决定 design、research、coursework、video 或 pdf 详情语义，默认 design。现有详情页中，PhageX、EchoBloom、Tutela 使用 pdf，两项作业使用 coursework，定格动画使用 video；video 必须配置有效的 `heroVideo`，不要求 MDX 章节，其他类型字段不会自动改写正文。
 - V2 已使用统一卡片，改 `featuredOrder` 即可在各分区内重排，排序值在两个分区间仍全局唯一，不再为每次排序同步两套布局等级。
-- **展示与校验迁移已完成**：`presentation`、`home`、`homeSecondary` 兼容保留为可选数据，不再决定卡片面积或被首页强制要求。已有字段和图片没有因此批量删除。
-- 删除首页展示不等于删除素材。后三个项目的旧第二图仍可能用于详情正文，清理前必须检查引用。
+- **展示与校验迁移已完成**：旧字段 `presentation`、`home`、`homeSecondary` 已于 2026-12-07 删除，只被它们引用的图片也一并删除。
+- 删除首页展示不等于删除素材，清理图片前必须检查引用。
 - 不引入 CMS、客户端路由或新的大型组件系统来完成本次排版调整。
 - 简历仍是外部链接，不增加 Resume 中间页面。
 - 先使用 GitHub Pages 子路径、后迁移独立域名的计划已完成：网站现直接部署于独立域名 https://yuanqianayla.com/，不再使用 `/portfolio` 子路径。
