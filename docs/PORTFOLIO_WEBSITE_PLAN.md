@@ -319,25 +319,25 @@ PhageX 已有的 YouTube 头部视频（`rArbDeBju0M`）、播放器行为及局
 5. 版面要适配桌面与手机：PDF 的多栏版式在窄屏改为单列，375 px 宽度下无横向溢出。
 6. 文字颜色对比度满足 WCAG AA（正文 4.5:1）；PDF 原配色达不到时微调文字颜色并告知用户。
 
-**版式规则**（2026-11-05 用户确认，五个项目共用，样式在 `src/pages/project/[id].astro` 的 `.pdf-case` 中）
+**版式规则**（2026-11-05 用户确认，五个项目共用，样式在 `src/styles/pdf/`，见 7.2.2）
 
-1. 头部（标题、副标题、视频或封面、项目信息、章节导航）与所有章节共用同一个居中内容栏（64rem），两侧至少留 4rem（窄屏 1.25rem）空白，左边缘完全对齐。
-2. 标题层级按 PDF 中标题的大小对应（2026-11-05 用户要求 Persona 与 Stakeholder Map 同级后确认）：PDF 中的大标题都是章节（h2），包括全大写的 BACKGROUND、PERSONA 等，以及同样大小的 Stakeholder Map、User Journey Map、Are Smart Glasses the Ideal Solution?、Designing PhageX、How PhageX Works；带竖线（|）或箭头（»）的标题是小节（h3）；更小的标签是 h4。相邻两级标题必须同时在字号和颜色上拉开差距（2026-11-05 用户确认）：章节标题为深蓝灰大写（约 34px）；竖线小节标题为中蓝 `#3962c0`；箭头标题沿用 PDF 的浅蓝 `#628ecb`、粗体、比竖线标题小一号（≥1.2rem 以满足大字号对比度），箭头符号用更浅的 `#a3bbec`；章节标题旁的副标题（如 Victim’s POV）用浅蓝并缩小到 0.8 倍。章节导航由左侧 rail 承担（7.2.8），头部不列章节。标题、正文、卡片、网格一律左对齐到内容栏左边缘。
+1. 头部（标题、副标题、视频或封面、项目信息）与所有章节共用同一个居中内容栏（64rem），两侧至少留 4rem（窄屏 1.25rem）空白，左边缘完全对齐。
+2. 标题层级按 PDF 中标题的大小对应（2026-11-05 用户要求 Persona 与 Stakeholder Map 同级后确认）：PDF 中的大标题都是章节（h2），包括全大写的 BACKGROUND、PERSONA 等，以及同样大小的 Stakeholder Map、User Journey Map、Are Smart Glasses the Ideal Solution?、Designing PhageX、How PhageX Works；带竖线（|）或箭头（»）的标题是小节（h3）；更小的标签是 h4。相邻两级标题必须同时在字号和颜色上拉开差距（2026-11-05 用户确认）：章节标题为深蓝灰大写（约 34px）；竖线小节标题为中蓝 `#3962c0`；箭头标题沿用 PDF 的浅蓝 `#628ecb`、粗体、比竖线标题小一号（≥1.2rem 以满足大字号对比度），箭头符号用更浅的 `#a3bbec`；章节标题旁的副标题（如 Victim’s POV）用浅蓝并缩小到 0.8 倍。（2026-12-30 更新：为满足正文 4.5:1 的对比度，箭头标题调深为 `#4176c0`，任何字号都达标；PhageX 的章节副标题调深为 `#3f73d1`，Tutela 的为 `#676bd2`。）章节导航由左侧 rail 承担（7.2.8），头部不列章节。标题、正文、卡片、网格一律左对齐到内容栏左边缘。
 3. 图片不孤立地居中漂在空白里（2026-11-05 用户确认）：图片总是填满它所在的格子（整栏或分栏），由分栏宽度决定图片大小；过高的图（如信息架构树）放进分栏，不单独占一整行。
 4. 信息密度参照 PDF 的分栏排布（2026-11-05 用户确认）：PDF 中左右并排的内容在网页上也左右并排（`.pdf-row`，栏宽用 `--split` 调整），标题旁的说明（如 Storyboard 旁的 Design Pivot、Desk Research 旁的引言）放在同一行。两栏的顶部和底部都对齐：文字栏较短时把多出的空间分到各小块（`pdf-block`）之间；相差过大时先调整栏宽，仍不平衡就按 PDF 的排布重新分组（例如把信息架构树放在 Problem/Solution 与交互系统图旁边）。同类内容（卡片、截图、照片、手机）用等宽网格，图片统一尺寸。
    - 并排两栏靠调整栏宽（`--split`）达到自然等高，而不是靠拉开中间的空白：分到小块之间的空白应控制在约 1.5rem 以内（2026-11-05 用户反馈 Methodology 与 Why would people… 之间空白过大）。底边对齐到最后一行文字或图形的底部，图片裁切时不留多余的底部留白。
-   - 测量时要考虑字体：用户的 Mac 使用 Avenir Next，宽度介于 Inter 与 Liberation Sans 之间，调栏宽时两种字体都要检查。
+   - 测量时要考虑字体：用户的 Mac 使用 Avenir Next，宽度介于 Inter 与 Liberation Sans 之间，调栏宽时两种字体都要检查。（2026-12 更新：网站已自带 Figtree 和 Geist 字体，PDF 页用 Figtree，各台电脑上字宽一致，不再需要用两种字体夹着测。）
    - 较短的两个同级章节可以并排放在一行（`.pdf-chapter-row`），各自保留 h2 和锚点，例如 Persona 与 Stakeholder Map。
    - 组合图里彼此独立的单元（如三张 Persona 卡片、四个 Avatar 状态）可以按排版需要拆成单张重新排列，但每个单元保持完整，并在交付时告诉用户；图文一体的设计（插图配引语、对话气泡配图表等）仍整体呈现。
-5. 全页一套紧凑间距：块与块之间 1.25rem，新小节前 2.5rem，章节上下各 3rem 并用细线分隔；不额外使用深色区块。PDF 中自带底色的区域可以用同色浅色面板还原（如 PhageX 的 Visual Guide 使用 PDF 的浅蓝底色 `#e4f2fd`，2026-11-05 用户要求）。
+5. 全页一套紧凑间距：块与块之间 1.25rem，新小节前 2.5rem，章节上下各 3rem 并用细线分隔；不额外使用深色区块。PDF 中自带底色的区域可以用同色浅色面板还原（如 PhageX 的 Visual Guide 使用 PDF 的浅蓝底色 `#e4f2fd`，2026-11-05 用户要求；现在是 `--pdf-panel` 的浅蓝渐变，`#e8f4fe` 到 `#d7e9fa`）。
 6. 章节与小节的先后顺序和 PDF 一致；同一主题的不同保真度（如低保真场景图与高保真界面）分开呈现，不交错排列。PDF 跨页时网页上需要的分隔标题（如 High-Fidelity Design）可以添加，但交付时告诉用户。
 
-**外链项目**（2026-11-06）：不在站内重建详情页的项目，frontmatter 设 `detailPage: false` 加 `externalUrl`，首页卡片改为在新标签打开该链接，按钮文字为 “View PDF ↗”；不生成 `/project/<id>/`，上一项 / 下一项导航自动跳过它。The Reading Pensieve 和 LingGou EduBot 用此方式指向 Google Drive 的 PDF。
+**外链项目**（2026-11-06）：不在站内重建详情页的项目，frontmatter 设 `detailPage: false` 加 `externalUrl`，首页卡片改为在新标签打开该链接，按钮文字为 “View PDF ↗”（Google Drive 链接）或 “Visit site ↗”（其他链接）；不生成 `/project/<id>/`，上一项 / 下一项导航自动跳过它。The Reading Pensieve 和 LingGou EduBot 用此方式指向 Google Drive 的 PDF；The Reader’s Atlas（2026-12-07 加入）指向它自己的网站。
 
 **文件规则**
 
 1. 能改原有文件就不新建文件：正文写在现有 `src/content/projects/<id>.mdx`，图片放现有 `src/assets/projects/<id>/`；同一张图的新版本直接覆盖同名文件并检查引用。
-2. 优先复用现有组件（`MediaFigure`、`ProjectImage`、`ImageComparison`、`ProcessGallery` 等）；需要新版式时先扩展现有组件、`ProjectHero.astro` 或 `src/pages/project/[id].astro`。确实无法复用才新增组件，并在新增前说明理由。
+2. 优先复用现有组件（`MediaFigure`、`ProjectImage` 等）；需要新版式时先扩展现有组件、`ProjectHero.astro` 或 `src/styles/pdf/` 里的样式。确实无法复用才新增组件，并在新增前说明理由。
 3. 五章节固定 ID（overview、insight、decisions、prototype、reflection）不再约束已改版的项目；章节和章节导航以 PDF 自身结构为准。相应修改现有的 `src/content.config.ts`、`scripts/validate-content.ts` 和 `tests/`，不另建校验文件。
 4. 从 PDF 提取的图片使用原始分辨率或足够清晰的导出，裁掉页眉页脚；每张图写准确描述图片内容的 alt。
 5. PDF 原件不放进网站，也不提交到 Git；临时提取文件放在已被 Git 忽略的 `tmp/`。
@@ -370,8 +370,8 @@ PhageX 已有的 YouTube 头部视频（`rArbDeBju0M`）、播放器行为及局
 - frontmatter 设 `caseStudyType: pdf`，并加 `pdfPage`：
   - `tagline`：头部副标题，用 PDF 封面的副标题。
   - `hideHeroMedia: true`：不在头部显示封面图或视频（首页卡片仍用 `cover`）。Tutela 的封面图在头部效果不好，用户要求拿掉（2026-11-05）。
-    - 没有首图时头部会显得空（用户反馈信息分散、空白无效），`ProjectHero.astro` 用 `project-hero--no-media` 收紧：标题、项目信息表、章节导航之间的间距缩小一档（gap 1.25rem），信息表格子的上下内边距减半，头部底部留白减小；正文第一章（At a glance）的上内边距减到 1.5rem，紧接头部。
-  - 头部封面默认用 `cover`；如果首页卡片的裁切不适合头部，frontmatter 加顶层 `heroCover`（只用于详情页头部，首页卡片仍用 `cover`）。EchoBloom 的 `cover.png` 是放大裁切，头部改用用户提供的完整构图 `cover-hero.jpg`（2026-11-06）。同时修了头图被放大的 bug：Astro `<Image>` 输出的 `height` 属性让图片保持原像素高度、`object-fit: cover` 只露出中间一块；`ProjectHero.astro` 给 `.hero-media img` 加 `height: auto`，compact 布局下图片头图的框改为 16:10（`:has(img)`），视频仍为 16:9。
+    - 没有首图时头部会显得空（用户反馈信息分散、空白无效），`ProjectHero.astro` 用 `project-hero--no-media` 收紧：标题与项目信息表之间的间距缩小一档（gap 1.25rem），信息表格子的上下内边距减半，头部底部留白减小；正文第一章（At a glance）的上内边距减到 1.5rem，紧接头部。
+  - 头部封面默认用 `cover`；如果首页卡片的裁切不适合头部，frontmatter 加顶层 `heroCover`（只用于详情页头部，首页卡片仍用 `cover`）。EchoBloom 的 `cover.png` 是放大裁切，头部改用用户提供的完整构图 `cover-hero.jpg`（2026-11-06）。同时修了头图被放大的 bug：Astro `<Image>` 输出的 `height` 属性让图片保持原像素高度、`object-fit: cover` 只露出中间一块；`ProjectHero.astro` 给 `.project-hero-media` 里的图片加 `height: auto`，compact 布局下图片头图的框改为 16:10（`:has(img)`），视频仍为 16:9。
   - `facts`：3–4 组 `label` / `value`（如 Project、Timeline、Scope），替代默认的 Role / Team / Duration / Platform。
   - `rail`：左侧章节导航的 4–6 个站点（见 7.2.8）；每个 `id` 必须在正文中有对应的 `<section id="…">`，否则内容校验失败。头部不再显示章节 chips。
 - 首页卡片字段（title、summary、year、role、capabilities、cover）不变；`pdf` 详情头部不显示 capabilities；`heroVideo` 等头部媒体保持原样。
@@ -382,24 +382,28 @@ PhageX 已有的 YouTube 头部视频（`rArbDeBju0M`）、播放器行为及局
   - 段落外层用 `<div class="pdf-lead">` 这类 div，不要用 `<p>` 包 Markdown，否则会产生嵌套段落。
   - 图片一律用 `ProjectImage`，写准确的 `alt` 和与显示宽度相符的 `sizes`；原图窄于 480px 时显式给 `widths`。
 
-#### 7.2.2 共用样式（`src/pages/project/[id].astro` 的 `.pdf-case`）
+#### 7.2.2 共用样式（`src/styles/pdf/`）
 
-| 类名 / 变量                                               | 用途                                                                                                                                                                                                                                                                                                                                                                           |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `.pdf-row`（`--split`，如 `minmax(0, 1fr) 19rem`）        | 按 PDF 的分栏左右并排，各栏顶部和底部对齐；56rem 以下自动变为单栏                                                                                                                                                                                                                                                                                                              |
-| `.pdf-col`、`.pdf-block`                                  | 栏内纵向排列；`.pdf-block` 是一组相关内容，栏较高时多出的空间平均分到各组之间                                                                                                                                                                                                                                                                                                  |
-| `.pdf-grid`（`--cols`）                                   | 等宽网格：卡片、截图、照片                                                                                                                                                                                                                                                                                                                                                     |
-| `.pdf-strip`（每个 `li` 设 `--r` = 图片宽高比）           | 一行等高的图片，宽度按比例分配                                                                                                                                                                                                                                                                                                                                                 |
-| `.pdf-chapter-row`                                        | 两个较短的同级章节并排，各自保留 h2 和锚点                                                                                                                                                                                                                                                                                                                                     |
-| `.pdf-headline`                                           | 标题与说明放在同一行（如 Storyboard 与 Design Pivot）                                                                                                                                                                                                                                                                                                                          |
-| `.pdf-lead`、`.pdf-key`、`.pdf-hl`、`.pdf-source`         | 引导句（1.1 倍字号）、蓝色强调、红色高亮数字、来源小字                                                                                                                                                                                                                                                                                                                         |
-| `ul.pdf-two-col`、`.pdf-points`                           | 两列列表、带圆形序号的列表                                                                                                                                                                                                                                                                                                                                                     |
-| `.pdf-glance`（At a glance）、`--pdf-panel`               | 页面开头的摘要面板。面板底色要和正文卡片同色系但区分得开：Tutela 用比正文卡片略浅的淡紫（用户要求偏浅不偏深）（Problem / Research / Design / Testing），每项一行：左侧小号大写标签，右侧一句话，行间用细线分隔；窄屏时标签移到句子上方。每句控制在约 95 个字符内，桌面宽度下保持一行。`--pdf-panel` 是面板底色，项目可设为 PDF 的底色。摘要不属于 PDF 原文，只有用户确认后才加 |
-| `.pdf-card`、`--dashed`、`--callout`                      | 浅蓝卡片、虚线框、结论 / 重点卡片                                                                                                                                                                                                                                                                                                                                              |
-| `figure`、`a.pdf-zoom`、`figcaption`                      | 图片填满所在格子；大图（地图、流程图）外包 `a.pdf-zoom` 链接原图供放大；图注小字                                                                                                                                                                                                                                                                                               |
-| `h2`、`h3`、`.pdf-chevron`、`h4`、`.pdf-h2-sub`           | 章节（深蓝灰大写）、竖线小节（中蓝）、箭头标题（浅蓝粗体，小一号）、小标签、章节副标题（浅蓝 0.8 倍）                                                                                                                                                                                                                                                                          |
-| `--pdf-ink`、`--pdf-heading`、`--pdf-blue` 等颜色变量     | 在 `.pdf-case` 定义；新项目在 `.pdf-case--<id>` 中按 PDF 取色覆盖，文字颜色须满足 7.1 的对比度要求                                                                                                                                                                                                                                                                             |
-| `--pdf-space`、`--pdf-space-lg`、`--pdf-gap`、`--pdf-col` | 块间 1.25rem、新小节前 2.5rem、栏间 2rem、内容栏宽 64rem                                                                                                                                                                                                                                                                                                                       |
+样式分四个文件：`shared.css` 是三个 PDF 页共用的，`phagex.css`、`tutela.css`、`echobloom.css` 各管一个项目。它们由 `src/pages/project/[id].astro` 按这个顺序引入，同优先级的规则后引入的生效，顺序不能变。
+
+正文的排版跟着正文栏 `.pdf-case` 自己的宽度走，用 container query，不看窗口宽度：默认单列，32.4rem 起一行放得下两张卡片，50.4rem 起左右分栏。这两个值相当于没有滚动条时 576px 和 896px 宽的窗口。
+
+| 类名 / 变量                                               | 用途                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `.pdf-row`（`--split`，如 `minmax(0, 1fr) 19rem`）        | 按 PDF 的分栏左右并排，各栏顶部和底部对齐；正文栏不到 50.4rem 宽时变为单栏                                                                                                                                                                                                                                                                                                                                                           |
+| `.pdf-col`、`.pdf-block`                                  | 栏内纵向排列；`.pdf-block` 是一组相关内容，栏较高时多出的空间平均分到各组之间                                                                                                                                                                                                                                                                                                                                                        |
+| `.pdf-grid`（`--cols`）                                   | 等宽网格：卡片、截图、照片。正文栏 50.4rem 起按 `--cols` 分列（默认 3），32.4rem 起两列，再窄单列                                                                                                                                                                                                                                                                                                                                    |
+| `.pdf-strip`（每个 `li` 设 `--r` = 图片宽高比）           | 一行等高的图片，宽度按比例分配                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `.pdf-chapter-row`                                        | 两个较短的同级章节并排，各自保留 h2 和锚点                                                                                                                                                                                                                                                                                                                                                                                           |
+| `.pdf-headline`                                           | 标题与说明放在同一行（如 Storyboard 与 Design Pivot）                                                                                                                                                                                                                                                                                                                                                                                |
+| `.pdf-lead`、`.pdf-key`、`.pdf-hl`、`.pdf-source`         | 引导句（1.1 倍字号）、蓝色强调、红色高亮数字、来源小字                                                                                                                                                                                                                                                                                                                                                                               |
+| `.pdf-points`                                             | 带圆形序号的列表                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `.pdf-glance`（At a glance）、`--pdf-panel`               | 页面开头的摘要面板。面板底色要和正文卡片同色系但区分得开：Tutela 用比正文卡片略浅的淡紫（用户要求偏浅不偏深）（Problem / Research / Design / Testing），每项一行：左侧小号大写标签，右侧一句话，行间用细线分隔；正文栏不到 32.4rem 宽时标签移到句子上方。标题下可以加一行 `.pdf-glance-note`。每句控制在约 95 个字符内，桌面宽度下保持一行。`--pdf-panel` 是面板底色，项目可设为 PDF 的底色。摘要不属于 PDF 原文，只有用户确认后才加 |
+| `.pdf-card`、`--dashed`、`--callout`                      | 浅色卡片、虚线框、结论 / 重点卡片。选中的方案用 `.pdf-selected` 标签                                                                                                                                                                                                                                                                                                                                                                 |
+| `figure`、`a.pdf-zoom`、`figcaption`                      | 图片填满所在格子；大图（地图、流程图）外包 `a.pdf-zoom` 链接原图供放大；图注小字                                                                                                                                                                                                                                                                                                                                                     |
+| `h2`、`h3`、`.pdf-chevron`、`h4`、`.pdf-h2-sub`           | 章节（`--pdf-heading`，大写）、竖线小节（`--pdf-blue`）、箭头标题（`--pdf-chevron`，粗体，小一号）、小标签（`--pdf-bright`）、章节副标题（`--pdf-subtitle`，0.8 倍）。颜色随项目变化                                                                                                                                                                                                                                                 |
+| `--pdf-ink`、`--pdf-heading`、`--pdf-blue` 等颜色变量     | 共用色在 `.pdf-case` 定义，只有纸的白色 `--pdf-paper` 在外层的 `.pdf-page` 上，因为头部也要用；新项目在 `.pdf-case--<id>` 中按 PDF 取色覆盖，只有这个项目用的颜色另起变量（`--phagex-*`、`--tutela-*`、`--eb-*`）。规则里只引用变量，不直接写色值；文字颜色须满足 7.1 的对比度要求                                                                                                                                                   |
+| `--pdf-space`、`--pdf-space-lg`、`--pdf-gap`、`--pdf-col` | 块间 1.25rem、新小节前 2.5rem、栏间 2rem、内容栏宽 64rem                                                                                                                                                                                                                                                                                                                                                                             |
 
 #### 7.2.8 左侧章节导航（`ChapterRail.astro`，2026-11-05 用户要求）
 
@@ -407,8 +411,8 @@ PhageX 已有的 YouTube 头部视频（`rArbDeBju0M`）、播放器行为及局
 
 - 数据：`pdfPage.rail`（必填），4–6 个阅读站点，每个 `id` 必须有对应的 `<section id>`（校验脚本检查）。原来的 `pdfPage.chapters` 和头部章节 chips 已移除（用户决定，2026-11-05）：两套导航功能重叠，pdf 页面只用 rail。
 - 命名：按叙事而不是按方法命名，不用 Research / Ideation / Testing 这类作业式名字。固定用 Overview → Challenge → (Opportunity) → Solution → Validation；Overview 指 At a glance。一个站点覆盖一个阶段（Challenge 覆盖背景、调研、访谈、persona 等所有章节），未列出的章节滚到时高亮它前面的站点。
-- 样式（2026-11-05 用户反馈等宽大写与页面风格不符后改）：和站点导航同一体系的无衬线字，0.9rem，中等字重，正常大小写；未激活 `#5f6b7f`（灰，AA 达标），激活深色、半粗并在左侧加 2px 项目色短线（`--pdf-heading`）；无背景无边框；宽 8rem，`top: 7rem` sticky。
-- 布局（2026-11-05 用户反馈头部、正文、rail 三个左边缘不一致后改）：有 rail 的页面（≥74rem）把头部（标题、副标题、信息表）和正文放进同一个 52rem 居中栏，从标题到每一章只有一条左边缘；rail 绝对定位在栏的左侧（宽 8rem，与栏间距 2rem），顶部与标题同高，列表 sticky 在 5.25rem；<74rem 隐藏 rail，恢复 64rem 栏。2026-11-06 用户反馈右侧空白过大后改为把 rail + 间距 + 栏作为一组居中（左右页边距相等），栏宽 `clamp(52rem, 100vw - 26rem, 58rem)`：1220px 窗口仍是 52rem，1440px 及以上为 58rem；PhageX、Tutela、EchoBloom 在 58rem 下复核过。栏宽用 `--pdf-col` 变量，按 rem 写死的 `--split` 在 52rem 下要重新测量。
+- 样式（2026-11-05 用户反馈等宽大写与页面风格不符后改）：和站点导航同一体系的无衬线字，0.9rem，中等字重，正常大小写；未激活 `#5f6b7f`（灰，AA 达标），激活深色、半粗并在左侧加 2px 项目色短线（`--pdf-heading`）；无背景无边框；宽 8rem，`top: 7rem` sticky。（现状：未激活项用 `--color-muted`，略微模糊并降低不透明度，悬停或键盘聚焦时变清晰；`top` 由脚本计算，见下方“吸顶”。）
+- 布局（2026-11-05 用户反馈头部、正文、rail 三个左边缘不一致后改）：有 rail 的页面（≥74rem）把头部（标题、副标题、信息表）和正文放进同一个 52rem 居中栏，从标题到每一章只有一条左边缘；rail 绝对定位在栏的左侧（宽 8rem，与栏间距 2rem），顶部与标题同高，列表 sticky（位置见下方“吸顶”）；<74rem 隐藏 rail，恢复 64rem 栏。2026-11-06 用户反馈右侧空白过大后改为把 rail + 间距 + 栏作为一组居中（左右页边距相等），栏宽 `clamp(52rem, 100vw - 26rem, 58rem)`：1220px 窗口仍是 52rem，1440px 及以上为 58rem；PhageX、Tutela、EchoBloom 在 58rem 下复核过。栏宽用 `--pdf-col` 变量，按 rem 写死的 `--split` 在 52rem 下要重新测量。
 - 定位规则（2026-11-05 用户追问“点 Overview 到底停在哪”后实测校准）：
   - 点击：章节标题停在顶栏下方 72px（全局 `scroll-padding-top` 的 1.5rem + 章节 3rem 上内边距）。章节不再自带 `scroll-margin-top`，否则和全局留白叠加会停到 112px。
   - 吸顶：导航列表 `position: sticky`，`top` 由脚本按运行时测到的 `.site-header` 真实高度 + 72px 设置（`--rail-top`），所以高亮行和章节标题齐平；顶栏高度随窗口变化时重算。
@@ -418,7 +422,7 @@ PhageX 已有的 YouTube 头部视频（`rArbDeBju0M`）、播放器行为及局
 
 #### 7.2.3 可以提升为共用的 PhageX 样式
 
-以下样式目前写在 `.pdf-case--phagex` 下。其他项目第一次需要同类版式时，把它改名为共用的 `.pdf-*` 类并移到共用区，同时确认 PhageX 的显示不变：
+以下样式目前写在 `src/styles/pdf/phagex.css` 的 `.pdf-case--phagex` 下。其他项目第一次需要同类版式时，把它改名为共用的 `.pdf-*` 类并移到 `shared.css`，同时确认 PhageX 的显示不变：
 
 - 编号结论卡片（`phagex-takeaways`）
 - 使用 PDF 底色的浅色面板（`phagex-guide`），以及其中“说明文字 + 图”的小组（`phagex-guide-avatar`）
@@ -426,7 +430,7 @@ PhageX 已有的 YouTube 头部视频（`rArbDeBju0M`）、播放器行为及局
 - 截图下方的说明卡片（`phagex-shots`）
 - 大号数据 + 说明（`phagex-stat`）
 - 人物信息卡（`phagex-people`）
-- 方案对比卡片与选中高亮（`phagex-solutions`），以及选中方案的 “Selected” 标签（`phagex-selected`，与人物卡标签同样式）
+- 方案对比卡片与选中高亮（`phagex-solutions`），选中方案的 “Selected” 标签已改为共用的 `.pdf-selected`
 - 状态色块（`phagex-swatch`，颜色取自对应的头像或插图）
 - 多台手机组合（`phagex-phones`，透明底手机图）
 - 对话气泡式术语框（`phagex-term`）
@@ -443,7 +447,7 @@ PhageX 已有的 YouTube 头部视频（`rArbDeBju0M`）、播放器行为及局
 #### 7.2.5 交付前的版式验收方法
 
 - 宽度：390、760、1024、1160、1440 px。用户浏览器窗口在 1152px 以上，内容栏为 1024px，以 1160 和 1440 为主要检查宽度。
-- 字体：用户 Mac 上是 Avenir Next；云端预览用 Inter（偏宽）和 Liberation Sans（偏窄）两种字体夹住它，两种都要测。
+- 字体：网站自带字体，PDF 页用 Figtree，测量前先确认字体已加载完（早期用系统字体时，要用 Inter 和 Liberation Sans 各测一遍）。
 - 每个 `.pdf-row` 都测量各栏的自然高度并调整 `--split`，使两栏高度差在约 15px 以内；文字栏被拉开的空白不超过约 1.5rem，否则改栏宽或重新分组。
 - 检查：无横向溢出、所有图片加载、文字对比度达标、相邻两级标题的字号和颜色都有差距、组内间距小于组间间距。
 - 对比度用脚本逐个文字节点实测（前景色叠加实际背景，含渐变面板的平均色），不靠目测；Tutela 曾有 Persona 名称和表头两处不达标（2026-11-05 修复）。
@@ -498,18 +502,18 @@ PhageX 已有的 YouTube 头部视频（`rArbDeBju0M`）、播放器行为及局
   - Background 按用户反馈重排（2026-11-05）：两张文字卡片各自与自己的图并排成两行（卡片 1 配症状图和词云，卡片 2 配 15% 与 39% 两张图表和来源；学生插画按用户要求移到 Persona 面板作为人物像），两行各自顶底对齐，不再把四张图全部堆在右栏。
   - 2026-11-05 第二轮反馈：Treatment 卡片内容收紧并与左图对齐；数据分析的两张图底部对齐；Interview 改为 用户 | 专家 | 照片 三栏，四张发现卡片的正文底部对齐；Persona 的插画移出紫色面板放在左侧，面板内三列列表和 Insight 卡片收紧。
   - MDX 注意：列表项里的图标和文字被 Prettier 拆行后，MDX 会把每段包成 `<p>`，导致图标独占一行；用 CSS 把这些 `li p` 设为 inline（见 `.tutela-treatment`、`.tutela-persona-lists`），后续项目同样处理。
-  - 2026-11-05 第三轮反馈：Ideation 思维导图、Survey of Patch Designs、按摩示意图、Basic Structure、User Flow 的图都按用户要求缩小（手绘图和表格类图不撑满栏宽，放在浅色面板里限宽 36–46rem；User Flow 图统一 9.5rem 高居中）。
+  - 2026-11-05 第三轮反馈：Ideation 思维导图、Survey of Patch Designs、按摩示意图、Basic Structure、User Flow 的图都按用户要求缩小（手绘图和表格类图不撑满栏宽，放在浅色面板里限宽 36–46rem；User Flow 图统一 9.5rem 高居中，现在是 7rem）。
   - 对比表格改为可横向滚动的 HTML 表格（手机上滚动查看），产品图与品牌标签放表头。
   - 其余建议（Key decisions、更完整的测试反馈、Persona 卡片、重画系统图、可运行的小切片、项目排序）尚未批准。
 
 - EchoBloom（2026-11-06，按 PhageX / Tutela 的首屏做法）：
   - 项目有两条分支：PDF 海报（app 原型）和线上互动网页 https://ayla711.github.io/EchoBloom/（p5.js + ml5 Teachable Machine，四种状态 荡漾 Sway / 雀跃 Leap / 律动 Pulse / 放空 Drift）。页面以 PDF 为主体，末尾加 Live demo 章节（用户批准）。
-  - 头部副标题改为 “Teaching an app to hear the commute and play it back as music.”，首页卡片 summary 同步改为提到 app 概念和线上 demo 两条分支的版本（2026-11-06 用户选定）；头部信息为 Role / Type / Timeline / Tools；头部封面用 `heroCover: cover-hero.jpg`（用户提供的完整构图，首页卡片仍用放大裁切的 cover.png）；新增 At a glance（Problem / Idea / Build / Outcome），只概括 PDF 与 demo 已有的信息。
+  - 头部副标题改为 “Teaching an app to hear the commute and play it back as music.”，首页卡片 summary 同步改为提到 app 概念和线上 demo 两条分支的版本（2026-11-06 用户选定；2026-12 又改为只写浏览器 demo 的一句）；头部信息为 Role / Type / Timeline / Tools；头部封面用 `heroCover: cover-hero.jpg`（用户提供的完整构图，首页卡片仍用放大裁切的 cover.png）；新增 At a glance（Problem / Idea / Build / Outcome），只概括 PDF 与 demo 已有的信息。
   - 左侧导航：Overview / Challenge / Approach / Process / App concept / Live demo（“Approach” 经用户批准）。
   - 海报图标按 PDF 保留（💡、👀、😩、✨ 等）；Prototyping Process 第 5 步改写为 “Tested the rough prototype to decide which functions and UI to design next”（用户批准）；海报上的两个 p5 编辑器链接保留为小标签（Functional Prototype、Visual Prototype）。
   - Live demo 章节：一段说明 + 四种状态图 + “Open live demo ↗” 按钮（新标签打开）+ “Needs a microphone; works best in Chrome.” + 展览照片（用户提供，图注只写画面里的 Pulse 状态）。四种状态图取自 demo 仓库的 webm（自带 alpha 通道，无需抠绿幕），各选一帧导出透明 PNG，放在 demo 自身的背景色上（sketch.js 的 bgColorFor）。
   - 海报图裁切：组合图整体保留；被海报自身元素（箭头、步骤数字、链接文字、说明文字）压到的边缘用背景色涂掉或裁掉；Teachable Machine 图在窗口底边裁切。
-  - 资源：`src/assets/projects/echobloom/` 新增 11 张海报图、4 张状态 PNG、exhibition.jpg；`interface-states.png` 删除；App Concept 三屏图用用户提供的高清图 `app-concept.jpg`（海报裁切的 app-screens.jpg 太糊，已删）；`build-process.png` 仍供首页 homeSecondary 使用。
+  - 资源：`src/assets/projects/echobloom/` 新增 11 张海报图、4 张状态 PNG、exhibition.jpg；`interface-states.png` 删除；App Concept 三屏图用用户提供的高清图 `app-concept.jpg`（海报裁切的 app-screens.jpg 太糊，已删）；`build-process.png` 当时仍供首页 homeSecondary 使用，2026-12-07 随该字段一起删除。
 
 ## 8. 视觉与响应式
 
