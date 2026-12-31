@@ -6,14 +6,14 @@
   --pdf-heading: #a8457e;
   --pdf-blue: #9a3d73;
   --pdf-bright: #ad4a84;
-  --pdf-subtitle: #c06a9c;
   --pdf-surface: #fbeef2;
   --pdf-surface-alt: #fde8df;
   --pdf-callout-ink: #a9461f;
   --pdf-panel: linear-gradient(180deg, #fdf3f5 0%, #fbe8ec 100%);
   --pdf-line: #efc9d6;
   --pdf-tag: #ad4a84;
-  --pdf-highlight: #b9542b;
+  --pdf-highlight: #ad4e28;
+  --eb-link-hover-ink: #933a6e;
 }
 
 /* Background: in an article of 50.4rem or more one sentence sits beside one
@@ -237,6 +237,7 @@
 @media (hover: hover) {
   .pdf-case--echobloom .eb-links a:hover {
     background: var(--pdf-line);
+    color: var(--eb-link-hover-ink);
   }
 
   .pdf-case--echobloom .eb-button:hover {

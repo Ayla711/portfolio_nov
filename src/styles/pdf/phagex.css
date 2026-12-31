@@ -146,7 +146,7 @@
 }
 
 .pdf-case--phagex .phagex-stat b {
-  color: var(--pdf-highlight-large);
+  color: var(--pdf-highlight);
   font-size: 1.6em;
   font-weight: 700;
 }
