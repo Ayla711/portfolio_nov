@@ -1,9 +1,13 @@
+/* On the page frame, not the article, so that the chapter rail gets it too. */
+.pdf-page--echobloom {
+  --pdf-heading: #a8457e;
+}
+
 /* Rose palette from the poster: mauve headings, soft pink surfaces, one
    orange-tinted callout. All text colours are checked at ≥ 4.5:1. */
 .pdf-case--echobloom {
   --pdf-ink: #3a2a37;
   --pdf-muted: #7a5e72;
-  --pdf-heading: #a8457e;
   --pdf-blue: #9a3d73;
   --pdf-bright: #ad4a84;
   --pdf-surface: #fbeef2;

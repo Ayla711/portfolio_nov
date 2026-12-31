@@ -1,7 +1,11 @@
+/* On the page frame, not the article, so that the chapter rail gets it too. */
+.pdf-page--tutela {
+  --pdf-heading: #5a5c96;
+}
+
 .pdf-case--tutela {
   --pdf-ink: #3f4473;
   --pdf-muted: #676b90;
-  --pdf-heading: #5a5c96;
   --pdf-blue: #4f55b0;
   --pdf-bright: #5b61bb;
   --pdf-subtitle: #676bd2;
