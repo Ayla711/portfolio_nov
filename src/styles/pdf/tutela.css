@@ -27,6 +27,12 @@
   --tutela-approach-axis: #4f7d89;
   --tutela-challenge-surface: #fbeaf8;
   --tutela-challenge-axis: #a0559f;
+
+  /* Interviews, persona */
+  --tutela-person-desc: #4d68c4;
+  --tutela-quote-ink: #4a5fa3;
+  --tutela-persona-name: #675a9b;
+  --tutela-persona-heading: #6f5fa8;
 }
 
 /* PDF style: chapter titles carry a bar, section titles are plain dark text */
@@ -288,7 +294,7 @@
 
 .pdf-case--tutela .tutela-desc {
   grid-area: desc;
-  color: #4d68c4;
+  color: var(--tutela-person-desc);
   font-size: 0.95rem;
   line-height: 1.4;
 }
@@ -300,7 +306,7 @@
   padding: 0.7rem 1rem;
   border-radius: 1rem;
   background: var(--pdf-surface);
-  color: #4a5fa3;
+  color: var(--tutela-quote-ink);
   font-style: italic;
   line-height: 1.4;
 }
@@ -397,7 +403,7 @@
 
 .pdf-case--tutela .tutela-persona-name {
   grid-area: name;
-  color: #675a9b;
+  color: var(--tutela-persona-name);
   font-size: 1.45rem;
   font-style: italic;
   line-height: 1.25;
@@ -417,7 +423,7 @@
 
 .pdf-case--tutela .tutela-persona h3 {
   margin-bottom: 0.4rem;
-  color: #6f5fa8;
+  color: var(--tutela-persona-heading);
   font-size: 1.2rem;
   font-weight: 600;
 }
