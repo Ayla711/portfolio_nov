@@ -21,16 +21,18 @@ const REGULAR_WIDTHS = [360, 600, 620, 768, 950, 970, 1180, 1200, 1440];
 // Closely spaced widths, for changes that move a breakpoint or a
 // container-query threshold, which the regular widths can step over.
 const DENSE = { from: 330, to: 1450, step: 20 };
-// The exact width of every breakpoint in the code today (36, 38, 40, 42, 48,
-// 56, 60, 64 and 74rem). Turning a max-width query into a min-width one
-// changes which side these widths fall on, and the 20px grid hits none of them.
-const BREAKPOINT_WIDTHS = [576, 608, 640, 672, 768, 896, 960, 1024, 1184];
+// The three breakpoints (608, 960 and 1184px) and the two window widths where
+// the article of a PDF page crosses its container-query thresholds (576 and
+// 896px, see src/styles/pdf/shared.css). The 20px grid hits none of them. The
+// homepage's container queries switch at other widths; the grid falls on both
+// sides of those.
+const LAYOUT_SWITCH_WIDTHS = [576, 608, 896, 960, 1184];
 const DENSE_WIDTHS = [
   ...Array.from(
     { length: (DENSE.to - DENSE.from) / DENSE.step + 1 },
     (_, index) => DENSE.from + index * DENSE.step,
   ),
-  ...BREAKPOINT_WIDTHS,
+  ...LAYOUT_SWITCH_WIDTHS,
 ];
 // A laptop's window height. Only the short homepage window below differs.
 const WINDOW_HEIGHT = 900;

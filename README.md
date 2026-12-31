@@ -26,7 +26,7 @@ npm run visual:baseline   # before a change: record the baseline
 npm run visual            # after it: compare with the baseline
 ```
 
-`visual:baseline:dense` and `visual:dense` do the same at 66 widths, every 20px from 330 to 1450 plus the exact width of each breakpoint, for changes to breakpoints or container queries. The four capture scripts build the site first. The baseline, the diff images, an HTML report and a list of pages that overflow sideways go to `tmp/visual/`, which is not committed. The check is separate from `npm run ci`.
+`visual:baseline:dense` and `visual:dense` do the same at 62 widths, every 20px from 330 to 1450 plus the three breakpoints and the two widths where the PDF pages switch between stacked and side-by-side, for changes to breakpoints or container queries. The four capture scripts build the site first. The baseline, the diff images, an HTML report and a list of pages that overflow sideways go to `tmp/visual/`, which is not committed. The check is separate from `npm run ci`.
 
 ## Where things live
 
