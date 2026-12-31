@@ -19,10 +19,12 @@
  * Colors from a PDF that fail WCAG AA as text are darkened.
  */
 
-/* White paper: the background of the hero, the body and the white cards.
-   Defined here because the hero and .pdf-body are outside .pdf-case. */
+/* Colors that elements outside .pdf-case need too: the white paper behind the
+   hero, .pdf-body and the white cards, and the color of the chapter titles,
+   which the bar in the chapter rail repeats. */
 .pdf-page {
   --pdf-paper: #fff;
+  --pdf-heading: #3a5785;
 }
 
 .pdf-page .project-hero.project-hero--pdf,
@@ -52,7 +54,6 @@
   --pdf-ink: #14203a;
   --pdf-on-dark: #fff; /* text on a dark or saturated fill */
   --pdf-muted: #5b677b;
-  --pdf-heading: #3a5785;
   --pdf-blue: #3962c0;
   --pdf-bright: #2a6ad8;
   --pdf-subtitle: #3f73d1;

@@ -78,7 +78,15 @@ const rail = isPdf ? (project.data.pdfPage?.rail ?? []) : [];
       </VideoProject>
     ) : (
       <>
-        <div class:list={["pdf-page", { "has-rail": rail.length > 0 }]}>
+        <div
+          class:list={[
+            "pdf-page",
+            {
+              "has-rail": rail.length > 0,
+              [`pdf-page--${project.id}`]: isPdf,
+            },
+          ]}
+        >
           {rail.length > 0 && <ChapterRail items={rail} />}
           <ProjectBar homeSection={project.data.homeSection} />
           <ProjectHero project={project} />
