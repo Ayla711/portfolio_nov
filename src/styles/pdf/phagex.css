@@ -1,5 +1,13 @@
 .pdf-case--phagex {
   --pdf-panel: linear-gradient(180deg, #e8f4fe 0%, #d7e9fa 100%);
+  --phagex-emphasis: #3f6fc2;
+  --phagex-persona-surface: #d6e8f6;
+  --phagex-takeaway-surface: #d6eafc;
+  --phagex-takeaway-emphasis: #1f4f9c;
+  --phagex-warning-ink: #a3570c;
+  --phagex-caption-surface: #d4e4fb;
+  --phagex-caption-surface-external: #4d72b0;
+  --phagex-guide-label: #2458c2;
 }
 
 .pdf-case--phagex .phagex-reasons {
@@ -12,7 +20,7 @@
 .pdf-case--phagex .phagex-reasons li {
   display: flex;
   gap: 0.6rem;
-  color: #3f6fc2;
+  color: var(--phagex-emphasis);
   font-size: 1.05em;
   font-style: italic;
   font-weight: 700;
@@ -141,7 +149,7 @@
 }
 
 .pdf-case--phagex .phagex-stat strong {
-  color: #3f6fc2;
+  color: var(--phagex-emphasis);
   font-size: 1.1em;
   font-weight: 600;
 }
@@ -166,7 +174,7 @@
   margin: 0;
   padding: 0.75rem;
   border-radius: var(--pdf-radius);
-  background: #d6e8f6;
+  background: var(--phagex-persona-surface);
   list-style: none;
 }
 
@@ -197,7 +205,7 @@
   gap: 0.875rem;
   padding: 1.25rem 1.5rem;
   border-radius: var(--pdf-radius);
-  background: #d6eafc;
+  background: var(--phagex-takeaway-surface);
   color: var(--pdf-callout-ink);
   font-size: 1.05em;
   line-height: 1.45;
@@ -220,7 +228,7 @@
 }
 
 .pdf-case--phagex .phagex-takeaways strong {
-  color: #1f4f9c;
+  color: var(--phagex-takeaway-emphasis);
 }
 
 .pdf-case--phagex .phagex-solutions > li {
@@ -291,7 +299,7 @@
 }
 
 .pdf-case--phagex .phagex-warning {
-  color: #a3570c;
+  color: var(--phagex-warning-ink);
   font-size: 1.05em;
   font-weight: 600;
 }
@@ -319,13 +327,13 @@
 .pdf-case--phagex .phagex-shots figcaption {
   padding: 0.875rem 1rem;
   border-radius: var(--pdf-radius);
-  background: #d4e4fb;
+  background: var(--phagex-caption-surface);
   color: var(--pdf-ink);
   font-size: 0.9rem;
 }
 
 .pdf-case--phagex .phagex-shots--external figcaption {
-  background: #4d72b0;
+  background: var(--phagex-caption-surface-external);
   color: var(--pdf-on-dark);
 }
 
@@ -434,7 +442,7 @@
 }
 
 .pdf-case--phagex .phagex-guide dt {
-  color: #2458c2;
+  color: var(--phagex-guide-label);
   font-weight: 700;
 }
 
