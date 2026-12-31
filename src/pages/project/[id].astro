@@ -18,10 +18,11 @@ import { profileData } from "../../data/profile";
 // Global styles for the detail pages. shared.css holds the page frame around
 // the hero and the article plus the rules every PDF page shares. Each of the
 // other three styles one project's MDX body, which is plain HTML that no
-// component's scoped styles can reach. All four load on every detail page.
-// Order matters: the shared rules come first and each project's file
-// overrides them, and they stay below the component imports so that they
-// come after the component styles in the built stylesheet.
+// component's scoped styles can reach, and may set colors on the page frame.
+// All four load on every detail page. Order matters: the shared rules come
+// first and each project's file overrides them, and they stay below the
+// component imports so that they come after the component styles in the built
+// stylesheet.
 import "../../styles/pdf/shared.css";
 import "../../styles/pdf/phagex.css";
 import "../../styles/pdf/tutela.css";
