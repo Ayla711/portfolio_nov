@@ -18,6 +18,15 @@
   --tutela-lilac: #ded8f6;
   --tutela-card: #f9fafc;
   --tutela-band: #535683;
+
+  /* At a glance, research */
+  --tutela-glance-label: #464ca6;
+  --tutela-treatment-ink: #2f6f7c;
+  --tutela-approach-surface: linear-gradient(90deg, #e3f6fb 0%, #ebedfd 100%);
+  --tutela-approach-name: #2c6a77;
+  --tutela-approach-axis: #4f7d89;
+  --tutela-challenge-surface: #fbeaf8;
+  --tutela-challenge-axis: #a0559f;
 }
 
 /* PDF style: chapter titles carry a bar, section titles are plain dark text */
@@ -35,7 +44,7 @@
 }
 
 .pdf-case--tutela .pdf-glance dt {
-  color: #464ca6;
+  color: var(--tutela-glance-label);
 }
 
 .pdf-case--tutela .tutela-card {
@@ -115,7 +124,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--pdf-space);
-  color: #2f6f7c;
+  color: var(--tutela-treatment-ink);
 }
 
 .pdf-case--tutela .tutela-treatment > div {
@@ -136,13 +145,13 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 0.6rem 1rem;
   padding: 1.25rem;
-  background: linear-gradient(90deg, #e3f6fb 0%, #ebedfd 100%);
+  background: var(--tutela-approach-surface);
   font-size: 0.875rem;
   line-height: 1.4;
 }
 
 .pdf-case--tutela .tutela-approaches strong {
-  color: #2c6a77;
+  color: var(--tutela-approach-name);
   font-size: 1.05em;
   font-weight: 600;
 }
@@ -152,7 +161,7 @@
   align-content: center;
   gap: 0.4rem;
   padding: 1.25rem;
-  background: #fbeaf8;
+  background: var(--tutela-challenge-surface);
   font-size: 0.95rem;
   line-height: 1.3;
 }
@@ -172,7 +181,7 @@
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  color: #4f7d89;
+  color: var(--tutela-approach-axis);
   font-size: 0.875rem;
   line-height: 1.35;
 }
@@ -183,7 +192,7 @@
 
 .pdf-case--tutela .tutela-challenges .tutela-axis {
   justify-content: flex-end;
-  color: #a0559f;
+  color: var(--tutela-challenge-axis);
 }
 
 .pdf-case--tutela .tutela-insights {
