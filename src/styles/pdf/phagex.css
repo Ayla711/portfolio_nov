@@ -8,6 +8,9 @@
   --phagex-caption-surface: #d4e4fb;
   --phagex-caption-surface-external: #4d72b0;
   --phagex-guide-label: #2458c2;
+  --phagex-status-safe: linear-gradient(135deg, #a6f8a7, #5fd36a);
+  --phagex-status-danger: linear-gradient(180deg, #f6934e, #f4dc55);
+  --phagex-status-healing: linear-gradient(135deg, #fca0b6, #ef697f);
 }
 
 .pdf-case--phagex .phagex-reasons {
@@ -474,15 +477,15 @@
 }
 
 .pdf-case--phagex .phagex-swatch--safe {
-  background: linear-gradient(135deg, #a6f8a7, #5fd36a);
+  background: var(--phagex-status-safe);
 }
 
 .pdf-case--phagex .phagex-swatch--danger {
-  background: linear-gradient(180deg, #f6934e, #f4dc55);
+  background: var(--phagex-status-danger);
 }
 
 .pdf-case--phagex .phagex-swatch--healing {
-  background: linear-gradient(135deg, #fca0b6, #ef697f);
+  background: var(--phagex-status-healing);
 }
 
 .pdf-case--phagex .phagex-logo img.project-image {
