@@ -7,6 +7,8 @@
 
 ## 1. 版本边界与优先级
 
+（这是 2026-11 的记录，不代表现状；现在的结构从第 3 节开始。）
+
 本版记录本地已实现的 V2 首页，取代旧的“前两个完整案例 + 其余紧凑项目”布局。
 本地实现不等于已上线；Others 的两项既往课程作业保留首页卡片与现有 Overview，其后改为原 PDF 正文展示，不再改写为研究项目叙事。第三项 Where Is My Body?（2023）使用同站极简视频详情，不设 Overview 或案例章节。Education 已按 2026-11-02 的要求退出首页和导航。
 Phase A–E.1 文件只记录历史，不作为 V2 已验收的证据。
@@ -203,6 +205,8 @@ portfolio/
 
 ### 5.3 已完成的旧字段兼容迁移
 
+（这是 2026-11 的记录，不代表现状。下面提到的旧字段和 `ProjectPreview` 都已于 2026-12-07 删除。）
+
 `presentation`、`home`、`homeSecondary` 仍为可选历史字段。
 填写时仍检查合法类型与结构，但不再是首页必填项，也不决定卡片面积。
 验证器已取消第一项 hero、第二项 standard、其余 compact 及唯一 hero 的要求。
@@ -279,6 +283,8 @@ Where Is My Body? 使用 `heroVideo` 的 YouTube ID `uyxzaYrkF1g`，首页与详
 > A collaborative stop-motion animation created in London in summer 2023, following a bodyless dragon's whimsical journey through the city in search of his missing parts, only to discover he had been whole all along.
 
 ### 6.3 Education 移除范围
+
+（这是 2026-11 的记录；`experience.ts` 已于 2026-12-07 整个删除。）
 
 2026-11-02，按用户要求移除首页 Education section、共享导航中的 Education 入口，以及 `experience.ts` 中未填内容的 `education` 数组和 `EducationEntry` 类型。仅供教育条目使用的样式随之移除，不删除 Others、现有五个项目或其他数据，也不生成替代教育页。
 
@@ -401,6 +407,8 @@ Node 版本继续由 `.nvmrc` 与工作流统一，提交 `package-lock.json`。
 
 ## 11. V2 验证状态与发布前待办
 
+（这是 2026-11 的记录，不代表现状；网站已经上线。）
+
 ### 11.1 2026-11-01 历史验收与自动检查范围
 
 本节保留当时的验证记录，其中四导航为旧状态，不覆盖 2026-11-02 的 Education 移除；最新检查结果与发布待办见第 11.2 节。
@@ -455,6 +463,8 @@ Others 研究改写版当时的浏览器专项结果：
 
 ## 12. 自查清单与历史记录
 
+（下面的表格和按日期写的段落是 2026-11 的记录，不代表现状；“文档职责”是现在的分工。）
+
 文档重复和首页布局已整理；下列清理项仍需按状态分别处理：
 
 | 候选                         | 当前状态与处理原则                                                           |
@@ -473,8 +483,8 @@ Others 研究改写版当时的浏览器专项结果：
 
 - [设计规划](PORTFOLIO_WEBSITE_PLAN.md)：唯一视觉与信息架构基准。
 - 本文件：实现边界、内容模型、迁移、维护与发布契约。
-- [README](../README.md)：简短上手入口，明确本地实现状态和发布前待办。
-- [Phase A](PHASE_A_VERIFICATION.md)、[Phase B](PHASE_B_VERIFICATION.md)、[Phase C](PHASE_C_VERIFICATION.md)、[Phase D](PHASE_D_VERIFICATION.md)、[Phase E](PHASE_E_VERIFICATION.md)、[Phase E.1](PHASE_E_1_VERIFICATION.md)：历史快照，本轮保留原文件，不作为 V2 验收结果。
+- [README](../README.md)：简短上手入口，说明日常命令、内容位置和怎样增改项目。
+- Phase A–E.1 验收记录：已于 2026-12-07 删除，可在 git 历史中查阅。
 
 2026-11-01：先依据四项新要求重整规划，再同步本地 V2 实现。
 保留静态内容架构、既有详情及 URL 兼容；本轮本地检查通过，Education / Others 与发布检查待完成，未部署。
@@ -493,3 +503,17 @@ Others 研究改写版当时的浏览器专项结果：
 - 新增 `public/images/og.jpg` 分享图（`og:image`）、`public/robots.txt`，viewport 加 `initial-scale=1`；From Following to Discovery 封面由 476 KB 的 SVG 改为 64 KB 的 webp。
 - 名字统一为 `Yuanqian (Ayla) Liu`；Where Is My Body? 卡片简介缩短为一句，完整原句移到视频详情页标题下方。
 - 修复手机宽度下详情页信息表格第二行的缩进与分隔线。
+
+## 2026-12-31 代码整理
+
+2026-12-28 至 12-31 整理了代码，设计基本不变。看得见的变化主要是最后三条，另外少数宽度下切换排版的位置略有移动。
+
+- 首页按区块拆成 `src/components/home/` 里的小组件，`index.astro` 只保留数据、页面骨架和它自己的样式。`ProjectSummary` 改名为 `ProjectCard`。
+- PDF 详情页的样式从 `[id].astro` 移到 `src/styles/pdf/`，共用的和每个项目的分开。
+- 样式改为 mobile-first，只用 `min-width`；窗口断点统一为 38、60、74rem。
+- 组件需要适应自己所在的栏时改用 container query，也从窄到宽写。
+- 重复的颜色、层级、间距和时长改用变量；悬停样式放进 `@media (hover: hover)`，与键盘焦点分开写。
+- 新增截图对比工具（`tests/visual/`），用来确认整理前后的页面外观一致。
+- PDF 详情页有六处文字颜色调深，达到正文 4.5:1 的对比度。
+- Others 的按钮更容易点中：播放按钮 2.75rem 见方，位置按钮 2.75rem 高。
+- 开了“减少动态效果”时，页脚的箭头不再移动。
