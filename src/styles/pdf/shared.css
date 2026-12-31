@@ -50,6 +50,7 @@
   container: pdf-case / inline-size;
 
   --pdf-ink: #14203a;
+  --pdf-on-dark: #fff; /* text on a dark or saturated fill */
   --pdf-muted: #5b677b;
   --pdf-heading: #3a5785;
   --pdf-blue: #3962c0;
@@ -294,7 +295,7 @@
   padding: 0.1rem 0.5rem;
   border-radius: 0.4rem;
   background: var(--pdf-tag);
-  color: #fff;
+  color: var(--pdf-on-dark);
   font-size: 0.75rem;
   font-style: normal;
   font-weight: 600;
@@ -325,7 +326,7 @@
   place-items: center;
   border-radius: 50%;
   background: var(--pdf-bright);
-  color: #fff;
+  color: var(--pdf-on-dark);
   content: counter(pdf-point);
   font-size: 0.8rem;
   font-weight: 700;
