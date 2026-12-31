@@ -71,9 +71,9 @@ Others 的两项课程作业忠实展示用户提供的既往作业 PDF，不新
 2. Selected Projects
 3. Others
 
-“项目两列”指右侧 Projects 与 Others 各自的网格每行并排两个项目，均使用 `ProjectSummary`。
+“项目两列”指右侧 Projects 的网格每行并排两个项目；Others 是一行横向滚动的胶片。两者的卡片都是 `ProjectCard`。
 不能误实现为每个项目各自使用“左文字、右图片”的旧式双栏。
-前两个项目可继续排在首行，但不再独占整行或保留超大摘要。
+靠前的项目排在首行，但不独占整行或保留超大摘要。
 
 ### 3.3 导航与旧链接兼容
 
@@ -89,16 +89,31 @@ Others 的两项课程作业忠实展示用户提供的既往作业 PDF，不新
 详情页三导航经 `withBase()` 指向对应的首页锚点；返回链接按项目 `homeSection` 指向首页 `#projects` 或 `#others`，不写成详情页内的本地锚点。
 顶栏已使用 sticky，全局 `scroll-padding-top` 为锚点预留顶栏空间。
 导航脚本只增强当前章节 `aria-current` 状态，基本链接不依赖 JavaScript。
-Others 链接指向两项课程作业、定格动画与末尾的 LingGou EduBot 卡片所在章节，不再显示旧的 Draft section 提示。将来若全部 Others 项目被隐藏，仍保留明确空状态与章节目标。导航不再产生 `#education` 链接。
+Others 链接指向两项课程作业、Tutela、LingGou EduBot 与定格动画卡片所在章节，不再显示旧的 Draft section 提示。将来若全部 Others 项目被隐藏，仍保留明确空状态与章节目标。导航不再产生 `#education` 链接。
 
 ### 3.4 响应式与阅读顺序
 
-桌面端保留侧栏 + 主内容；Projects 与 Others 默认各自两列。
-当主内容宽度不足时改为单列，不为了保住两列缩小到难读。
-手机端采用正常文档流：顶部导航、身份信息、About Me、Projects、Others。
+页面按 mobile-first 写：不带 media query 的样式就是手机样式，更宽的屏幕用 `min-width` 逐级增加，不用 `max-width` 组织布局。
+
+按窗口宽度切换的断点只有三个，单位用 `rem`，跟着访客的字号设置走：
+
+| 断点  | 默认约等于 | 从这个宽度起                                                       |
+| ----- | ---------- | ------------------------------------------------------------------ |
+| 38rem | 608px      | 首页、导航和详情页离开手机样式                                     |
+| 60rem | 960px      | 首页两栏间距变宽，收起按钮移到照片旁边；详情页头部和章节的内容并排 |
+| 74rem | 1184px     | PDF 详情页左侧出现章节导航                                         |
+
+组件要适应的是自己所在栏的宽度时，用 container query，同样从窄到宽写，每个阈值旁有注释说明从这里起什么放得下：
+
+- 首页侧栏 `.identity-rail`：可以收起，所以里面的姓名、学历和链接按侧栏宽度变化。
+- 首页内容栏 `.content-stream`：项目网格 32rem 起两列；Others 一行 32rem 起同时显示两张、51rem 起三张；页脚 38rem 起左右排。
+- 首页卡片 `.project-card`：在网格和横向滚动行里宽度不同，文字按卡片宽度变化。
+- PDF 详情页正文 `.pdf-case`：32.4rem 起一行两张卡片，50.4rem 起左右分栏。
+
+首页在任何宽度都是左侧身份栏 + 右侧主内容，身份栏可以收起。主内容的顺序是 About Me、Projects、Others、页脚。
 卡片 DOM 顺序遵循排序后的逐行顺序，不做会改变阅读顺序的瀑布流。
-导航使用可换行 Flex；主布局在 60rem 及以下改为单栏，项目卡片在 38rem 及以下改为单列。
-侧栏桌面端 sticky，小高度窗口（45rem 及以下）或主布局变单栏时回到正常文档流。
+导航使用可换行 Flex。侧栏在任何宽度都 sticky，只有窗口高度不超过 38rem 时回到正常文档流。
+悬停样式放在 `@media (hover: hover)` 里，触屏点按后不会残留；键盘焦点的样式单独写。
 遮挡、放大文字和横向溢出仍需最终浏览器验收，不能仅凭 CSS 存在判定通过。
 
 ## 4. 真实目录与文件职责
@@ -108,32 +123,38 @@ Others 链接指向两项课程作业、定格动画与末尾的 LingGou EduBot 
 ```text
 portfolio/
 ├── .github/workflows/       # ci.yml、deploy.yml
-├── docs/                   # 两份主规划与历史 Phase 验收
-├── public/images/          # personal-mark.svg：全站 favicon
-├── scripts/                # validate-content.ts
+├── docs/                    # 设计规划与本文件
+├── public/                  # 不经处理的文件：favicon、og.jpg、字体许可证、robots.txt
+├── scripts/                 # validate-content.ts
 ├── src/
-│   ├── assets/projects/    # 项目图片及当前头像 profile/headshot.png
-│   ├── components/layout/  # SiteNavigation、IdentityRail、AboutPanel
-│   ├── components/project/ # 首页摘要、详情与媒体组件
-│   ├── content/projects/   # 每个项目一个 MDX
-│   ├── content.config.ts   # Collection 与 Schema
-│   ├── data/               # site.ts、profile.ts
-│   ├── layouts/            # BaseLayout、ProjectLayout
-│   ├── pages/              # 首页、404、project/[id].astro
-│   ├── services/           # 本地开发图片服务
-│   ├── styles/             # tokens、global、typography、utilities
-│   └── utils/              # URL、图片版本、个人图标
+│   ├── assets/              # 字体、纹理与小图形
+│   │   └── projects/        # 每个项目一个图片目录；头像与签名在 profile/
+│   ├── components/
+│   │   ├── home/            # 只给首页用的组件
+│   │   ├── layout/          # 全站共用：SiteNavigation、ArrowUpRight
+│   │   └── project/         # 详情页组件
+│   ├── content/projects/    # 每个项目一个 MDX
+│   ├── content.config.ts    # Collection 与 Schema
+│   ├── data/                # site.ts、profile.ts、ayla-loop.ts（名字动画的图形）
+│   ├── layouts/             # BaseLayout、ProjectLayout
+│   ├── pages/               # 首页、404、project/[id].astro
+│   ├── plugins/             # 避免章节与标题的 id 重复
+│   ├── services/            # 本地开发图片服务
+│   ├── styles/              # tokens、global、typography、utilities
+│   │   └── pdf/             # PDF 详情页：shared.css 与每个项目一个文件
+│   └── utils/               # URL、图片版本、个人图标、名字动画的时间轴
 ├── templates/project.mdx
-├── tests/
+├── tests/                   # 内容校验与构建产物测试
+│   └── visual/              # 截图对比
 ├── astro.config.mjs
+├── playwright.config.ts     # 截图对比的配置
 ├── package.json
 ├── package-lock.json
 └── README.md
 ```
 
-`public/media/projects/<id>/` 只在实际使用本地视频时创建。
 当前简历是 `siteData.resumeUrl` 中的外部链接，不要求创建 `public/files/`。
-独立域名已启用。Pages 通过 GitHub Actions 部署，域名由 Pages 设置与 DNS 决定；仓库根目录的 `CNAME` 不参与此部署，无需 `public/CNAME`。
+独立域名已启用。Pages 通过 GitHub Actions 部署，域名由 Pages 设置与 DNS 决定，仓库里不需要 `CNAME` 文件。
 `node_modules/`、`dist/`、`.astro/` 为依赖或生成内容，继续由 Git 忽略。
 不删除锁文件、现有测试或图片处理工具来换取表面上的文件数减少。
 
@@ -264,28 +285,36 @@ Where Is My Body? 使用 `heroVideo` 的 YouTube ID `uyxzaYrkF1g`，首页与详
 
 ## 7. 当前组件与样式职责
 
-| 现有位置                        | 已实现职责                                                                           |
-| ------------------------------- | ------------------------------------------------------------------------------------ |
-| `BaseLayout` / `SiteNavigation` | 首页、详情与错误页共享三个顶部入口                                                   |
-| `index.astro`                   | 三章节顺序、按 homeSection 分区的两个项目网格与页脚                                  |
-| `IdentityRail`                  | 圆形 headshot、姓名与辅助链接，不再显示姓名旁图标                                    |
-| `AboutPanel`                    | 右侧首节纯文字介绍，保留旧 about 锚点                                                |
-| `ProjectSummary`                | Projects / Others 共用单图卡片与条件详情链接                                         |
-| `ProjectPreview`                | 旧组件暂留，当前首页不使用                                                           |
-| 详情模板与案例组件              | design / research / coursework / video 语义、保留视频，按分区返回 Projects 或 Others |
-| `CourseworkContent`             | `id="original"` 原文区，完整作业标题与居中单栏阅读样式                               |
+| 现有位置                                    | 已实现职责                                                            |
+| ------------------------------------------- | --------------------------------------------------------------------- |
+| `BaseLayout` / `SiteNavigation`             | 首页、详情与错误页共享的页面外壳与三个顶部入口                        |
+| `index.astro`                               | 读取并按 homeSection 分组项目，页面骨架、侧栏宽度与两栏间距           |
+| `IdentityRail`                              | 侧栏外框、圆形头像、姓名、学历与猫咪签名                              |
+| `ProfileLinks` / `ProfileToggle`            | 侧栏里的四个联系链接；收起按钮和它的脚本                              |
+| `AboutPanel` / `AylaLoop`                   | 右侧首节介绍，保留旧 about 锚点；名字变成猫咪的动画与暂停             |
+| `ProjectSections`                           | Selected Projects 与 Others 两个区块的标题与项目网格                  |
+| `ProjectCard`                               | Projects / Others 共用的单图卡片、条件链接与 Others 的胶片边框        |
+| `ProjectRail` / `RailControls`              | Others 横向滚动行、位置按钮和脚本；标题旁的三个播放按钮               |
+| `SiteFooter` / `LocalClock`                 | 首页页脚与复制邮箱；安娜堡时钟与状态句                                |
+| `[id].astro` / `ProjectLayout`              | 生成详情页，引入 PDF 页样式；详情页外框与紧凑版式                     |
+| `ProjectBar` / `ProjectHero` / `HeroFooter` | 顶部返回栏；标题、头图或视频与项目信息；非 PDF 页的能力标签与章节链接 |
+| `ChapterRail`                               | PDF 页左侧章节导航                                                    |
+| `VideoProject`                              | video 类型的极简页面，点击后才加载播放器                              |
+| `ProjectNavigation`                         | 上一项 / 下一项、返回所在分区、Email 与 Resume                        |
+| `CaseSection`、`MediaFigure` 等案例组件     | 供 MDX 正文使用                                                       |
+| `CourseworkContent`                         | `id="original"` 原文区，完整作业标题与居中单栏阅读样式                |
 
-项目区使用 CSS Grid 两列，奇数项最后一张仍保持单卡宽度。
+组件的样式写在各自 `.astro` 文件的 `<style>` 里。例外是 PDF 详情页：正文是 MDX 里的普通 HTML，组件的隔离样式够不着，所以样式在 `src/styles/pdf/`，每条规则都以 `.pdf-` 或项目前缀类限定范围。
+
+项目区使用 CSS Grid，两列时奇数项最后一张仍保持单卡宽度。
 图片比例和卡片间距统一，不用超大固定高度撑齐内容。
 字号适配姓名、章节与卡片，不再和已删除的巨型职业标题比较。
 
-颜色和字体仍来自原 tokens，About 保留浅色背景与柔和渐变。
-猫咪个人标识不再作为 `IdentityRail` 中的图片；该组件移除相应导入、图片节点与样式。
-`BaseLayout` 使用已有 `getPersonalMarkPath()` 与 `withBase()` 输出共享的 `rel="icon"`，覆盖首页、项目详情与错误页。复用 `public/images/personal-mark.svg`，不新增副本或转换格式；SVG 优先、PNG 备用，两者都不存在时不输出自定义 favicon 链接。当前 SVG 为 200 × 200 方形画布，`viewBox="0 -12 200 172"`、`preserveAspectRatio="none"`，保留原路径和配色，纵向光学放大约 16%，不裁切耳朵。
-文件内容版本与子路径兼容机制保持不变；替换文件后刷新，浏览器仍缓存旧标签页图标时可关闭并重新打开标签页。线上更新仍需重新构建部署。未恢复 CSS 三条信号线，未删除个人标识资产或缓存版本工具。
+多个组件共用的颜色、间距、层级和时长在 `src/styles/tokens.css`；只在一个组件里用的颜色定义成该组件根元素上的变量，规则里引用变量。PDF 详情页的颜色取自各项目的 PDF，变量定义在 `src/styles/pdf/`，见设计规划 7.2.2。About 保留浅色背景与柔和渐变。
+`BaseLayout` 使用已有 `getPersonalMarkPath()` 与 `withBase()` 输出共享的 `rel="icon"`，覆盖首页、项目详情与错误页。复用 `public/images/personal-mark.svg`，不新增副本或转换格式；SVG 优先、PNG 备用，两者都不存在时不输出自定义 favicon 链接。
+文件内容版本与子路径兼容机制保持不变；替换文件后刷新，浏览器仍缓存旧标签页图标时可关闭并重新打开标签页。线上更新仍需重新构建部署。
 
-详情路由仍有 `compact={project.id === "phagex"}` 判断，以保留原详情视觉。
-该耦合是后续可配置化候选，本轮未变更；不能声称详情已消除所有项目名判断。
+除视频页外，`design` 以外的类型都使用 `ProjectLayout` 的紧凑版式；现在已发布的详情页里，除视频页外都是紧凑版式。
 
 ## 8. 媒体与详情内容
 
