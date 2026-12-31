@@ -33,6 +33,17 @@
   --tutela-quote-ink: #4a5fa3;
   --tutela-persona-name: #675a9b;
   --tutela-persona-heading: #6f5fa8;
+
+  /* Product table */
+  --tutela-brand-surface: #6f5fbd;
+  --tutela-table-head: #5c6896;
+  --tutela-table-label: #1f638c;
+  --tutela-table-stripe: #f3f5fe;
+  --tutela-table-line: #c3cdf0;
+  --tutela-table-best: #dde5fd;
+  --tutela-table-verdict-line: #cbbff2;
+  --tutela-table-verdict-surface: #e1f3fb;
+  --tutela-table-verdict-ink: #2b4fb5;
 }
 
 /* PDF style: chapter titles carry a bar, section titles are plain dark text */
@@ -485,14 +496,14 @@
   margin-bottom: 0.4rem;
   padding: 0.2rem 0.6rem;
   border-radius: 0.6rem 0.6rem 0 0.6rem;
-  background: #6f5fbd;
+  background: var(--tutela-brand-surface);
   color: var(--pdf-on-dark);
   font-size: 0.8125rem;
   line-height: 1.2;
 }
 
 .pdf-case--tutela .tutela-products thead tr:last-child th {
-  background: #5c6896;
+  background: var(--tutela-table-head);
   color: var(--pdf-on-dark);
   font-weight: 500;
   text-align: left;
@@ -500,27 +511,27 @@
 
 .pdf-case--tutela .tutela-products tbody th,
 .pdf-case--tutela .tutela-products tfoot th {
-  color: #1f638c;
+  color: var(--tutela-table-label);
   font-weight: 700;
   text-align: left;
 }
 
 .pdf-case--tutela .tutela-products tbody tr:nth-child(even) {
-  background: #f3f5fe;
+  background: var(--tutela-table-stripe);
 }
 
 .pdf-case--tutela .tutela-products td + td {
-  border-left: 1.5px solid #c3cdf0;
+  border-left: 1.5px solid var(--tutela-table-line);
 }
 
 .pdf-case--tutela .tutela-products td.is-best {
-  background: #dde5fd;
+  background: var(--tutela-table-best);
 }
 
 .pdf-case--tutela .tutela-products tfoot td {
-  border: 2px solid #cbbff2;
-  background: #e1f3fb;
-  color: #2b4fb5;
+  border: 2px solid var(--tutela-table-verdict-line);
+  background: var(--tutela-table-verdict-surface);
+  color: var(--tutela-table-verdict-ink);
   font-size: 1rem;
   text-align: left;
 }
